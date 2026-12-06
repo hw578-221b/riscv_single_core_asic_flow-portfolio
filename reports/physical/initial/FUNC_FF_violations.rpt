@@ -1,0 +1,61 @@
+****************************************
+Report : constraint
+        -all_violators
+Design : lab4_sys_SingleCoreSys
+Version: X-2025.06
+Date   : Wed Nov 25 18:56:40 2026
+****************************************
+
+   late_timing
+   -----------
+
+Endpoint                         Path Delay     Path Required       CRP    Slack Group    Scenario
+----------------------------------------------------------------------------------------------------------
+No paths.
+
+   early_timing
+   -----------
+
+Endpoint                         Path Delay     Path Required       CRP    Slack Group    Scenario
+----------------------------------------------------------------------------------------------------------
+dmem_reqstream_msg[160] (out)      0.20 r         0.21           0.00    -0.00   **reg2out_default**
+                                                                                          FUNC_FF
+icache_miss (out)                  0.21 f         0.21           0.00    -0.00   **reg2out_default**
+                                                                                          FUNC_FF
+dmem_reqstream_msg[151] (out)      0.21 r         0.21           0.00    -0.00   **reg2out_default**
+                                                                                          FUNC_FF
+dmem_reqstream_msg[147] (out)      0.21 r         0.21           0.00    -0.00   **reg2out_default**
+                                                                                          FUNC_FF
+dmem_reqstream_msg[140] (out)      0.21 r         0.21           0.00    -0.00   **reg2out_default**
+                                                                                          FUNC_FF
+dmem_reqstream_msg[148] (out)      0.21 r         0.21           0.00    -0.00   **reg2out_default**
+                                                                                          FUNC_FF
+dmem_reqstream_msg[163] (out)      0.21 r         0.21           0.00    -0.00   **reg2out_default**
+                                                                                          FUNC_FF
+proc/ctrl/proc2mngr_val_M_reg/D (DFF_X1)
+                                   0.12 f         0.13           0.00    -0.00   CLK      FUNC_FF
+
+   Mode: FUNC Corner: FF
+   Scenario: FUNC_FF
+  ---------------------------------------------------------------------------
+   Number of max_transition violation(s): 0
+
+   Mode: FUNC Corner: FF
+   Scenario: FUNC_FF
+  ---------------------------------------------------------------------------
+   Number of max_capacitance violation(s): 0
+
+
+   Mode: FUNC Corner: FF
+   Scenario: FUNC_FF
+  ---------------------------------------------------------------------------
+   Number of min_capacitance violation(s): 0
+
+  Mode: FUNC
+  Corner: FF
+  Scenario: FUNC_FF
+
+  ---------------------------------------------------------------------------
+   Number of min_pulse_width violation(s): 0
+   Total number of violation(s): 0
+1

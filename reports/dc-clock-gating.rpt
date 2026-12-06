@@ -1,0 +1,386 @@
+ 
+****************************************
+Report : clock_gating
+        -ungated
+Design : lab4_sys_SingleCoreSys
+Version: X-2025.06-SP4
+Date   : Fri Nov 20 16:36:22 2026
+****************************************
+
+Information: Identification of clock-gating cells has not been performed. Pre-existing clock-gating cells will not be reported. (PWR-947)
+
+--------------------------------------------------------------------------------
+                             Ungated Register Report
+--------------------------------------------------------------------------------
+           Ungated Register     |  Reason                  |  What Next?
+--------------------------------------------------------------------------------
+    proc/imem_respstream_drop_unit/state_reg
+                                |  Min bitwidth not met    |  -
+    proc/ctrl/val_F_reg         |  Always enabled register |  -
+    proc/ctrl/val_M_reg         |  Min bitwidth not met    |  -
+    proc/ctrl/val_W_reg         |  Min bitwidth not met    |  -
+    proc/ctrl/val_D_reg         |  Min bitwidth not met    |  -
+    proc/ctrl/val_X_reg         |  Min bitwidth not met    |  -
+    icache/ctrl/state_reg_1_    |  Min bitwidth not met    |  -
+    icache/ctrl/hit_reg         |  Min bitwidth not met    |  -
+    icache/ctrl/state_reg_2_    |  Min bitwidth not met    |  -
+    icache/ctrl/state_reg_0_    |  Min bitwidth not met    |  -
+    icache/ctrl/state_reg_3_    |  Min bitwidth not met    |  -
+    dcache/ctrl/hit_reg         |  Min bitwidth not met    |  -
+    dcache/ctrl/state_reg_0_    |  Min bitwidth not met    |  -
+    dcache/ctrl/state_reg_1_    |  Min bitwidth not met    |  -
+    dcache/ctrl/state_reg_2_    |  Min bitwidth not met    |  -
+    dcache/ctrl/state_reg_3_    |  Min bitwidth not met    |  -
+    proc/dmem_queue/genblk1_ctrl/full_reg
+                                |  Min bitwidth not met    |  -
+    proc/proc2mngr_queue/genblk1_ctrl/full_reg
+                                |  Min bitwidth not met    |  -
+    icache/ctrl/valid_bits_way0/rfile_reg_0__0_
+                                |  Min bitwidth not met    |  -
+    icache/ctrl/valid_bits_way0/rfile_reg_1__0_
+                                |  Min bitwidth not met    |  -
+    icache/ctrl/valid_bits_way0/rfile_reg_2__0_
+                                |  Min bitwidth not met    |  -
+    icache/ctrl/valid_bits_way0/rfile_reg_3__0_
+                                |  Min bitwidth not met    |  -
+    icache/ctrl/valid_bits_way0/rfile_reg_4__0_
+                                |  Min bitwidth not met    |  -
+    icache/ctrl/valid_bits_way0/rfile_reg_5__0_
+                                |  Min bitwidth not met    |  -
+    icache/ctrl/valid_bits_way0/rfile_reg_6__0_
+                                |  Min bitwidth not met    |  -
+    icache/ctrl/valid_bits_way0/rfile_reg_7__0_
+                                |  Min bitwidth not met    |  -
+    icache/ctrl/valid_bits_way1/rfile_reg_0__0_
+                                |  Min bitwidth not met    |  -
+    icache/ctrl/valid_bits_way1/rfile_reg_1__0_
+                                |  Min bitwidth not met    |  -
+    icache/ctrl/valid_bits_way1/rfile_reg_2__0_
+                                |  Min bitwidth not met    |  -
+    icache/ctrl/valid_bits_way1/rfile_reg_3__0_
+                                |  Min bitwidth not met    |  -
+    icache/ctrl/valid_bits_way1/rfile_reg_4__0_
+                                |  Min bitwidth not met    |  -
+    icache/ctrl/valid_bits_way1/rfile_reg_5__0_
+                                |  Min bitwidth not met    |  -
+    icache/ctrl/valid_bits_way1/rfile_reg_6__0_
+                                |  Min bitwidth not met    |  -
+    icache/ctrl/valid_bits_way1/rfile_reg_7__0_
+                                |  Min bitwidth not met    |  -
+    icache/ctrl/dirty_bits_way0/rfile_reg_0__0_
+                                |  Min bitwidth not met    |  -
+    icache/ctrl/dirty_bits_way0/rfile_reg_1__0_
+                                |  Min bitwidth not met    |  -
+    icache/ctrl/dirty_bits_way0/rfile_reg_2__0_
+                                |  Min bitwidth not met    |  -
+    icache/ctrl/dirty_bits_way0/rfile_reg_3__0_
+                                |  Min bitwidth not met    |  -
+    icache/ctrl/dirty_bits_way0/rfile_reg_4__0_
+                                |  Min bitwidth not met    |  -
+    icache/ctrl/dirty_bits_way0/rfile_reg_5__0_
+                                |  Min bitwidth not met    |  -
+    icache/ctrl/dirty_bits_way0/rfile_reg_6__0_
+                                |  Min bitwidth not met    |  -
+    icache/ctrl/dirty_bits_way0/rfile_reg_7__0_
+                                |  Min bitwidth not met    |  -
+    icache/ctrl/dirty_bits_way1/rfile_reg_0__0_
+                                |  Min bitwidth not met    |  -
+    icache/ctrl/dirty_bits_way1/rfile_reg_1__0_
+                                |  Min bitwidth not met    |  -
+    icache/ctrl/dirty_bits_way1/rfile_reg_2__0_
+                                |  Min bitwidth not met    |  -
+    icache/ctrl/dirty_bits_way1/rfile_reg_3__0_
+                                |  Min bitwidth not met    |  -
+    icache/ctrl/dirty_bits_way1/rfile_reg_4__0_
+                                |  Min bitwidth not met    |  -
+    icache/ctrl/dirty_bits_way1/rfile_reg_5__0_
+                                |  Min bitwidth not met    |  -
+    icache/ctrl/dirty_bits_way1/rfile_reg_6__0_
+                                |  Min bitwidth not met    |  -
+    icache/ctrl/dirty_bits_way1/rfile_reg_7__0_
+                                |  Min bitwidth not met    |  -
+    icache/ctrl/use_bits/rfile_reg_0__0_
+                                |  Min bitwidth not met    |  -
+    icache/ctrl/use_bits/rfile_reg_1__0_
+                                |  Min bitwidth not met    |  -
+    icache/ctrl/use_bits/rfile_reg_2__0_
+                                |  Min bitwidth not met    |  -
+    icache/ctrl/use_bits/rfile_reg_3__0_
+                                |  Min bitwidth not met    |  -
+    icache/ctrl/use_bits/rfile_reg_4__0_
+                                |  Min bitwidth not met    |  -
+    icache/ctrl/use_bits/rfile_reg_5__0_
+                                |  Min bitwidth not met    |  -
+    icache/ctrl/use_bits/rfile_reg_6__0_
+                                |  Min bitwidth not met    |  -
+    icache/ctrl/use_bits/rfile_reg_7__0_
+                                |  Min bitwidth not met    |  -
+    dcache/ctrl/valid_bits_way0/rfile_reg_0__0_
+                                |  Min bitwidth not met    |  -
+    dcache/ctrl/valid_bits_way0/rfile_reg_1__0_
+                                |  Min bitwidth not met    |  -
+    dcache/ctrl/valid_bits_way0/rfile_reg_2__0_
+                                |  Min bitwidth not met    |  -
+    dcache/ctrl/valid_bits_way0/rfile_reg_3__0_
+                                |  Min bitwidth not met    |  -
+    dcache/ctrl/valid_bits_way0/rfile_reg_4__0_
+                                |  Min bitwidth not met    |  -
+    dcache/ctrl/valid_bits_way0/rfile_reg_5__0_
+                                |  Min bitwidth not met    |  -
+    dcache/ctrl/valid_bits_way0/rfile_reg_6__0_
+                                |  Min bitwidth not met    |  -
+    dcache/ctrl/valid_bits_way0/rfile_reg_7__0_
+                                |  Min bitwidth not met    |  -
+    dcache/ctrl/valid_bits_way1/rfile_reg_0__0_
+                                |  Min bitwidth not met    |  -
+    dcache/ctrl/valid_bits_way1/rfile_reg_1__0_
+                                |  Min bitwidth not met    |  -
+    dcache/ctrl/valid_bits_way1/rfile_reg_2__0_
+                                |  Min bitwidth not met    |  -
+    dcache/ctrl/valid_bits_way1/rfile_reg_3__0_
+                                |  Min bitwidth not met    |  -
+    dcache/ctrl/valid_bits_way1/rfile_reg_4__0_
+                                |  Min bitwidth not met    |  -
+    dcache/ctrl/valid_bits_way1/rfile_reg_5__0_
+                                |  Min bitwidth not met    |  -
+    dcache/ctrl/valid_bits_way1/rfile_reg_6__0_
+                                |  Min bitwidth not met    |  -
+    dcache/ctrl/valid_bits_way1/rfile_reg_7__0_
+                                |  Min bitwidth not met    |  -
+    dcache/ctrl/dirty_bits_way0/rfile_reg_0__0_
+                                |  Min bitwidth not met    |  -
+    dcache/ctrl/dirty_bits_way0/rfile_reg_1__0_
+                                |  Min bitwidth not met    |  -
+    dcache/ctrl/dirty_bits_way0/rfile_reg_2__0_
+                                |  Min bitwidth not met    |  -
+    dcache/ctrl/dirty_bits_way0/rfile_reg_3__0_
+                                |  Min bitwidth not met    |  -
+    dcache/ctrl/dirty_bits_way0/rfile_reg_4__0_
+                                |  Min bitwidth not met    |  -
+    dcache/ctrl/dirty_bits_way0/rfile_reg_5__0_
+                                |  Min bitwidth not met    |  -
+    dcache/ctrl/dirty_bits_way0/rfile_reg_6__0_
+                                |  Min bitwidth not met    |  -
+    dcache/ctrl/dirty_bits_way0/rfile_reg_7__0_
+                                |  Min bitwidth not met    |  -
+    dcache/ctrl/dirty_bits_way1/rfile_reg_0__0_
+                                |  Min bitwidth not met    |  -
+    dcache/ctrl/dirty_bits_way1/rfile_reg_1__0_
+                                |  Min bitwidth not met    |  -
+    dcache/ctrl/dirty_bits_way1/rfile_reg_2__0_
+                                |  Min bitwidth not met    |  -
+    dcache/ctrl/dirty_bits_way1/rfile_reg_3__0_
+                                |  Min bitwidth not met    |  -
+    dcache/ctrl/dirty_bits_way1/rfile_reg_4__0_
+                                |  Min bitwidth not met    |  -
+    dcache/ctrl/dirty_bits_way1/rfile_reg_5__0_
+                                |  Min bitwidth not met    |  -
+    dcache/ctrl/dirty_bits_way1/rfile_reg_6__0_
+                                |  Min bitwidth not met    |  -
+    dcache/ctrl/dirty_bits_way1/rfile_reg_7__0_
+                                |  Min bitwidth not met    |  -
+    dcache/ctrl/use_bits/rfile_reg_0__0_
+                                |  Min bitwidth not met    |  -
+    dcache/ctrl/use_bits/rfile_reg_1__0_
+                                |  Min bitwidth not met    |  -
+    dcache/ctrl/use_bits/rfile_reg_2__0_
+                                |  Min bitwidth not met    |  -
+    dcache/ctrl/use_bits/rfile_reg_3__0_
+                                |  Min bitwidth not met    |  -
+    dcache/ctrl/use_bits/rfile_reg_4__0_
+                                |  Min bitwidth not met    |  -
+    dcache/ctrl/use_bits/rfile_reg_5__0_
+                                |  Min bitwidth not met    |  -
+    dcache/ctrl/use_bits/rfile_reg_6__0_
+                                |  Min bitwidth not met    |  -
+    dcache/ctrl/use_bits/rfile_reg_7__0_
+                                |  Min bitwidth not met    |  -
+    dcache/dpath/cachereq_type_reg/q_reg_0_
+                                |  Min bitwidth not met    |  -
+    proc/imem_queue/genblk1_ctrl/enq_ptr_reg/q_reg_0_
+                                |  Always enabled register |  -
+    proc/imem_queue/genblk1_ctrl/deq_ptr_reg/q_reg_0_
+                                |  Always enabled register |  -
+    proc/imem_queue/genblk1_ctrl/full_reg/q_reg_0_
+                                |  Always enabled register |  -
+    proc/dpath/imul/control/state_reg_0_
+                                |  Min bitwidth not met    |  -
+    proc/dpath/imul/control/state_reg_1_
+                                |  Min bitwidth not met    |  -
+    proc/dpath/imul/datapath/b_reg/q_reg_30_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/b_reg/q_reg_29_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/b_reg/q_reg_28_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/b_reg/q_reg_27_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/b_reg/q_reg_24_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/b_reg/q_reg_17_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/b_reg/q_reg_16_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/b_reg/q_reg_9_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/b_reg/q_reg_7_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/b_reg/q_reg_5_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/b_reg/q_reg_3_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/b_reg/q_reg_2_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/b_reg/q_reg_1_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/b_reg/q_reg_0_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/b_reg/q_reg_31_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/b_reg/q_reg_23_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/b_reg/q_reg_21_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/b_reg/q_reg_18_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/b_reg/q_reg_6_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/b_reg/q_reg_4_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/b_reg/q_reg_14_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/b_reg/q_reg_8_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/b_reg/q_reg_19_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/b_reg/q_reg_10_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/b_reg/q_reg_13_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/b_reg/q_reg_12_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/b_reg/q_reg_15_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/b_reg/q_reg_11_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/b_reg/q_reg_22_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/b_reg/q_reg_20_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/b_reg/q_reg_26_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/b_reg/q_reg_25_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/a_reg/q_reg_31_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/a_reg/q_reg_30_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/a_reg/q_reg_28_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/a_reg/q_reg_26_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/a_reg/q_reg_25_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/a_reg/q_reg_24_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/a_reg/q_reg_22_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/a_reg/q_reg_21_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/a_reg/q_reg_18_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/a_reg/q_reg_17_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/a_reg/q_reg_14_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/a_reg/q_reg_8_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/a_reg/q_reg_7_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/a_reg/q_reg_5_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/a_reg/q_reg_4_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/a_reg/q_reg_0_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/a_reg/q_reg_29_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/a_reg/q_reg_12_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/a_reg/q_reg_15_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/a_reg/q_reg_3_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/a_reg/q_reg_13_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/a_reg/q_reg_19_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/a_reg/q_reg_9_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/a_reg/q_reg_11_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/a_reg/q_reg_1_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/a_reg/q_reg_2_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/a_reg/q_reg_20_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/a_reg/q_reg_6_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/a_reg/q_reg_16_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/a_reg/q_reg_10_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/a_reg/q_reg_23_
+                                |  Always enabled register |  -
+    proc/dpath/imul/datapath/a_reg/q_reg_27_
+                                |  Always enabled register |  -
+                                |                          |
+--------------------------------------------------------------------------------
+
+---------------------------------------------------------------
+  Tool-inserted ungated reasons
+---------------------------------------------------------------
+  Reason for not gating    | Regs  |  Regs %  | Bits |  Bits %
+---------------------------------------------------------------
+  Min bitwidth not met     | 100   |  59.52   | 100  |  59.52
+  Always enabled register  | 68    |  40.48   | 68   |  40.48
+---------------------------------------------------------------
+
+
+                             Clock Gating Summary
+          ------------------------------------------------------------
+          |    Number of Clock gating elements    |      604         |
+          |                                       |                  |
+          |    Number of Gated registers          |  7183 (97.71%)   |
+          |                                       |                  |
+          |    Number of Ungated registers        |   168 (2.29%)    |
+          |                                       |                  |
+          |    Total number of registers          |     7351         |
+          ------------------------------------------------------------
+
+
+
+                             Clock Gating Report by Origin
+          +-------------------------------------------------+------------------+
+          |                                                 |    Actual (%)    |
+          |                                                 |    Count         |
+          +-------------------------------------------------+------------------+
+          |  Number of tool-inserted clock gating elements  |   604 (100.00%)  |
+          |                                                 |                  |
+          |  Number of pre-existing clock gating elements   |     0 (0.00%)    |
+          |                                                 |                  |
+          |  Number of gated registers                      |  7183 (97.71%)   |
+          |                                                 |                  |
+          |  Number of tool-inserted gated registers        |  7183 (97.71%)   |
+          |                                                 |                  |
+          |  Number of pre-existing gated registers         |     0 (0.00%)    |
+          |                                                 |                  |
+          |  Number of ungated registers                    |   168 (2.29%)    |
+          |                                                 |                  |
+          |  Number of registers                            |     7351         |
+          +-------------------------------------------------+------------------+
+
+
+
+1

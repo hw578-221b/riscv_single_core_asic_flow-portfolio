@@ -1,0 +1,22 @@
+```{=html}
+<div class="ppa-summary-bars">
+<section class="ppa-panel" aria-label="Estimated total power (SS)"><h4>Estimated total power (SS)</h4>
+<div class="ppa-bar-row" tabindex="0" title="Baseline: 3.87 mW" aria-label="Baseline: 3.87 mW"><div class="ppa-bar-label"><span>Baseline</span><strong>3.87 <small>mW</small></strong></div><div class="ppa-bar-track" aria-hidden="true"><span class="ppa-bar ppa-baseline" style="width:90.909091%"></span></div></div>
+<div class="ppa-bar-row" tabindex="0" title="Cache + BTB: 3.64 mW" aria-label="Cache + BTB: 3.64 mW"><div class="ppa-bar-label"><span>Cache + BTB</span><strong>3.64 <small>mW</small></strong></div><div class="ppa-bar-track" aria-hidden="true"><span class="ppa-bar ppa-optimized" style="width:85.506225%"></span></div></div>
+<div class="ppa-axis" aria-hidden="true"><span>0</span><span>4.3</span></div>
+<p class="ppa-delta">5.9% lower power</p>
+</section>
+<section class="ppa-panel" aria-label="Post-route cell area"><h4>Post-route cell area</h4>
+<div class="ppa-bar-row" tabindex="0" title="Baseline: 50,590 µm²" aria-label="Baseline: 50,590 µm²"><div class="ppa-bar-label"><span>Baseline</span><strong>50,590 <small>µm²</small></strong></div><div class="ppa-bar-track" aria-hidden="true"><span class="ppa-bar ppa-baseline" style="width:85.969821%"></span></div></div>
+<div class="ppa-bar-row" tabindex="0" title="Cache + BTB: 53,497 µm²" aria-label="Cache + BTB: 53,497 µm²"><div class="ppa-bar-label"><span>Cache + BTB</span><strong>53,497 <small>µm²</small></strong></div><div class="ppa-bar-track" aria-hidden="true"><span class="ppa-bar ppa-optimized" style="width:90.909091%"></span></div></div>
+<div class="ppa-axis" aria-hidden="true"><span>0</span><span>58,846</span></div>
+<p class="ppa-delta">5.7% more cell area</p>
+</section>
+<section class="ppa-panel" aria-label="Geomean execution time"><h4>Geomean execution time</h4>
+<div class="ppa-bar-row" tabindex="0" title="Baseline: 58.72 µs" aria-label="Baseline: 58.72 µs"><div class="ppa-bar-label"><span>Baseline</span><strong>58.72 <small>µs</small></strong></div><div class="ppa-bar-track" aria-hidden="true"><span class="ppa-bar ppa-baseline" style="width:90.909091%"></span></div></div>
+<div class="ppa-bar-row" tabindex="0" title="Cache + BTB: 23.74 µs" aria-label="Cache + BTB: 23.74 µs"><div class="ppa-bar-label"><span>Cache + BTB</span><strong>23.74 <small>µs</small></strong></div><div class="ppa-bar-track" aria-hidden="true"><span class="ppa-bar ppa-optimized" style="width:36.753240%"></span></div></div>
+<div class="ppa-axis" aria-hidden="true"><span>0</span><span>64.6</span></div>
+<p class="ppa-delta">59.6% less time</p>
+</section>
+</div>
+```

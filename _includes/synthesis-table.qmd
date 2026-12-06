@@ -1,0 +1,5 @@
+| Metric | Without clock gating | With clock gating | Result |
+|---|---|---|---|
+| Mapped cell area (µm²) | 58,712 | 51,114 | 12.94% lower |
+| Estimated total power (mW) | 11.60 | 3.64 | 68.6% lower |
+| Clock-gated registers | 0 | 7,183 in 7,351 | 97.71% coverage |

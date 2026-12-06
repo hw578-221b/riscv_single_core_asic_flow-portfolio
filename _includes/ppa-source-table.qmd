@@ -1,0 +1,6 @@
+| Source report | Baseline | Cache + BTB |
+|---|---|---|
+| SS power | [Report](reports/ppa/baseline/FUNC_SS_power.rpt) | [Report](reports/ppa/optimized/FUNC_SS_power.rpt) |
+| Cell area | [Report](reports/ppa/baseline/pnr_final_area.rpt) | [Report](reports/ppa/optimized/pnr_final_area.rpt) |
+| Floorplan | [Report](reports/ppa/baseline/floorplan_info.rpt) | [Report](reports/ppa/optimized/floorplan_info.rpt) |
+| Switching activity | [Report](reports/ppa/baseline/FUNC_SS_activity.rpt) | [Report](reports/ppa/optimized/FUNC_SS_activity.rpt) |

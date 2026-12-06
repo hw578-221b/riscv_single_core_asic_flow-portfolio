@@ -1,0 +1,74 @@
+```text
+  Startpoint: dcache/dpath/cachereq_addr_reg/q_reg_4_ (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: proc/dpath/imul/datapath/a_reg/q_reg_11_ (rising edge-triggered flip-flop clocked by CLK)
+  Mode: FUNC
+  Corner: SS
+  Scenario: FUNC_SS
+  Path Group: CLK
+  Path Type: max
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.50617      0.50617
+
+  dcache/dpath/cachereq_addr_reg/q_reg_4_/CK (SDFF_X1)
+                                                   0.08032      0.00000      0.50617 r
+  dcache/dpath/cachereq_addr_reg/q_reg_4_/Q (SDFF_X1)
+                                                   0.06525      0.32331      0.82949 f
+  dcache/dpath/HFSINV_3511_210/ZN (INV_X4)         0.07999      0.12512      0.95461 r
+  dcache/dpath/HFSBUF_3234_209/Z (BUF_X4)          0.12983      0.19415      1.14876 r
+  dcache/dpath/tag_array_way0/ctmTdsLR_2_3862/ZN (NAND3_X2)
+                                                   0.05295      0.10077      1.24952 f
+  dcache/dpath/tag_array_way0/ctmTdsLR_1_3861/ZN (INV_X4)
+                                                   0.10899      0.14748      1.39700 r
+  dcache/dpath/tag_array_way0/ctmTdsLR_2_1827/ZN (AOI22_X1)
+                                                   0.04347      0.09027      1.48727 f
+  dcache/dpath/tag_array_way0/ctmTdsLR_1_2036/ZN (INV_X1)
+                                                   0.03595      0.06811      1.55539 r
+  dcache/dpath/tag_array_way0/ctmTdsLR_2_2037/ZN (AOI21_X1)
+                                                   0.05468      0.03532      1.59071 f
+  dcache/dpath/tag_array_way0/U65/ZN (NAND4_X1)    0.08905      0.11885      1.70956 r
+  dcache/dpath/U33/ZN (XNOR2_X1)                   0.06117      0.13348      1.84303 r
+  dcache/dpath/ctmTdsLR_1_3336/ZN (AND4_X1)        0.03645      0.16510      2.00813 r
+  dcache/dpath/ctmTdsLR_4_1283/ZN (NAND4_X1)       0.05903      0.08982      2.09795 f
+  dcache/dpath/ctmTdsLR_7_1286/ZN (NOR2_X2)        0.08360      0.13100      2.22895 r
+  dcache/ctrl/U11/ZN (NAND2_X2)                    0.03691      0.07004      2.29898 f
+  dcache/ctrl/ctmTdsLR_1_741/ZN (NAND2_X2)         0.03969      0.04942      2.34840 r
+  dcache/ctrl/ZINV_4_inst_3260/ZN (INV_X1)         0.01463      0.03231      2.38071 f
+  dcache/ctrl/U9/ZN (AND2_X4)                      0.02329      0.09352      2.47423 f
+  dcache/dpath/parallel_rd_mux/U26/ZN (NAND2_X2)   0.07660      0.09615      2.57038 r
+  dcache/dpath/parallel_rd_mux/HFSBUF_134_240/Z (BUF_X4)
+                                                   0.13884      0.19693      2.76731 r
+  dcache/dpath/parallel_rd_mux/U182/ZN (NOR2_X1)   0.03334      0.06138      2.82869 f
+  dcache/dpath/parallel_rd_mux/U19/ZN (NOR3_X1)    0.17033      0.27147      3.10017 r
+  dcache/dpath/word_select_mux/U108/ZN (INV_X1)    0.04570      0.07341      3.17358 f
+  dcache/dpath/word_select_mux/ctmTdsLR_2_1154/ZN (AOI22_X1)
+                                                   0.09396      0.12743      3.30101 r
+  dcache/dpath/word_select_mux/ctmTdsLR_3_1155/ZN (NAND2_X1)
+                                                   0.06569      0.11818      3.41919 f
+  proc/dpath/wb_result_sel_mux_M/U2/Z (MUX2_X2)    0.04107      0.25259      3.67178 f
+  proc/dpath/op1_byp_mux_D/U48/ZN (NAND2_X1)       0.04007      0.06014      3.73192 r
+  proc/dpath/op1_byp_mux_D/ctmTdsLR_2_1484/ZN (NAND3_X1)
+                                                   0.03998      0.06636      3.79827 f
+  proc/dpath/op1_sel_mux_D/U17/ZN (NAND2_X1)       0.08072      0.07847      3.87674 r
+  proc/dpath/op1_sel_mux_D/ctmTdsLR_2_1753/ZN (OAI21_X1)
+                                                   0.11435      0.10218      3.97892 f
+  proc/dpath/imul/datapath/a_mux/U10/Z (MUX2_X1)   0.03363      0.26510      4.24402 f
+  proc/dpath/imul/datapath/a_reg/q_reg_11_/D (DFF_X1)
+                                                   0.03363      0.00004      4.24406 f
+  data arrival time                                                          4.24406
+
+  clock CLK (rise edge)                                         4.11000      4.11000
+  clock network delay (propagated)                              0.33955      4.44955
+  proc/dpath/imul/datapath/a_reg/q_reg_11_/CK (DFF_X1)
+                                                   0.09415      0.00000      4.44955 r
+  clock uncertainty                                            -0.08000      4.36955
+  library setup time                                           -0.11586      4.25369
+  data required time                                                         4.25369
+  -------------------------------------------------------------------------------------------
+  data required time                                                         4.25369
+  data arrival time                                                         -4.24406
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                0.00963
+```

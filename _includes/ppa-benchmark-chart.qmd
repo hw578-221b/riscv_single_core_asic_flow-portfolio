@@ -1,0 +1,34 @@
+```{=html}
+<div class="ppa-benchmark-bars">
+<section class="ppa-panel" aria-label="vvadd"><h4>vvadd</h4>
+<div class="ppa-bar-row" tabindex="0" title="Baseline: 14.934 µs" aria-label="Baseline: 14.934 µs"><div class="ppa-bar-label"><span>Baseline</span><strong>14.934 <small>µs</small></strong></div><div class="ppa-bar-track" aria-hidden="true"><span class="ppa-bar ppa-baseline" style="width:4.978167%"></span></div></div>
+<div class="ppa-bar-row" tabindex="0" title="Cache + BTB: 5.721 µs" aria-label="Cache + BTB: 5.721 µs"><div class="ppa-bar-label"><span>Cache + BTB</span><strong>5.721 <small>µs</small></strong></div><div class="ppa-bar-track" aria-hidden="true"><span class="ppa-bar ppa-optimized" style="width:1.907040%"></span></div></div>
+<div class="ppa-axis" aria-hidden="true"><span>0</span><span>300.0 µs</span></div>
+<p class="ppa-delta">2.61× faster</p>
+</section>
+<section class="ppa-panel" aria-label="cmult"><h4>cmult</h4>
+<div class="ppa-bar-row" tabindex="0" title="Baseline: 43.614 µs" aria-label="Baseline: 43.614 µs"><div class="ppa-bar-label"><span>Baseline</span><strong>43.614 <small>µs</small></strong></div><div class="ppa-bar-track" aria-hidden="true"><span class="ppa-bar ppa-baseline" style="width:14.537833%"></span></div></div>
+<div class="ppa-bar-row" tabindex="0" title="Cache + BTB: 29.691 µs" aria-label="Cache + BTB: 29.691 µs"><div class="ppa-bar-label"><span>Cache + BTB</span><strong>29.691 <small>µs</small></strong></div><div class="ppa-bar-track" aria-hidden="true"><span class="ppa-bar ppa-optimized" style="width:9.896880%"></span></div></div>
+<div class="ppa-axis" aria-hidden="true"><span>0</span><span>300.0 µs</span></div>
+<p class="ppa-delta">1.47× faster</p>
+</section>
+<section class="ppa-panel" aria-label="bsearch"><h4>bsearch</h4>
+<div class="ppa-bar-row" tabindex="0" title="Baseline: 37.468 µs" aria-label="Baseline: 37.468 µs"><div class="ppa-bar-label"><span>Baseline</span><strong>37.468 <small>µs</small></strong></div><div class="ppa-bar-track" aria-hidden="true"><span class="ppa-bar ppa-baseline" style="width:12.489167%"></span></div></div>
+<div class="ppa-bar-row" tabindex="0" title="Cache + BTB: 13.415 µs" aria-label="Cache + BTB: 13.415 µs"><div class="ppa-bar-label"><span>Cache + BTB</span><strong>13.415 <small>µs</small></strong></div><div class="ppa-bar-track" aria-hidden="true"><span class="ppa-bar ppa-optimized" style="width:4.471680%"></span></div></div>
+<div class="ppa-axis" aria-hidden="true"><span>0</span><span>300.0 µs</span></div>
+<p class="ppa-delta">2.79× faster</p>
+</section>
+<section class="ppa-panel" aria-label="mfilt"><h4>mfilt</h4>
+<div class="ppa-bar-row" tabindex="0" title="Baseline: 101.826 µs" aria-label="Baseline: 101.826 µs"><div class="ppa-bar-label"><span>Baseline</span><strong>101.826 <small>µs</small></strong></div><div class="ppa-bar-track" aria-hidden="true"><span class="ppa-bar ppa-baseline" style="width:33.941833%"></span></div></div>
+<div class="ppa-bar-row" tabindex="0" title="Cache + BTB: 35.227 µs" aria-label="Cache + BTB: 35.227 µs"><div class="ppa-bar-label"><span>Cache + BTB</span><strong>35.227 <small>µs</small></strong></div><div class="ppa-bar-track" aria-hidden="true"><span class="ppa-bar ppa-optimized" style="width:11.742270%"></span></div></div>
+<div class="ppa-axis" aria-hidden="true"><span>0</span><span>300.0 µs</span></div>
+<p class="ppa-delta">2.89× faster</p>
+</section>
+<section class="ppa-panel" aria-label="sort"><h4>sort</h4>
+<div class="ppa-bar-row" tabindex="0" title="Baseline: 280.861 µs" aria-label="Baseline: 280.861 µs"><div class="ppa-bar-label"><span>Baseline</span><strong>280.861 <small>µs</small></strong></div><div class="ppa-bar-track" aria-hidden="true"><span class="ppa-bar ppa-baseline" style="width:93.620333%"></span></div></div>
+<div class="ppa-bar-row" tabindex="0" title="Cache + BTB: 93.905 µs" aria-label="Cache + BTB: 93.905 µs"><div class="ppa-bar-label"><span>Cache + BTB</span><strong>93.905 <small>µs</small></strong></div><div class="ppa-bar-track" aria-hidden="true"><span class="ppa-bar ppa-optimized" style="width:31.301760%"></span></div></div>
+<div class="ppa-axis" aria-hidden="true"><span>0</span><span>300.0 µs</span></div>
+<p class="ppa-delta">2.99× faster</p>
+</section>
+</div>
+```

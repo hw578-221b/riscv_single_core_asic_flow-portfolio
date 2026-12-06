@@ -1,0 +1,18 @@
+### Synthesis Reports
+- [dc-clock-gating](reports/dc-clock-gating.rpt)
+- [dc-gated-area](reports/dc-gated-area.rpt)
+- [dc-gated-power](reports/dc-gated-power.rpt)
+- [dc-gated-timing](reports/dc-gated-timing.rpt)
+- [dc-ungated-area](reports/dc-ungated-area.rpt)
+- [dc-ungated-power](reports/dc-ungated-power.rpt)
+- [dc-ungated-timing](reports/dc-ungated-timing.rpt)
+
+### Physical Design Reports
+- [fc-FF-hold](reports/fc-FF-hold.rpt)
+- [fc-FF-setup](reports/fc-FF-setup.rpt)
+- [fc-final-qor](reports/fc-final-qor.rpt)
+- [fc-route-check](reports/fc-route-check.rpt)
+- [fc-SS-hold](reports/fc-SS-hold.rpt)
+- [fc-SS-setup](reports/fc-SS-setup.rpt)
+- [fc-TT-hold](reports/fc-TT-hold.rpt)
+- [fc-TT-setup](reports/fc-TT-setup.rpt)

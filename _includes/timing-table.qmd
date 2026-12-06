@@ -1,0 +1,5 @@
+| Corner | Worst reported setup slack (ns) | Worst reported hold slack (ns) | Reported timing |
+|---|---|---|---|
+| SS | +0.00202 | +0.02847 | Met |
+| TT | +1.60732 | +0.02811 | Met |
+| FF | +1.72757 | +0.00007 | Met |

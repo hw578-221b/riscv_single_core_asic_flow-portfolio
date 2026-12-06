@@ -1,0 +1,53 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+  resources:
+    - assets/**
+    - data/**
+    - reports/**
+website:
+  title: "RISC-V · Architecture to Layout"
+  description: "A data-led engineering case study: RISC-V processor, L1 cache optimization, branch prediction, and physical implementation in Nangate 45 nm."
+  navbar:
+    title: "RISC-V / 45 nm"
+    background: light
+    left:
+      - href: index.qmd#architecture
+        text: Architectural Analysis
+      - href: index.qmd#asic-synthesis
+        text: Synthesis
+      - href: index.qmd#physical-design
+        text: Physical Design
+      - href: index.qmd#ppa-analysis
+        text: PPA Analysis
+      - href: index.qmd#conclusions
+        text: Conclusions
+      - href: index.qmd#references-data
+        text: Code & Data
+      - href: index.qmd#acknowledgement
+        text: Acknowledgement
+      - href: index.qmd#ai-usage
+        text: AI Usage
+  page-footer:
+    left: "RISC-V processor + L1 caches · Nangate 45 nm"
+    right: "Architecture → synthesis → physical implementation"
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    toc-title: "On this page"
+    toc-depth: 2
+    title-block-banner: false
+    anchor-sections: true
+    smooth-scroll: true
+    link-external-newwindow: true
+    include-after-body: assets/scripts.html
+    grid:
+      body-width: 1100px
+      margin-width: 210px
+      sidebar-width: 0px
+execute:
+  echo: false

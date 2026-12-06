@@ -1,0 +1,3 @@
+For improve congestion:
+core utilization 50->70%
+increase Vdd-Vss power stripe spacing 1->3um

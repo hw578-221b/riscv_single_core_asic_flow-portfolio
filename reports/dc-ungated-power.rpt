@@ -1,0 +1,239 @@
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+Warning: Design has unannotated primary inputs. (PWR-414)
+Warning: Design has unannotated sequential cell outputs. (PWR-415)
+ 
+****************************************
+Report : power
+        -hier
+        -analysis_effort low
+Design : lab4_sys_SingleCoreSys
+Version: X-2025.06-SP4
+Date   : Fri Nov 20 15:52:41 2026
+****************************************
+
+
+Library(s) Used:
+
+    NangateOpenCellLibrary_slow (File: /home/hwang/EDA/projects/single-core-asic-flow/std_cells/NangateOpenCellLibrary_slow.db)
+
+
+Operating Conditions: slow   Library: NangateOpenCellLibrary_slow
+Wire Load Model Mode: top
+
+Design        Wire Load Model            Library
+------------------------------------------------
+lab4_sys_SingleCoreSys 5K_hvratio_1_1    NangateOpenCellLibrary_slow
+
+
+Global Operating Voltage = 0.95 
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000ff
+    Time Units = 1ns
+    Dynamic Power Units = 1uW    (derived from V,C,T units)
+    Leakage Power Units = 1nW
+
+
+--------------------------------------------------------------------------------
+                                       Switch   Int      Leak     Total
+Hierarchy                              Power    Power    Power    Power    %
+--------------------------------------------------------------------------------
+lab4_sys_SingleCoreSys                  193.971 1.07e+04 7.11e+05 1.16e+04 100.0
+  dcache (lab3_mem_CacheAlt_p_num_banks1_0)
+                                         48.557 4.11e+03 2.44e+05 4.40e+03  38.0
+    dpath (lab3_mem_CacheAltDpath_p_num_banks1_0)
+                                         42.041 4.04e+03 2.37e+05 4.32e+03  37.3
+      memreq_addr_mux (vc_Mux2_p_nbits32_5)
+                                          0.139 6.90e-02  567.461    0.776   0.0
+      evict_addr_reg (vc_EnResetReg_p_nbits32_0)
+                                          0.808   40.815 1.79e+03   43.414   0.4
+      way_evict_mux (vc_Mux2_p_nbits32_6)
+                                       6.15e-02    0.101  552.990    0.716   0.0
+      word_select_mux (vc_Mux4_p_nbits32_0)
+                                          2.940    0.321 1.21e+03    4.477   0.0
+      read_data_reg (vc_EnResetReg_p_nbits128_0)
+                                          3.716  187.769 9.05e+03  200.538   1.7
+      read_data_zero_mux (vc_Mux2_p_nbits128_0)
+                                       2.66e-02 1.80e-03 1.38e+03    1.408   0.0
+      data_array (vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0)
+                                          8.216 2.98e+03 1.67e+05 3.16e+03  27.3
+      tag_array_way1 (vc_CombinationalBitSRAM_1rw_p_data_nbits25_p_num_entries8_0)
+                                          1.378  291.205 1.58e+04  308.403   2.7
+      tag_array_way0 (vc_CombinationalBitSRAM_1rw_p_data_nbits25_p_num_entries8_1)
+                                          1.390  291.019 1.58e+04  308.220   2.7
+      write_data_mux (vc_Mux2_p_nbits128_1)
+                                          5.552    2.244 6.59e+03   14.386   0.1
+      memresp_data_reg (vc_EnResetReg_p_nbits128_1)
+                                         11.746  149.329 9.07e+03  170.147   1.5
+      wben_mux (vc_Mux2_p_nbits16_0)      0.224    0.420  324.243    0.968   0.0
+      cachereq_data_reg (vc_EnResetReg_p_nbits32_1)
+                                          0.876   46.626 2.03e+03   49.536   0.4
+      cachereq_addr_reg (vc_EnResetReg_p_nbits32_2)
+                                          2.761   46.614 2.86e+03   52.236   0.5
+      cachereq_type_reg (vc_EnResetReg_p_nbits4_0)
+                                       1.02e-03    1.456   89.358    1.546   0.0
+    ctrl (lab3_mem_CacheAltCtrl_p_num_banks1_0)
+                                          6.523   67.374 6.94e+03   80.841   0.7
+      use_bits (vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_0)
+                                          0.825   11.974 1.05e+03   13.845   0.1
+      dirty_bits_way1 (vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_1)
+                                          0.792   11.956 1.05e+03   13.795   0.1
+      dirty_bits_way0 (vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_2)
+                                          0.794   11.961 1.05e+03   13.802   0.1
+      valid_bits_way1 (vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_3)
+                                          0.675   11.954 1.04e+03   13.668   0.1
+      valid_bits_way0 (vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_4)
+                                          0.679   11.924 1.04e+03   13.643   0.1
+  icache (lab3_mem_CacheAlt_p_num_banks1_1)
+                                         68.864 4.06e+03 2.36e+05 4.36e+03  37.7
+    dpath (lab3_mem_CacheAltDpath_p_num_banks1_1)
+                                         60.183 3.99e+03 2.29e+05 4.28e+03  37.0
+      memreq_addr_mux (vc_Mux2_p_nbits32_7)
+                                          0.449    0.121  566.341    1.136   0.0
+      evict_addr_reg (vc_EnResetReg_p_nbits32_3)
+                                          0.996   40.639 1.79e+03   43.429   0.4
+      way_evict_mux (vc_Mux2_p_nbits32_8)
+                                          0.722    0.122  526.192    1.370   0.0
+      word_select_mux (vc_Mux4_p_nbits32_1)
+                                          1.207    0.709 1.23e+03    3.144   0.0
+      read_data_reg (vc_EnResetReg_p_nbits128_2)
+                                         13.535  187.267 8.40e+03  209.197   1.8
+      read_data_zero_mux (vc_Mux2_p_nbits128_2)
+                                          2.765 9.10e-02 1.38e+03    4.236   0.0
+      data_array (vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_1)
+                                         12.467 2.98e+03 1.67e+05 3.16e+03  27.3
+      tag_array_way1 (vc_CombinationalBitSRAM_1rw_p_data_nbits25_p_num_entries8_2)
+                                          0.800  289.653 1.58e+04  306.265   2.6
+      tag_array_way0 (vc_CombinationalBitSRAM_1rw_p_data_nbits25_p_num_entries8_3)
+                                          0.156  290.993 1.59e+04  307.037   2.7
+      write_data_mux (vc_Mux2_p_nbits128_3)
+                                          7.188    0.927 1.43e+03    9.542   0.1
+      memresp_data_reg (vc_EnResetReg_p_nbits128_3)
+                                         14.760  154.322 9.08e+03  178.160   1.5
+      wben_mux (vc_Mux2_p_nbits16_1)      0.330    0.426  323.217    1.079   0.0
+      cachereq_addr_reg (vc_EnResetReg_p_nbits32_5)
+                                          4.126   46.830 2.90e+03   53.856   0.5
+    ctrl (lab3_mem_CacheAltCtrl_p_num_banks1_1)
+                                          8.682   68.690 7.09e+03   84.459   0.7
+      use_bits (vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_5)
+                                          1.153   11.671 1.09e+03   13.910   0.1
+      dirty_bits_way1 (vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_6)
+                                          0.435   11.918 1.04e+03   13.391   0.1
+      dirty_bits_way0 (vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_7)
+                                          0.373   11.882 1.05e+03   13.302   0.1
+      valid_bits_way1 (vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_8)
+                                          0.351   11.569 1.04e+03   12.957   0.1
+      valid_bits_way0 (vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_9)
+                                          0.215   11.886 1.03e+03   13.131   0.1
+  proc (lab2_proc_ProcAlt_p_num_cores1_p_commit0)
+                                         73.909 2.50e+03 2.31e+05 2.80e+03  24.2
+    dpath (lab2_proc_ProcAltDpath_p_num_cores1)
+                                         59.425 2.16e+03 2.00e+05 2.42e+03  21.0
+      stats_en_reg_W (vc_EnResetReg_32_00000000_0)
+                                          1.037   46.654 2.08e+03   49.769   0.4
+      wb_result_reg_W (vc_EnResetReg_32_00000000_1)
+                                          5.606   46.161 2.05e+03   53.813   0.5
+      wb_result_sel_mux_M (vc_Mux2_p_nbits32_9)
+                                          0.301    0.251  653.675    1.206   0.0
+      ex_result_reg_M (vc_EnResetReg_32_00000000_2)
+                                          1.051   46.743 2.88e+03   50.673   0.4
+      ex_result_sel_mux_X (vc_Mux3_p_nbits32_0)
+                                          0.779    0.602 2.01e+03    3.390   0.0
+      imul (lab1_imul_IntMulAlt)          4.102  145.370 2.58e+04  175.250   1.5
+        datapath (dpath)                  4.089  142.464 2.55e+04  172.043   1.5
+          add_mux (vc_Mux2_p_nbits32_0)
+                                       2.08e-03 6.44e-04  716.537    0.719   0.0
+          adder (vc_Adder_p_nbits32_0)    1.222    0.874 3.58e+03    5.673   0.0
+          result_reg (vc_EnReg_p_nbits32_0)
+                                          0.000   46.555 2.67e+03   49.229   0.4
+          result_mux (vc_Mux2_p_nbits32_1)
+                                          0.000    0.000  334.103    0.334   0.0
+          a_shift (vc_LeftLogicalShifter_p_nbits32_p_shamt_nbits5)
+                                          1.325    1.191 5.40e+03    7.919   0.1
+          b_shift (vc_RightLogicalShifter_p_nbits32_p_shamt_nbits5)
+                                          0.132    0.101 5.51e+03    5.741   0.0
+          a_reg (vc_Reg_p_nbits32_0)      1.042   46.232 1.68e+03   48.958   0.4
+          b_reg (vc_Reg_p_nbits32_1)   6.20e-02   46.871 1.69e+03   48.627   0.4
+          a_mux (vc_Mux2_p_nbits32_2)     0.144    0.473  668.686    1.286   0.0
+          b_mux (vc_Mux2_p_nbits32_3)  5.43e-03 1.83e-02  681.948    0.706   0.0
+          trailing_zero_counter (TrailingZeroCounter32)
+                                          0.144    0.144 2.39e+03    2.681   0.0
+        control (FSMctl)               1.29e-02    2.906  287.555    3.207   0.0
+      alu (lab2_proc_ProcDpathAlu)        8.836    7.939 2.94e+04   46.140   0.4
+        cond_eq_comp (vc_EqComparator_p_nbits32)
+                                          0.563    1.288 1.34e+03    3.187   0.0
+      pc_incr_X (vc_Incrementer_p_nbits32_p_inc_value4_0)
+                                          0.629    0.468 1.37e+03    2.464   0.0
+      dmem_write_data_reg_X (vc_EnResetReg_32_00000000_3)
+                                          0.680   46.839 2.85e+03   50.366   0.4
+      br_target_reg_X (vc_EnResetReg_32_00000000_4)
+                                          1.757   46.818 2.91e+03   51.482   0.4
+      op2_reg_X (vc_EnResetReg_32_00000000_5)
+                                          0.983   46.999 2.84e+03   50.826   0.4
+      op1_reg_X (vc_EnResetReg_32_00000000_6)
+                                          2.561   46.741 2.88e+03   52.185   0.5
+      pc_reg_X (vc_EnResetReg_p_nbits32_6)
+                                          1.582   46.729 2.54e+03   50.848   0.4
+      pc_plus_imm_D (vc_Adder_p_nbits32_1)
+                                          3.946    2.898 4.05e+03   10.896   0.1
+      op2_sel_mux_D (vc_Mux3_p_nbits32_1)
+                                          0.657    0.564 1.88e+03    3.100   0.0
+      op1_sel_mux_D (vc_Mux2_p_nbits32_10)
+                                          0.367    0.518 1.33e+03    2.212   0.0
+      csrr_sel_mux_D (vc_Mux3_p_nbits32_2)
+                                          0.829    1.740  596.196    3.164   0.0
+      op2_byp_mux_D (vc_Mux4_p_nbits32_2)
+                                       1.44e-02 1.78e-02 1.89e+03    1.924   0.0
+      op1_byp_mux_D (vc_Mux4_p_nbits32_3)
+                                       8.62e-03 1.53e-02 1.71e+03    1.731   0.0
+      rf (vc_Regfile_2r1w_zero)           9.074 1.49e+03 9.32e+04 1.59e+03  13.8
+        rfile (vc_Regfile_2r1w_p_data_nbits32_p_num_entries32)
+                                          6.647 1.49e+03 9.24e+04 1.59e+03  13.7
+      imm_gen_D (lab2_proc_ProcDpathImmGen)
+                                          1.396    0.924 1.25e+03    3.574   0.0
+      inst_unpack (lab2_proc_tinyrv2_encoding_InstUnpack_0)
+                                          0.602    0.229  123.368    0.954   0.0
+      inst_D_reg (vc_EnResetReg_32_00000000_7)
+                                          3.241   47.042 2.89e+03   53.176   0.5
+      pc_reg_D (vc_EnResetReg_p_nbits32_7)
+                                          1.762   44.746 2.88e+03   49.386   0.4
+      pc_sel_mux_F (vc_Mux4_p_nbits32_4)
+                                          0.950    1.035 3.47e+03    5.458   0.0
+      pc_incr_F (vc_Incrementer_p_nbits32_p_inc_value4_1)
+                                          0.952    0.932 1.40e+03    3.280   0.0
+      pc_reg_F (vc_EnResetReg_32_000001fc)
+                                          4.561   44.344 2.97e+03   51.880   0.4
+    ctrl (lab2_proc_ProcAltCtrl)          8.770   91.351 1.04e+04  110.537   1.0
+    proc2mngr_queue (vc_Queue_2_32_1)     0.846   48.434 3.48e+03   52.756   0.5
+      genblk1_dpath (vc_QueueDpath1_2_32)
+                                          0.829   46.969 3.33e+03   51.125   0.4
+        genblk1_bypass_mux (vc_Mux2_p_nbits32_4)
+                                          0.829    0.414  588.340    1.832   0.0
+        qstore_reg (vc_EnReg_p_nbits32_1)
+                                          0.000   46.555 2.74e+03   49.293   0.4
+      genblk1_ctrl (vc_QueueCtrl1_2_0) 1.66e-02    1.466  148.757    1.631   0.0
+    dmem_queue (vc_Queue_2_78_1)          0.240   96.751 8.09e+03  105.077   0.9
+      genblk1_dpath (vc_QueueDpath1_2_78)
+                                          0.211   95.283 7.89e+03  103.384   0.9
+        genblk1_bypass_mux (vc_Mux2_p_nbits78_0)
+                                          0.194    0.456 2.21e+03    2.860   0.0
+        qstore_reg (vc_EnReg_p_nbits78)
+                                       1.71e-02   94.827 5.68e+03  100.524   0.9
+      genblk1_ctrl (vc_QueueCtrl1_2_1) 2.91e-02    1.468  195.346    1.693   0.0
+    imem_respstream_drop_unit (lab2_proc_DropUnit_p_msg_nbits48)
+                                          0.577    2.284  446.011    3.307   0.0
+    imem_queue (vc_Queue_2_78_2)          4.058   92.642 8.08e+03  104.775   0.9
+      genblk1_dpath (vc_QueueDpath_2_78_2)
+                                          1.763   87.770 7.50e+03   97.037   0.8
+        genblk1_bypass_mux (vc_Mux2_p_nbits78_1)
+                                          0.237    0.358 2.02e+03    2.619   0.0
+        qstore (vc_Regfile_1r1w_p_data_nbits78_p_num_entries2)
+                                          1.526   87.413 5.48e+03   94.419   0.8
+      genblk1_ctrl (vc_QueueCtrl_2_2)     2.295    4.871  571.895    7.738   0.1
+        full_reg (vc_ResetReg_p_nbits1_0)
+                                       2.46e-04    1.466   73.717    1.540   0.0
+        deq_ptr_reg (vc_ResetReg_p_nbits1_1)
+                                          0.333    1.370   82.192    1.785   0.0
+        enq_ptr_reg (vc_ResetReg_p_nbits1_2)
+                                       9.10e-02    1.385   74.251    1.550   0.0
+1

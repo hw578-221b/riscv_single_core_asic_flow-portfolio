@@ -1,0 +1,144 @@
+### Floorplanning Optimization {#floorplanning}
+
+Floorplan and powerplan optimization are performed under baseline architecture design. Here, by increasing core utilization from 50% to 70%, we **decreased the die area by 27.8%**, while also **reduced local routing congestion**.
+
+```{=html}
+<div id="fig-cell-occupation" class="physical-figure-group" role="group" aria-labelledby="cell-occupation-title">
+<p class="physical-figure-title" id="cell-occupation-title">Standard cell occupation mapping at different core utilization rate</p>
+<div class="physical-pair">
+  <figure>
+    <a href="assets/physical/cells-50.png"><img src="assets/physical/cells-50.png" alt="Standard-cell occupation at 50% target core utilization, with open space between cell clusters." loading="lazy"></a>
+    <figcaption><strong>50% core utilization</strong><span>329.5 × 329.5 µm die</span><span>108,570 µm²</span></figcaption>
+  </figure>
+  <figure>
+    <a href="assets/physical/cells-70.png"><img src="assets/physical/cells-70.png" alt="Denser standard-cell occupation at 70% target core utilization." loading="lazy"></a>
+    <figcaption><strong>70% core utilization</strong><span>280 × 280 µm die</span><span>78,400 µm² <b class="physical-gain">27.8% smaller</b></span></figcaption>
+  </figure>
+</div>
+</div>
+```
+
+Higher utilization reduces die area but **leaves less room for routing and ECO repair**. Lower utilization provides more whitespace at the **cost of a larger die** and potentially longer wires. Here, two different core ultilization rates are compared to balance those effects achieve better PPA results.
+
+```{=html}
+<div id="fig-congestion-comparison" class="physical-figure-group" role="group" aria-labelledby="congestion-comparison-title">
+<p class="physical-figure-title" id="congestion-comparison-title">Congestion map comparison for Metal2 layer</p>
+<div class="physical-pair">
+  <figure>
+    <a href="assets/physical/congestion-50.png"><img src="assets/physical/congestion-50.png" alt="50% utilization congestion map with metal2 overflow markers across the floorplan." loading="lazy"></a>
+    <figcaption><strong>50% utilization</strong><span>More visible congestion hot spots</span></figcaption>
+  </figure>
+  <figure>
+    <a href="assets/physical/congestion-70.png"><img src="assets/physical/congestion-70.png" alt="70% utilization congestion map with fewer visible metal2 overflow markers." loading="lazy"></a>
+    <figcaption><strong>70% utilization</strong><span><b class="physical-gain">Fewer</b> visible congestion hot spots</span></figcaption>
+  </figure>
+</div>
+<div class="overflow-key" aria-label="Metal2 congestion color legend">
+<p class="overflow-key-title">GRC overflow <span>(routing demand − capacity)</span></p>
+<ul class="overflow-key-bins">
+<li><span class="overflow-key-color" style="background:#006db5" aria-hidden="true"></span><span>1–2</span></li>
+<li><span class="overflow-key-color" style="background:#016b6d" aria-hidden="true"></span><span>2–3</span></li>
+<li><span class="overflow-key-color" style="background:#008a21" aria-hidden="true"></span><span>3–4</span></li>
+<li><span class="overflow-key-color" style="background:#21c34a" aria-hidden="true"></span><span>4–5</span></li>
+<li><span class="overflow-key-color" style="background:#ffcb39" aria-hidden="true"></span><span>5–6</span></li>
+<li><span class="overflow-key-color" style="background:#de9600" aria-hidden="true"></span><span>6–7</span></li>
+<li><span class="overflow-key-color" style="background:#ff0000" aria-hidden="true"></span><span>7–12</span></li>
+</ul>
+</div>
+</div>
+```
+
+The optimized 70% run shows **fewer congestion hot spots despite its smaller die**. [Post-CTS congestion report](reports/physical/postCTScongestion-70.rpt) show that total overflow falls from 559 to 531. This run also uses the wider VDD–VSS spacing discussed below.
+
+| Metric | 50% utilization | 70% utilization |
+|---|---:|---:|
+| Total overflow | 559 | 531 |
+| Maximum overflow | 5 | 4 |
+| GRCs with overflow | 416 | 407 |
+| GRCs with overflow (%) | 0.37% | 0.50% |
+| Horizontal / vertical overflow | 9 / 550 | 12 / 519 |
+
+<p class="physical-caption">Source: [post-CTS congestion report-50%](reports/physical/postCTScongestion-50.rpt), [post-CTS congestion report-70%](reports/physical/postCTScongestion-70.rpt), [Floorplan optimization script](https://github.com/hw578-221b/riscv_single_core_asic_flow/blob/main/op_runs/floorplan_areaop.tcl). GRC stands for global routing cells.</p>
+
+### Post-route Setup / Hold ECO Repair {#timing-eco}
+
+At 70% utilization with 3.5 ns cycle time constraint, initial route casued [several hold violations](reports/physical/initial/FUNC_FF_hold.rpt), including serveral **FF->output** paths and one **FF->FF** path. First ECO tried inserting `BUF_X1` into the affected paths, this adds delay and fixed hold violations. However, the buffer on `icache_miss` **also lies on a setup-critical path**, creating a setup violation. Second ECO resizing it to `BUF_X2`, which have higher drive strength thus lower delay. This turns out solved the setup violation while retaining enough hold margin.
+
+| Stage | ECO action | Worst setup slack (ns) | Worst hold slack (ns) |
+|---|---|---:|---:|
+| Initial route | No ECO | +0.00195 | −0.00115 |
+| Hold repair | Insert `BUF_X1` | −0.02094 | +0.00007 |
+| Setup recovery | Resize shared buffer to `BUF_X2` | +0.00202 | +0.00007 |
+
+<p class="physical-caption">Worst slack across SS, TT and FF. Expand below to follow the representative paths ending at <code>icache_miss</code>.</p>
+
+<details class="physical-detail timing-detail" open>
+<summary>Stage 1: Initial route — hold violation</summary>
+
+The FF hold path reaches `icache_miss` too early, with −0.00069 ns slack.
+
+{{< include _includes/initial-icache-hold.qmd >}}
+
+[Initial hold report](reports/physical/initial/FUNC_FF_hold.rpt)
+
+</details>
+
+<details class="physical-detail timing-detail">
+<summary>Stage 2: BUF_X1 insertion — hold passes, setup fails</summary>
+
+`eco_cell_5_0` adds delay near the shared output. The SS setup path now has **−0.02094 ns** slack.
+
+{{< include _includes/x1-icache-setup.qmd >}}
+
+[Setup report](reports/physical/buf-x1/FUNC_SS_setup.rpt) / [Hold report](reports/physical/buf-x1/FUNC_FF_hold.rpt) / [BUF_X1 insertion script](https://github.com/hw578-221b/riscv_single_core_asic_flow/blob/main/tcl/route_hold_fix3_eco.tcl)
+
+</details>
+
+<details class="physical-detail timing-detail">
+<summary>Stage 3: BUF_X2 resizing — setup and hold pass</summary>
+
+The same output has **+0.02110 ns setup slack** at SS and **+0.01405 ns hold slack** at FF after resizing.
+
+**Setup path**
+
+{{< include _includes/x2-icache-setup.qmd >}}
+
+**Hold path**
+
+{{< include _includes/x2-icache-hold.qmd >}}
+
+[Setup path report](reports/physical/buf-x2/FUNC_SS_setup.rpt) / [Hold path report](reports/physical/buf-x2/FUNC_FF_hold.rpt) / [BUF_X2 resizing script](https://github.com/hw578-221b/riscv_single_core_asic_flow/blob/main/tcl/route_hold_fix4_eco.tcl)
+
+</details>
+
+**Timing closure across corners**
+
+{{< include _includes/timing-table.qmd >}}
+
+Setup and hold close across SS, TT and FF at 3.5 ns (≈286 MHz). [Route checks](reports/physical/buf-x2/route_check.rpt) report 0 DRCs and 0 open nets.
+
+### Power Planning Optimization {#power-planning}
+
+The [figure](#fig-power-via-capacity) below shows reduced GRC capacity near the VDD and VSS power vias. The via stacks extend from M6 power stripes through M2, consuming signal-routing resources. Congestion therefore tends to cluster along the power stripes, as also seen in the [Metal2 congestion map comparison](#fig-congestion-comparison).
+
+```{=html}
+<figure class="physical-wide" id="fig-power-via-capacity" aria-labelledby="power-via-title">
+<p class="physical-figure-title" id="power-via-title">M2 routing capacity near the power via</p>
+  <a href="assets/physical/metal2-power-vias.png"><img src="assets/physical/metal2-power-vias.png" alt="Metal2 congestion detail at 50% utilization, showing reduced routing capacity around the VDD and VSS power-via regions." loading="lazy"></a>
+</figure>
+```
+
+Increasing stripe pitch may reduce power-grid density and could worsen IR drop. So first trial instead **increases VDD–VSS spacing from 1 to 3 µm**, keeping the 17 µm pitch and 1 µm stripe width. This turns ouut relieved placement-stage routing congestion as shown in the table below
+
+<details class="physical-detail">
+<summary>Placement congestion under different Vdd-Vss spacing</summary>
+
+| Placement congestion | 1 µm spacing | 3 µm spacing |
+|---|---:|---:|
+| Total overflow | 663 | **619 (−6.6%)** |
+| GRCs with overflow | 480 | **451 (−6.0%)** |
+| Maximum overflow | 5 | **4** |
+
+[1 µm placement congestion report](reports/physical/placement-spacing-1um.rpt) / [3 µm placement congestion report](reports/physical/placement-spacing-3um.rpt) / [Power-plan optimization script](https://github.com/hw578-221b/riscv_single_core_asic_flow/blob/main/op_runs/power_plan_areaop.tcl)
+
+</details>

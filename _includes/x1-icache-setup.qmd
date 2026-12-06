@@ -1,0 +1,50 @@
+```text
+  Startpoint: proc/dpath/op1_reg_X/q_reg_4_ (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: icache_miss (output port clocked by CLK)
+  Mode: FUNC
+  Corner: SS
+  Scenario: FUNC_SS
+  Path Group: **reg2out_default**
+  Path Type: max
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.30577      0.30577
+
+  proc/dpath/op1_reg_X/q_reg_4_/CK (DFF_X1)        0.08997      0.00000      0.30577 r
+  proc/dpath/op1_reg_X/q_reg_4_/Q (DFF_X1)         0.16760      0.48096      0.78672 r
+  proc/dpath/alu/U644/ZN (INV_X1)                  0.05362      0.10000      0.88673 f
+  proc/dpath/alu/U529/ZN (AND2_X1)                 0.03328      0.14294      1.02966 f
+  proc/dpath/alu/ctmTdsLR_1_3216/ZN (NOR4_X1)      0.17935      0.27954      1.30920 r
+  proc/dpath/alu/U559/ZN (NAND3_X1)                0.05556      0.12533      1.43454 f
+  proc/dpath/alu/U200/ZN (NAND4_X1)                0.05255      0.08913      1.52367 r
+  proc/dpath/alu/U107/ZN (NAND2_X1)                0.05398      0.08881      1.61247 f
+  proc/dpath/alu/ctmTdsLR_2_933/ZN (NAND3_X1)      0.04038      0.07151      1.68398 r
+  proc/dpath/alu/ctmTdsLR_3_934/ZN (OAI211_X1)     0.10189      0.15196      1.83594 f
+  proc/ctrl/U47/ZN (OAI211_X1)                     0.11713      0.19104      2.02698 r
+  proc/ctrl/ctmTdsLR_1_2968/ZN (NAND3_X1)          0.05768      0.11005      2.13703 f
+  proc/ctrl/U79/ZN (NAND2_X1)                      0.03487      0.06884      2.20587 r
+  proc/ctrl/ctmTdsLR_1_3160/ZN (NAND4_X1)          0.04097      0.07809      2.28395 f
+  proc/ctrl/ctmTdsLR_1_3187/ZN (OAI21_X1)          0.12138      0.10286      2.38682 r
+  proc/ctrl/U41/ZN (NOR2_X1)                       0.03502      0.06649      2.45331 f
+  proc/imem_respstream_drop_unit/U3/ZN (NOR2_X1)   0.11589      0.15503      2.60834 r
+  proc/ctrl/U28/ZN (NAND2_X1)                      0.04135      0.06365      2.67199 f
+  proc/ctrl/U27/ZN (NAND2_X1)                      0.04063      0.06784      2.73983 r
+  proc/imem_respstream_drop_unit/U37/ZN (OR2_X1)   0.06062      0.11814      2.85797 r
+  U89/ZN (AND3_X2)                                 0.08278      0.19098      3.04895 r
+  eco_cell_5_0/Z (BUF_X1)                          0.09481      0.16983      3.21878 r
+  icache_miss (out)                                0.09481      0.00038      3.21917 r
+  data arrival time                                                          3.21917
+
+  clock CLK (rise edge)                                         3.50000      3.50000
+  clock network delay (propagated)                              0.47821      3.97821
+  clock uncertainty                                            -0.08000      3.89821
+  output external delay                                        -0.70000      3.19821
+  data required time                                                         3.19822
+  -------------------------------------------------------------------------------------------
+  data required time                                                         3.19822
+  data arrival time                                                         -3.21917
+  -------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                          -0.02094
+```

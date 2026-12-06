@@ -1,0 +1,47 @@
+****************************************
+Report : constraint
+        -all_violators
+Design : lab4_sys_SingleCoreSys
+Version: X-2025.06
+Date   : Wed Nov 25 22:35:27 2026
+****************************************
+
+   late_timing
+   -----------
+
+Endpoint                         Path Delay     Path Required       CRP    Slack Group    Scenario
+----------------------------------------------------------------------------------------------------------
+icache_miss (out)                  3.22 r         3.20           0.00    -0.02   **reg2out_default**
+                                                                                          FUNC_SS
+
+   early_timing
+   -----------
+
+Endpoint                         Path Delay     Path Required       CRP    Slack Group    Scenario
+----------------------------------------------------------------------------------------------------------
+No paths.
+
+   Mode: FUNC Corner: SS
+   Scenario: FUNC_SS
+  ---------------------------------------------------------------------------
+   Number of max_transition violation(s): 0
+
+   Mode: FUNC Corner: SS
+   Scenario: FUNC_SS
+  ---------------------------------------------------------------------------
+   Number of max_capacitance violation(s): 0
+
+
+   Mode: FUNC Corner: SS
+   Scenario: FUNC_SS
+  ---------------------------------------------------------------------------
+   Number of min_capacitance violation(s): 0
+
+  Mode: FUNC
+  Corner: SS
+  Scenario: FUNC_SS
+
+  ---------------------------------------------------------------------------
+   Number of min_pulse_width violation(s): 0
+   Total number of violation(s): 0
+1

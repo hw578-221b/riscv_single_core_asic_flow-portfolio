@@ -1,0 +1,70 @@
+To evaluate whether BTB branch prediction and single-cycle cache read hits offer **a better power, area, and performance trade-off**, the Cache + BTB design (alternative design) in the [Design Table](#design-comparison) is synthesized and physically implemented using the same physical-design parameters as the baseline.
+
+### Clock Period and Critical Path
+
+For the alternative design, the final post-route clock period increases from **3.50 ns to 4.11 ns (286 → 243 MHz)**. The single-cycle cache adds a longer combinational path from tag lookup to the processor.
+
+**Comparing the critical path in the two design:**
+
+- Baseline (`ProcAlt` + `CacheAlt`): the worst path is inside the multiplier, from `b_reg` through the trailing-zero counter and shift logic to `a_reg`.
+- Alternative (`ProcAltBTB` + `CacheAltOp1`): after `tag_array_way0`, tag-match logic drives the cache controller and `parallel_rd_mux`. The path continues through word selection and processor bypass logic to the multiplier's `a_reg`. The baseline's registered cache read-data path breaks this same-cycle chain.
+
+```{=html}
+<figure class="ppa-path-figure" id="fig-alternative-critical-path">
+<div class="ppa-path-flow" aria-label="Critical path from cache address register to multiplier register in alternative design">
+  <span>D-cache address register</span><b aria-hidden="true">→</b>
+  <span>Tag array + match</span><b aria-hidden="true">→</b>
+  <span>Cache control</span><b aria-hidden="true">→</b>
+  <span class="ppa-path-focus">parallel_rd_mux</span><b aria-hidden="true">→</b>
+  <span>Word select + bypass</span><b aria-hidden="true">→</b>
+  <span>Multiplier A register</span>
+</div>
+<figcaption>Illustration of critical path in the alternative design</figcaption>
+</figure>
+```
+
+<details class="physical-detail timing-detail">
+<summary>Baseline critical path — 3.50 ns clock</summary>
+
+**SS setup slack: +0.00202 ns.** Multiplier `b_reg[5]` → `a_reg[21]`.
+
+{{< include _includes/ppa-baseline-path.qmd >}}
+
+[Full baseline setup report](reports/ppa/baseline/FUNC_SS_setup.rpt)
+
+</details>
+
+<details class="physical-detail timing-detail">
+<summary>Alternative critical path — 4.11 ns clock</summary>
+
+**SS setup slack: +0.00963 ns.** D-cache `cachereq_addr_reg[4]` → multiplier `a_reg[11]`.
+
+The `XNOR2` immediately after `tag_array_way0` starts the tag comparison. Its result passes through `dcache/ctrl` to `parallel_rd_mux`, selecting read data without waiting for the cache read-data register.
+
+{{< include _includes/ppa-optimized-path.qmd >}}
+
+[Full optimized setup report](reports/ppa/optimized/FUNC_SS_setup.rpt)
+
+</details>
+
+### Power, Area and Execution Time
+
+Despite the **17.4% longer clock period**, the optimized design achieves **2.47× geometric mean performance speedup** across five benchmarks. **Execution time reduces by 59.6%**, with **5.7% more cell area**.
+
+{{< include _includes/ppa-summary-chart.qmd >}}
+
+<p class="physical-caption">Execution time = cycles/program × clock period. Cycles/program comes from [architectural benchmarking data](#metric-label), clock period comes from post-route timing closure clock period. Power is the post-route SS estimate (0.95 V, 125°C), using vectorless activity at each design's operating clock. Area is final cell area. The geometric mean gives equal weight to each benchmark. </p>
+
+<details class="physical-detail">
+<summary>Execution-time comparison for all five benchmarks</summary>
+
+{{< include _includes/ppa-execution-table.qmd >}}
+
+</details>
+
+<details class="physical-detail">
+<summary>Exact PPA values and source reports</summary>
+
+{{< include _includes/ppa-source-table.qmd >}}
+
+</details>

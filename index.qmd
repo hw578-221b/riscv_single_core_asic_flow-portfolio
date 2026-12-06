@@ -1,0 +1,168 @@
+---
+title: "RISC-V Processor + L1 Caches"
+author:
+  - name: "Han Wang"
+    url: "https://www.linkedin.com/in/han-wang-510107264/"
+description: "Architecture trade-offs and ASIC implementation, supported by benchmark measurements and implementation reports."
+---
+
+```{=html}
+<section class="hero" aria-label="Project overview">
+  <div>
+    <p class="eyebrow">Computer architecture / Digital ASIC design</p>
+    <p class="author-line">By Han Wang · <em>Cornell University</em> <span aria-hidden="true"> · </span><a href="https://www.linkedin.com/in/han-wang-510107264/" target="_blank" rel="noopener">LinkedIn</a></p>
+    <h1>RISC-V processor<br>From architecture<br>to layout</h1>
+    <p class="lead">Five-stage pipelined processor with L1 caches: reducing execution cycles through read-hit latency and branch-prediction optimizations, then evaluate ASIC timing, power, and area.</p>
+    <br>
+    <div class="tags"><span>SystemVerilog</span><span>Synopsys DC / FC</span><span>Tcl</span><span>Nangate 45 nm</span></div>
+    <div class="hero-links"><a href="#architecture">Explore benchmark results</a><a href="#references-data">Source &amp; reports</a></div>
+  </div>
+  <figure><a href="assets/module_boundary.png" target="_blank" rel="noopener"><img src="assets/module_boundary.png" alt="Cell placement view of the single-core processor and caches, from the 70 percent target core utilization run." width="1293" height="1293"></a><figcaption> Module boundary showing cell placement under 70% target core utilization.</figcaption></figure>
+</section>
+<div class="metrics">
+  <div class="metric"><a href="#architecture"><strong>2.90×</strong><span>Cycles/program speedup</span><small> For single-cycle read cache + BTB</small></a></div>
+  <div class="metric"><a href="#architecture"><strong>2.47×</strong><span>Execution time speedup</span><small>In post-route PPA analysis</small></a></div>
+  <div class="metric"><a href="#physical-design"><strong>286 MHz</strong><span>Post-route clock speed</span><small>≈3.5ns</small></a></div>
+  <div class="metric"><a href="#asic-synthesis"><strong>68.6%</strong><span>Lower estimated power</span><small>Via DC clock-gating</small></a></div>
+</div>
+```
+
+## Project Overview {#overview}
+
+::: {.overview-highlight}
+> *A comprehensive comparison of architectural trade-offs in simulation and power, performance, and area (PPA) trade-offs in synthesis and physical design across different RISC-V single-core system designs.*
+:::
+
+| Design scope | Implementation |
+|---|---|
+| Processor | Five-stage RISC-V subset pipeline with operand bypassing, four-entry BTB variant |
+| Memory hierarchy | Two-way set-associative L1 instruction and data caches, with write-back, write-allocate and LRU replacement policy |
+| Design variant | Four-cycle vs. single-cycle cache read hits, processor w/o BTB prediction |
+| ASIC implementation | DC synthesis and clock gating with FC placement, CTS, routing, and timing ECOs, using [Nangate 45nm PDK](https://github.com/ABKGroup/NanGate45-Synopsys-Enablement) |
+<br>
+The architectural trade-off analysis compare 3 designs via microbenchmarking and simulation. The physical PPA trade-off analysis take 2 RTL designs in architectural analysis and compare them in separate ASIC implementation runs.
+
+## Architectural Trade-off Analysis {#architecture}
+
+Single-cycle cache read hits deliver **2.71×** geometric-mean speedup. Adding a four-entry BTB raises the combined result to **2.90×** across five microbenchmarks.
+
+### Architectural Design Comparison {#design-comparison}
+
+| Configuration | Processor Module | L1 read-hit latency | Changes |
+|---|---|---|---|
+| Baseline | `ProcAlt` | 4 cycles (`CacheAlt`) | - |
+| Cache optimization | `ProcAlt` | 1 cycle (`CacheAltOp1`) | Parallel tag check and data access |
+| Cache + BTB | `ProcAltBTB` | 1 cycle (`CacheAltOp1`) | Add 4-entry BTB prediction in F stage|
+
+### Benchmark Performance Comparison
+
+```{=html}
+<div class="chart-shell">
+  <div class="chart-toolbar">
+    <span id="metric-label">Metric</span>
+    <div class="metric-buttons" role="group" aria-labelledby="metric-label">
+      <button type="button" data-metric="speedup" aria-pressed="true">Speedup</button>
+      <button type="button" data-metric="cycles" aria-pressed="false">Cycles</button>
+      <button type="button" data-metric="cpi" aria-pressed="false">CPI</button>
+      <button type="button" data-metric="icache_access" aria-pressed="false">icache accesses</button>
+      <button type="button" data-metric="dcache_access" aria-pressed="false">dcache accesses</button>
+      <button type="button" data-metric="icache_miss_rate" aria-pressed="false">icache miss rate</button>
+      <button type="button" data-metric="dcache_miss_rate" aria-pressed="false">dcache miss rate</button>
+    </div>
+    <label class="baseline-toggle"><input id="show-baseline" type="checkbox" checked> Show baseline</label>
+  </div>
+  <div class="chart-legend"><span><i class="swatch" style="background:#8494a4"></i>Baseline</span><span><i class="swatch" style="background:#1266bd"></i>Cache optimization</span><span><i class="swatch" style="background:#bf541b"></i>Cache + BTB</span></div>
+  <div class="chart-scroll" id="benchmark-chart"><img src="assets/benchmark-speedup.svg" alt="Speedup across five microbenchmarks. Cache optimization: 2.71 times geometric mean; cache plus BTB: 2.90 times. Exact values follow in the results table." style="width:100%;min-width:690px"></div>
+  <p id="chart-detail" class="chart-live" aria-live="polite">Hover or focus a bar for exact measurements. On a small screen, swipe the chart horizontally.</p>
+  <p class="chart-caption" id="chart-caption">Speedup = baseline cycles / configuration cycles. The geometric mean gives equal weight to each benchmark.</p>
+</div>
+```
+
+<a href="data/benchmarks.csv" download>Download raw benchmarking data (CSV)</a>
+
+### Disscusions
+
+- **Cache read-hit latency is critical to the performance**: Reducing read-hit cycle from 4 to 1 achieved a 2.71× geomean speedup accrossing 5 benchmarks. This is due to increased instruction fetch throughput (see line trace), as icache access in those benchmarks are mostly read hit.
+- **BTB adds performace bonus by reducing mispredicted and squashed instructions**: This is supported as the total execution cycle reduction after adding BTB is almost equal to the reduction in instruction cache access.
+- **D-cache miss counts are unchanged**: This support the conclusion that cache performance improvement comes primarily from reducing access latency rather than reducing cache misses.
+
+<details>
+<summary>Micobenchmark name explaination</summary>
+
+- **vvadd:** Element-wise vector-vector add
+- **cmult:** Element-wise complex multiplication
+- **bsearch:** Binary search in a linear array of key/value pairs
+- **mfilt:** Masked convolution on a small image
+- **sort:** Array sorting using heap sort
+
+</details>
+
+### Line-trace Evidence {#line-traces}
+
+The supplied excerpts show one vvadd iteration loop with initial D-cache miss and a separate BTB branch/jump test.
+
+{{< include _includes/trace-evidence.qmd >}}
+
+## ASIC Synthesis {#asic-synthesis}
+
+Synthesis was done under **Nangate slow library (0.95V, 125C)**. Note that data and tag arrays in the cache are synthesize using flip-flops instead of dedicated SRAM macro, as this design assume combinational read SRAM behavior, while most open-source SRAM macros use synchronous read. Dynamic power part is estimated using default switching activity (static probability: 0.5, toggle rate: 0.1, for all ports except clk and reset).
+
+{{< include _includes/synthesis-table.qmd >}}
+
+Since the data and tag arrays are synthesized using flip-flops, one can see in [power report](reports/dc-ungated-power.rpt) that before clock gating, **data array** alone accounts for **54.6% of the total power**, while 94% of the power comsumption come from internal power (inside the std cells). This is anticipated as the **clock and clock inverters are always switching** even when the flip-flop doesn't recieve any new data. 
+
+Clock gating significantly reduces estimated power as shown in the table. It also reduces mapped cell area at the same 3.5 ns synthesis target. Here minimum gating bit width is set to 8 bits to **balance bewteen over inserting to many ICG cells and enough gating register coverage**, as data arrays have per-byte write enable. This achieve a good gated register coverage of **97.71%** accordin to the [clock gating report](reports/dc-clock-gating.rpt).
+
+## Physical Design & Timing Closure {#physical-design}
+
+This section shows the physical design and optimization process on the baseline design in the [Design Table](#design-comparison).
+
+{{< include _includes/physical-design.qmd >}}
+
+## PPA Analysis {#ppa-analysis}
+
+{{< include _includes/ppa-analysis.qmd >}}
+
+## Conclusions {#conclusions}
+
+This project connects RISC-V processor and L1 cache design, verification and architectural benchmarking with ASIC synthesis, physical optimization and timing closure using Nangate 45 nm.
+
+The alternative design combines single-cycle cache read hits with BTB prediction to achieve **2.47× geometric-mean speedup** accross 5 microbenchmarks, **reducing execution time by 59.6%** despite the **clock period increasing from 3.50 ns to 4.11 ns**. It requires **5.7% more cell area**, while estimated SS power is **5.9% lower** at the respective operating clocks. For the five tested workloads, the substantial execution-time improvement outweighs the modest area increase, making the **alternative design the better PPA trade-off** when performance is the priority.
+
+## Code & Data {#references-data}
+
+- [ASIC flow RTL and Scripts (Github)](https://github.com/hw578-221b/riscv_single_core_asic_flow)
+- [Microbenchmarking Suite and Performance Simulator (Github)](https://github.com/hw578-221b/ece4750-labs/tree/main/app)
+- [Original benchmarking data](data/benchmarks.csv)
+- [Optimized single cycle read cache controller](https://github.com/hw578-221b/ece4750-labs/blob/main/sim/lab3_mem/CacheAltCtrlOp1.v)
+- [BTB implementation](https://github.com/hw578-221b/riscv_single_core_asic_flow/blob/main/sim/lab2_proc/btb_proc.v)
+- [Synthesis script](https://github.com/hw578-221b/riscv_single_core_asic_flow/blob/main/tcl/synth.tcl) 
+- [Timing constraints setup](https://github.com/hw578-221b/riscv_single_core_asic_flow/blob/main/tcl/constraints.tcl) 
+- [Timing corners setup (MMMC analysis)](https://github.com/hw578-221b/riscv_single_core_asic_flow/blob/main/tcl/MMMC.tcl)
+
+<details>
+<summary>Original Synthesis and Physical Design Report</summary>
+
+{{< include _includes/report-links.qmd >}}
+
+</details>
+
+## Future Optimizations {#future-work}
+
+- Perform more realistic dynamic power estimation under different workload using `.saif` files.
+- Use dedicated SRAM macro to model the cache data and tag array instead of flip-flops for a more industry-accurate PPA data.
+- Use Synposys PrimeTime for delicated ECO optimization and standard cell resizing during post-route timing closure.
+
+## Acknowledgement {#acknowledgement}
+
+The author thanks Cornell ECE 4750 (Computer Architecture) for providing the initial processor and cache starter code, as well as the microbenchmarking design, documented in the [Lab 2: Pipelined Processor handout](https://www.csl.cornell.edu/courses/ece4750/handouts/ece4750-lab2-proc.pdf) and [Lab 3: Blocking Cache handout](https://www.csl.cornell.edu/courses/ece4750/handouts/ece4750-lab3-mem.pdf).
+
+The author acknowledges the Udemy course [Complete ASIC Design Flow: VLSI From Idea to Silicon](https://www.udemy.com/course/complete-digital-ic-design-flow-from-concept-to-silicon/) for providing the foundational ASIC-flow knowledge and initial scripts used to develop this project's synthesis and physical-design flow.
+
+The author also thanks Nangate Inc. for providing the free educational PDK ([NanGate45](https://github.com/ABKGroup/NanGate45-Synopsys-Enablement)) used in this project. 
+
+## AI Usage {#ai-usage}
+
+All RTL design codes and verification in SystemVerilog were written independently by the author. OpenAI ChatGPT is used only for leaning new concepts/designs, provide suggestions, and assist with debugging during this process. 
+
+OpenAI Codex was used in converting the physical design TCL scripts originally built for Candence Innovus to Synopsys Fusion Compiler. Codex also assisted with constructing the website page layout and styles, summarzing the data and reports.

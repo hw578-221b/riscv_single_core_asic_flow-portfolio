@@ -1,0 +1,358 @@
+****************************************
+Report : timing
+        -path_type full
+        -delay_type min
+        -max_paths 10
+        -report_by design
+        -transition_time
+Design : lab4_sys_SingleCoreSys
+Version: X-2025.06
+Date   : Wed Nov 25 23:25:21 2026
+****************************************
+
+  Startpoint: dcache/dpath/data_array/mem_reg_2__108_ (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: dcache/dpath/read_data_reg/q_reg_108_ (rising edge-triggered flip-flop clocked by CLK)
+  Mode: FUNC
+  Corner: TT
+  Scenario: FUNC_TT
+  Path Group: CLK
+  Path Type: min
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.11967      0.11967
+
+  dcache/dpath/data_array/mem_reg_2__108_/CK (DFF_X1)
+                                                   0.02703      0.00000      0.11967 r
+  dcache/dpath/data_array/mem_reg_2__108_/Q (DFF_X1)
+                                                   0.00948      0.09609      0.21576 r
+  dcache/dpath/data_array/U1439/ZN (AOI22_X1)      0.00738      0.01486      0.23062 f
+  dcache/dpath/data_array/U1443/ZN (NAND4_X1)      0.01347      0.01978      0.25040 r
+  dcache/dpath/data_array/U1444/ZN (OR2_X1)        0.01926      0.04005      0.29045 r
+  dcache/dpath/read_data_zero_mux/U79/ZN (AND2_X1)
+                                                   0.00811      0.03399      0.32444 r
+  dcache/dpath/read_data_reg/U125/ZN (AND2_X1)     0.00937      0.03113      0.35557 r
+  dcache/dpath/read_data_reg/q_reg_108_/D (DFF_X1)
+                                                   0.00937      0.00008      0.35564 r
+  data arrival time                                                          0.35564
+
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.28667      0.28667
+  dcache/dpath/read_data_reg/q_reg_108_/CK (DFF_X1)
+                                                   0.01602      0.00000      0.28667 r
+  clock uncertainty                                             0.03000      0.31667
+  library hold time                                             0.01086      0.32753
+  data required time                                                         0.32754
+  -------------------------------------------------------------------------------------------
+  data required time                                                         0.32754
+  data arrival time                                                         -0.35564
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                0.02811
+
+
+
+  Startpoint: proc/ctrl/proc2mngr_val_M_reg (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: proc/ctrl/proc2mngr_val_W_reg (rising edge-triggered flip-flop clocked by CLK)
+  Mode: FUNC
+  Corner: TT
+  Scenario: FUNC_TT
+  Path Group: CLK
+  Path Type: min
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.12680      0.12680
+
+  proc/ctrl/proc2mngr_val_M_reg/CK (DFF_X1)        0.01150      0.00000      0.12680 r
+  proc/ctrl/proc2mngr_val_M_reg/Q (DFF_X1)         0.00681      0.08440      0.21120 f
+  proc/ctrl/proc2mngr_val_W_reg/D (DFF_X1)         0.00681      0.00011      0.21132 f
+  data arrival time                                                          0.21132
+
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.14397      0.14397
+  proc/ctrl/proc2mngr_val_W_reg/CK (DFF_X1)        0.02562      0.00000      0.14397 r
+  clock uncertainty                                             0.03000      0.17397
+  library hold time                                             0.00698      0.18095
+  data required time                                                         0.18095
+  -------------------------------------------------------------------------------------------
+  data required time                                                         0.18095
+  data arrival time                                                         -0.21132
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                0.03037
+
+
+
+  Startpoint: dmem_respstream_msg[52] (input port clocked by CLK)
+  Endpoint: dcache/dpath/memresp_data_reg/q_reg_52_ (rising edge-triggered flip-flop clocked by CLK)
+  Mode: FUNC
+  Corner: TT
+  Scenario: FUNC_TT
+  Path Group: **in2reg_default**
+  Path Type: min
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.14009      0.14324
+  input external delay                                          0.10000      0.24324 r
+  dmem_respstream_msg[52] (in)                     0.00601      0.00315      0.24324 r
+  dcache/dpath/memresp_data_reg/U17/ZN (AND2_X1)   0.00927      0.03025      0.27349 r
+  dcache/dpath/memresp_data_reg/q_reg_52_/D (DFF_X1)
+                                                   0.00927      0.00008      0.27357 r
+  data arrival time                                                          0.27357
+
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.19571      0.19571
+  dcache/dpath/memresp_data_reg/q_reg_52_/CK (DFF_X1)
+                                                   0.03912      0.00000      0.19571 r
+  clock uncertainty                                             0.03000      0.22571
+  library hold time                                             0.01709      0.24280
+  data required time                                                         0.24280
+  -------------------------------------------------------------------------------------------
+  data required time                                                         0.24280
+  data arrival time                                                         -0.27357
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                0.03077
+
+
+
+  Startpoint: proc/ctrl/stats_en_wen_M_reg (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: proc/ctrl/stats_en_wen_pending_W_reg (rising edge-triggered flip-flop clocked by CLK)
+  Mode: FUNC
+  Corner: TT
+  Scenario: FUNC_TT
+  Path Group: CLK
+  Path Type: min
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.12657      0.12657
+
+  proc/ctrl/stats_en_wen_M_reg/CK (DFF_X1)         0.01150      0.00000      0.12657 r
+  proc/ctrl/stats_en_wen_M_reg/Q (DFF_X1)          0.00725      0.08524      0.21181 f
+  proc/ctrl/stats_en_wen_pending_W_reg/D (DFF_X1)
+                                                   0.00725      0.00019      0.21200 f
+  data arrival time                                                          0.21200
+
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.14408      0.14408
+  proc/ctrl/stats_en_wen_pending_W_reg/CK (DFF_X1)
+                                                   0.02562      0.00000      0.14408 r
+  clock uncertainty                                             0.03000      0.17408
+  library hold time                                             0.00699      0.18107
+  data required time                                                         0.18107
+  -------------------------------------------------------------------------------------------
+  data required time                                                         0.18107
+  data arrival time                                                         -0.21200
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                0.03093
+
+
+
+  Startpoint: dmem_respstream_msg[62] (input port clocked by CLK)
+  Endpoint: dcache/dpath/memresp_data_reg/q_reg_62_ (rising edge-triggered flip-flop clocked by CLK)
+  Mode: FUNC
+  Corner: TT
+  Scenario: FUNC_TT
+  Path Group: **in2reg_default**
+  Path Type: min
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.14009      0.14393
+  input external delay                                          0.10000      0.24393 r
+  dmem_respstream_msg[62] (in)                     0.00652      0.00384      0.24393 r
+  dcache/dpath/memresp_data_reg/U33/ZN (AND2_X1)   0.00881      0.02987      0.27380 r
+  dcache/dpath/memresp_data_reg/q_reg_62_/D (DFF_X1)
+                                                   0.00881      0.00006      0.27385 r
+  data arrival time                                                          0.27385
+
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.19550      0.19550
+  dcache/dpath/memresp_data_reg/q_reg_62_/CK (DFF_X1)
+                                                   0.03881      0.00000      0.19550 r
+  clock uncertainty                                             0.03000      0.22550
+  library hold time                                             0.01686      0.24237
+  data required time                                                         0.24237
+  -------------------------------------------------------------------------------------------
+  data required time                                                         0.24237
+  data arrival time                                                         -0.27385
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                0.03148
+
+
+
+  Startpoint: dmem_respstream_msg[63] (input port clocked by CLK)
+  Endpoint: dcache/dpath/memresp_data_reg/q_reg_63_ (rising edge-triggered flip-flop clocked by CLK)
+  Mode: FUNC
+  Corner: TT
+  Scenario: FUNC_TT
+  Path Group: **in2reg_default**
+  Path Type: min
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.14009      0.14364
+  input external delay                                          0.10000      0.24364 r
+  dmem_respstream_msg[63] (in)                     0.00630      0.00355      0.24364 r
+  dcache/dpath/memresp_data_reg/U77/ZN (AND2_X1)   0.00906      0.03010      0.27373 r
+  dcache/dpath/memresp_data_reg/q_reg_63_/D (DFF_X1)
+                                                   0.00906      0.00006      0.27379 r
+  data arrival time                                                          0.27379
+
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.19522      0.19522
+  dcache/dpath/memresp_data_reg/q_reg_63_/CK (DFF_X1)
+                                                   0.03916      0.00000      0.19522 r
+  clock uncertainty                                             0.03000      0.22522
+  library hold time                                             0.01703      0.24225
+  data required time                                                         0.24225
+  -------------------------------------------------------------------------------------------
+  data required time                                                         0.24225
+  data arrival time                                                         -0.27379
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                0.03154
+
+
+
+  Startpoint: dmem_respstream_msg[51] (input port clocked by CLK)
+  Endpoint: dcache/dpath/memresp_data_reg/q_reg_51_ (rising edge-triggered flip-flop clocked by CLK)
+  Mode: FUNC
+  Corner: TT
+  Scenario: FUNC_TT
+  Path Group: **in2reg_default**
+  Path Type: min
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.14009      0.14281
+  input external delay                                          0.10000      0.24281 r
+  dmem_respstream_msg[51] (in)                     0.00568      0.00272      0.24281 r
+  dcache/dpath/memresp_data_reg/U29/ZN (AND2_X1)   0.01047      0.03170      0.27451 r
+  dcache/dpath/memresp_data_reg/q_reg_51_/D (DFF_X1)
+                                                   0.01047      0.00015      0.27467 r
+  data arrival time                                                          0.27467
+
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.19522      0.19522
+  dcache/dpath/memresp_data_reg/q_reg_51_/CK (DFF_X1)
+                                                   0.03916      0.00000      0.19522 r
+  clock uncertainty                                             0.03000      0.22522
+  library hold time                                             0.01777      0.24298
+  data required time                                                         0.24299
+  -------------------------------------------------------------------------------------------
+  data required time                                                         0.24299
+  data arrival time                                                         -0.27467
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                0.03168
+
+
+
+  Startpoint: dmem_respstream_msg[61] (input port clocked by CLK)
+  Endpoint: dcache/dpath/memresp_data_reg/q_reg_61_ (rising edge-triggered flip-flop clocked by CLK)
+  Mode: FUNC
+  Corner: TT
+  Scenario: FUNC_TT
+  Path Group: **in2reg_default**
+  Path Type: min
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.14009      0.14403
+  input external delay                                          0.10000      0.24403 r
+  dmem_respstream_msg[61] (in)                     0.00659      0.00394      0.24403 r
+  dcache/dpath/memresp_data_reg/U74/ZN (AND2_X1)   0.00883      0.03000      0.27403 r
+  dcache/dpath/memresp_data_reg/q_reg_61_/D (DFF_X1)
+                                                   0.00883      0.00008      0.27411 r
+  data arrival time                                                          0.27411
+
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.19550      0.19550
+  dcache/dpath/memresp_data_reg/q_reg_61_/CK (DFF_X1)
+                                                   0.03881      0.00000      0.19550 r
+  clock uncertainty                                             0.03000      0.22550
+  library hold time                                             0.01686      0.24237
+  data required time                                                         0.24237
+  -------------------------------------------------------------------------------------------
+  data required time                                                         0.24237
+  data arrival time                                                         -0.27411
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                0.03174
+
+
+
+  Startpoint: dmem_respstream_msg[59] (input port clocked by CLK)
+  Endpoint: dcache/dpath/memresp_data_reg/q_reg_59_ (rising edge-triggered flip-flop clocked by CLK)
+  Mode: FUNC
+  Corner: TT
+  Scenario: FUNC_TT
+  Path Group: **in2reg_default**
+  Path Type: min
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.14009      0.14502
+  input external delay                                          0.10000      0.24502 r
+  dmem_respstream_msg[59] (in)                     0.00734      0.00493      0.24502 r
+  dcache/dpath/memresp_data_reg/U73/ZN (AND2_X1)   0.00790      0.02890      0.27391 r
+  dcache/dpath/memresp_data_reg/q_reg_59_/D (DFF_X1)
+                                                   0.00790      0.00004      0.27395 r
+  data arrival time                                                          0.27395
+
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.19550      0.19550
+  dcache/dpath/memresp_data_reg/q_reg_59_/CK (DFF_X1)
+                                                   0.03904      0.00000      0.19550 r
+  clock uncertainty                                             0.03000      0.22550
+  library hold time                                             0.01665      0.24215
+  data required time                                                         0.24215
+  -------------------------------------------------------------------------------------------
+  data required time                                                         0.24215
+  data arrival time                                                         -0.27395
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                0.03180
+
+
+
+  Startpoint: dmem_respstream_msg[60] (input port clocked by CLK)
+  Endpoint: dcache/dpath/memresp_data_reg/q_reg_60_ (rising edge-triggered flip-flop clocked by CLK)
+  Mode: FUNC
+  Corner: TT
+  Scenario: FUNC_TT
+  Path Group: **in2reg_default**
+  Path Type: min
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.14009      0.14219
+  input external delay                                          0.10000      0.24219 r
+  dmem_respstream_msg[60] (in)                     0.00521      0.00210      0.24219 r
+  dcache/dpath/memresp_data_reg/U31/ZN (AND2_X1)   0.01152      0.03286      0.27505 r
+  dcache/dpath/memresp_data_reg/q_reg_60_/D (DFF_X1)
+                                                   0.01152      0.00021      0.27526 r
+  data arrival time                                                          0.27526
+
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.19571      0.19571
+  dcache/dpath/memresp_data_reg/q_reg_60_/CK (DFF_X1)
+                                                   0.03887      0.00000      0.19571 r
+  clock uncertainty                                             0.03000      0.22571
+  library hold time                                             0.01770      0.24342
+  data required time                                                         0.24342
+  -------------------------------------------------------------------------------------------
+  data required time                                                         0.24342
+  data arrival time                                                         -0.27526
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                0.03184
+
+
+1
