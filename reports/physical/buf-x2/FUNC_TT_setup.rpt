@@ -1,0 +1,387 @@
+****************************************
+Report : timing
+        -path_type full
+        -delay_type max
+        -max_paths 10
+        -report_by design
+        -transition_time
+Design : lab4_sys_SingleCoreSys
+Version: X-2025.06
+Date   : Wed Nov 25 23:04:25 2026
+****************************************
+
+  Startpoint: reset (input port clocked by CLK)
+  Endpoint: icache_access (output port clocked by CLK)
+  Mode: FUNC
+  Corner: TT
+  Scenario: FUNC_TT
+  Path Group: **in2out_default**
+  Path Type: max
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.14009      0.16429
+  input external delay                                          0.70000      0.86429 f
+  reset (in)                                       0.02855      0.02420      0.86429 f
+  HFSBUF_39112_618/Z (CLKBUF_X2)                   0.12178      0.16062      1.02491 f
+  proc/ctrl/ctmTdsLR_1_642/ZN (INV_X1)             0.02569      0.07063      1.09553 r
+  proc/ctrl/ctmTdsLR_4_645/ZN (OAI211_X1)          0.01738      0.03235      1.12788 f
+  proc/ctrl/U291/ZN (INV_X1)                       0.01131      0.02106      1.14894 r
+  proc/imem_queue/genblk1_ctrl/U6/ZN (OR2_X1)      0.01638      0.03353      1.18247 r
+  U90/ZN (AND2_X2)                                 0.03714      0.05938      1.24185 r
+  icache_access (out)                              0.03912      0.01093      1.25278 r
+  data arrival time                                                          1.25278
+
+  clock CLK (rise edge)                                         3.50000      3.50000
+  clock network delay (propagated)                              0.14009      3.64009
+  clock uncertainty                                            -0.08000      3.56009
+  output external delay                                        -0.70000      2.86009
+  data required time                                                         2.86010
+  -------------------------------------------------------------------------------------------
+  data required time                                                         2.86010
+  data arrival time                                                         -1.25278
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                1.60732
+
+
+
+  Startpoint: mngr2proc_val (input port clocked by CLK)
+  Endpoint: icache_miss (output port clocked by CLK)
+  Mode: FUNC
+  Corner: TT
+  Scenario: FUNC_TT
+  Path Group: **in2out_default**
+  Path Type: max
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.14009      0.16142
+  input external delay                                          0.70000      0.86142 r
+  mngr2proc_val (in)                               0.02325      0.02133      0.86142 r
+  proc/ctrl/ctmTdsLR_1_3459/ZN (NOR3_X1)           0.01520      0.01667      0.87809 f
+  proc/ctrl/U53/ZN (OR2_X1)                        0.01232      0.05394      0.93203 f
+  proc/ctrl/U26/ZN (AOI21_X2)                      0.04053      0.04860      0.98063 r
+  proc/ctrl/U28/ZN (NAND2_X1)                      0.01318      0.01875      0.99938 f
+  proc/ctrl/U27/ZN (NAND2_X1)                      0.01200      0.01938      1.01876 r
+  proc/imem_respstream_drop_unit/U37/ZN (OR2_X1)   0.01766      0.03752      1.05628 r
+  U89/ZN (AND3_X2)                                 0.02636      0.06035      1.11662 r
+  eco_cell_5_0/Z (BUF_X2)                          0.01520      0.04055      1.15717 r
+  icache_miss (out)                                0.01520      0.00038      1.15756 r
+  data arrival time                                                          1.15756
+
+  clock CLK (rise edge)                                         3.50000      3.50000
+  clock network delay (propagated)                              0.14009      3.64009
+  clock uncertainty                                            -0.08000      3.56009
+  output external delay                                        -0.70000      2.86009
+  data required time                                                         2.86010
+  -------------------------------------------------------------------------------------------
+  data required time                                                         2.86010
+  data arrival time                                                         -1.15756
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                1.70254
+
+
+
+  Startpoint: mngr2proc_val (input port clocked by CLK)
+  Endpoint: mngr2proc_rdy (output port clocked by CLK)
+  Mode: FUNC
+  Corner: TT
+  Scenario: FUNC_TT
+  Path Group: **in2out_default**
+  Path Type: max
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.14009      0.16142
+  input external delay                                          0.70000      0.86142 r
+  mngr2proc_val (in)                               0.02325      0.02133      0.86142 r
+  proc/ctrl/ctmTdsLR_1_3459/ZN (NOR3_X1)           0.01520      0.01667      0.87809 f
+  proc/ctrl/U53/ZN (OR2_X1)                        0.01232      0.05394      0.93203 f
+  proc/ctrl/U26/ZN (AOI21_X2)                      0.04053      0.04860      0.98063 r
+  proc/ctrl/ctmTdsLR_1_1855/ZN (AND3_X1)           0.01247      0.05449      1.03512 r
+  copt_h_inst_4993/Z (CLKBUF_X1)                   0.05610      0.08110      1.11622 r
+  mngr2proc_rdy (out)                              0.05644      0.00475      1.12097 r
+  data arrival time                                                          1.12097
+
+  clock CLK (rise edge)                                         3.50000      3.50000
+  clock network delay (propagated)                              0.14009      3.64009
+  clock uncertainty                                            -0.08000      3.56009
+  output external delay                                        -0.70000      2.86009
+  data required time                                                         2.86010
+  -------------------------------------------------------------------------------------------
+  data required time                                                         2.86010
+  data arrival time                                                         -1.12097
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                1.73913
+
+
+
+  Startpoint: reset (input port clocked by CLK)
+  Endpoint: icache/ctrl/use_bits/rfile_reg_1__0_ (rising edge-triggered flip-flop clocked by CLK)
+  Mode: FUNC
+  Corner: TT
+  Scenario: FUNC_TT
+  Path Group: **in2reg_default**
+  Path Type: max
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.14009      0.16429
+  input external delay                                          0.70000      0.86429 f
+  reset (in)                                       0.02855      0.02420      0.86429 f
+  HFSBUF_39112_618/Z (CLKBUF_X2)                   0.12178      0.16062      1.02491 f
+  HFSINV_32416_598/ZN (INV_X1)                     0.12064      0.21109      1.23599 r
+  icache/HFSBUF_26721_591/Z (CLKBUF_X1)            0.11909      0.17328      1.40927 r
+  icache/ctrl/use_bits/U5/ZN (NAND2_X1)            0.04093      0.07122      1.48049 f
+  icache/ctrl/use_bits/U22/ZN (OAI21_X1)           0.02451      0.04372      1.52421 r
+  icache/ctrl/use_bits/rfile_reg_1__0_/D (DFF_X1)
+                                                   0.02451      0.00008      1.52429 r
+  data arrival time                                                          1.52429
+
+  clock CLK (rise edge)                                         3.50000      3.50000
+  clock network delay (propagated)                              0.06796      3.56796
+  icache/ctrl/use_bits/rfile_reg_1__0_/CK (DFF_X1)
+                                                   0.03666      0.00000      3.56796 r
+  clock uncertainty                                            -0.08000      3.48796
+  library setup time                                           -0.03094      3.45702
+  data required time                                                         3.45703
+  -------------------------------------------------------------------------------------------
+  data required time                                                         3.45703
+  data arrival time                                                         -1.52429
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                1.93274
+
+
+
+  Startpoint: reset (input port clocked by CLK)
+  Endpoint: icache/ctrl/use_bits/rfile_reg_0__0_ (rising edge-triggered flip-flop clocked by CLK)
+  Mode: FUNC
+  Corner: TT
+  Scenario: FUNC_TT
+  Path Group: **in2reg_default**
+  Path Type: max
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.14009      0.16429
+  input external delay                                          0.70000      0.86429 f
+  reset (in)                                       0.02855      0.02420      0.86429 f
+  HFSBUF_39112_618/Z (CLKBUF_X2)                   0.12178      0.16062      1.02491 f
+  HFSINV_32416_598/ZN (INV_X1)                     0.12064      0.21109      1.23599 r
+  icache/HFSBUF_26721_591/Z (CLKBUF_X1)            0.11909      0.17328      1.40927 r
+  icache/ctrl/use_bits/U5/ZN (NAND2_X1)            0.04093      0.07122      1.48049 f
+  icache/ctrl/use_bits/U19/ZN (OAI21_X1)           0.02031      0.04271      1.52320 r
+  icache/ctrl/use_bits/rfile_reg_0__0_/D (DFF_X1)
+                                                   0.02031      0.00004      1.52324 r
+  data arrival time                                                          1.52324
+
+  clock CLK (rise edge)                                         3.50000      3.50000
+  clock network delay (propagated)                              0.06796      3.56796
+  icache/ctrl/use_bits/rfile_reg_0__0_/CK (DFF_X1)
+                                                   0.03666      0.00000      3.56796 r
+  clock uncertainty                                            -0.08000      3.48796
+  library setup time                                           -0.02993      3.45803
+  data required time                                                         3.45804
+  -------------------------------------------------------------------------------------------
+  data required time                                                         3.45804
+  data arrival time                                                         -1.52324
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                1.93480
+
+
+
+  Startpoint: reset (input port clocked by CLK)
+  Endpoint: icache/ctrl/use_bits/rfile_reg_2__0_ (rising edge-triggered flip-flop clocked by CLK)
+  Mode: FUNC
+  Corner: TT
+  Scenario: FUNC_TT
+  Path Group: **in2reg_default**
+  Path Type: max
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.14009      0.16429
+  input external delay                                          0.70000      0.86429 f
+  reset (in)                                       0.02855      0.02420      0.86429 f
+  HFSBUF_39112_618/Z (CLKBUF_X2)                   0.12178      0.16062      1.02491 f
+  HFSINV_32416_598/ZN (INV_X1)                     0.12064      0.21109      1.23599 r
+  icache/HFSBUF_26721_591/Z (CLKBUF_X1)            0.11909      0.17328      1.40927 r
+  icache/ctrl/use_bits/U5/ZN (NAND2_X1)            0.04093      0.07122      1.48049 f
+  icache/ctrl/use_bits/U26/ZN (OAI21_X1)           0.01959      0.04164      1.52213 r
+  icache/ctrl/use_bits/rfile_reg_2__0_/D (DFF_X1)
+                                                   0.01959      0.00004      1.52217 r
+  data arrival time                                                          1.52217
+
+  clock CLK (rise edge)                                         3.50000      3.50000
+  clock network delay (propagated)                              0.06781      3.56781
+  icache/ctrl/use_bits/rfile_reg_2__0_/CK (DFF_X1)
+                                                   0.03658      0.00000      3.56781 r
+  clock uncertainty                                            -0.08000      3.48781
+  library setup time                                           -0.02977      3.45804
+  data required time                                                         3.45805
+  -------------------------------------------------------------------------------------------
+  data required time                                                         3.45805
+  data arrival time                                                         -1.52217
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                1.93588
+
+
+
+  Startpoint: reset (input port clocked by CLK)
+  Endpoint: icache/ctrl/use_bits/rfile_reg_3__0_ (rising edge-triggered flip-flop clocked by CLK)
+  Mode: FUNC
+  Corner: TT
+  Scenario: FUNC_TT
+  Path Group: **in2reg_default**
+  Path Type: max
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.14009      0.16429
+  input external delay                                          0.70000      0.86429 f
+  reset (in)                                       0.02855      0.02420      0.86429 f
+  HFSBUF_39112_618/Z (CLKBUF_X2)                   0.12178      0.16062      1.02491 f
+  HFSINV_32416_598/ZN (INV_X1)                     0.12064      0.21109      1.23599 r
+  icache/HFSBUF_26721_591/Z (CLKBUF_X1)            0.11909      0.17328      1.40927 r
+  icache/ctrl/use_bits/U5/ZN (NAND2_X1)            0.04093      0.07122      1.48049 f
+  icache/ctrl/use_bits/U29/ZN (OAI21_X1)           0.02218      0.03977      1.52026 r
+  icache/ctrl/use_bits/rfile_reg_3__0_/D (DFF_X1)
+                                                   0.02218      0.00004      1.52030 r
+  data arrival time                                                          1.52030
+
+  clock CLK (rise edge)                                         3.50000      3.50000
+  clock network delay (propagated)                              0.06773      3.56773
+  icache/ctrl/use_bits/rfile_reg_3__0_/CK (DFF_X1)
+                                                   0.03651      0.00000      3.56773 r
+  clock uncertainty                                            -0.08000      3.48773
+  library setup time                                           -0.03040      3.45733
+  data required time                                                         3.45734
+  -------------------------------------------------------------------------------------------
+  data required time                                                         3.45734
+  data arrival time                                                         -1.52030
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                1.93704
+
+
+
+  Startpoint: reset (input port clocked by CLK)
+  Endpoint: icache/ctrl/dirty_bits_way1/rfile_reg_7__0_ (rising edge-triggered flip-flop clocked by CLK)
+  Mode: FUNC
+  Corner: TT
+  Scenario: FUNC_TT
+  Path Group: **in2reg_default**
+  Path Type: max
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.14009      0.16429
+  input external delay                                          0.70000      0.86429 f
+  reset (in)                                       0.02855      0.02420      0.86429 f
+  HFSBUF_39112_618/Z (CLKBUF_X2)                   0.12178      0.16062      1.02491 f
+  HFSINV_32416_598/ZN (INV_X1)                     0.12064      0.21109      1.23599 r
+  icache/HFSBUF_26721_591/Z (CLKBUF_X1)            0.11909      0.17328      1.40927 r
+  icache/ctrl/dirty_bits_way1/U18/ZN (NAND2_X1)    0.04238      0.08074      1.49001 f
+  icache/ctrl/dirty_bits_way1/U44/ZN (OAI21_X1)    0.02312      0.04154      1.53155 r
+  icache/ctrl/dirty_bits_way1/rfile_reg_7__0_/D (DFF_X1)
+                                                   0.02312      0.00004      1.53159 r
+  data arrival time                                                          1.53159
+
+  clock CLK (rise edge)                                         3.50000      3.50000
+  clock network delay (propagated)                              0.08226      3.58226
+  icache/ctrl/dirty_bits_way1/rfile_reg_7__0_/CK (DFF_X1)
+                                                   0.04343      0.00000      3.58226 r
+  clock uncertainty                                            -0.08000      3.50226
+  library setup time                                           -0.02971      3.47255
+  data required time                                                         3.47256
+  -------------------------------------------------------------------------------------------
+  data required time                                                         3.47256
+  data arrival time                                                         -1.53159
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                1.94097
+
+
+
+  Startpoint: reset (input port clocked by CLK)
+  Endpoint: icache/ctrl/dirty_bits_way1/rfile_reg_6__0_ (rising edge-triggered flip-flop clocked by CLK)
+  Mode: FUNC
+  Corner: TT
+  Scenario: FUNC_TT
+  Path Group: **in2reg_default**
+  Path Type: max
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.14009      0.16429
+  input external delay                                          0.70000      0.86429 f
+  reset (in)                                       0.02855      0.02420      0.86429 f
+  HFSBUF_39112_618/Z (CLKBUF_X2)                   0.12178      0.16062      1.02491 f
+  HFSINV_32416_598/ZN (INV_X1)                     0.12064      0.21109      1.23599 r
+  icache/HFSBUF_26721_591/Z (CLKBUF_X1)            0.11909      0.17328      1.40927 r
+  icache/ctrl/dirty_bits_way1/U18/ZN (NAND2_X1)    0.04238      0.08074      1.49001 f
+  icache/ctrl/dirty_bits_way1/U41/ZN (OAI21_X1)    0.02008      0.04229      1.53230 r
+  icache/ctrl/dirty_bits_way1/rfile_reg_6__0_/D (DFF_X1)
+                                                   0.02008      0.00002      1.53232 r
+  data arrival time                                                          1.53232
+
+  clock CLK (rise edge)                                         3.50000      3.50000
+  clock network delay (propagated)                              0.08270      3.58270
+  icache/ctrl/dirty_bits_way1/rfile_reg_6__0_/CK (DFF_X1)
+                                                   0.04351      0.00000      3.58270 r
+  clock uncertainty                                            -0.08000      3.50270
+  library setup time                                           -0.02900      3.47371
+  data required time                                                         3.47372
+  -------------------------------------------------------------------------------------------
+  data required time                                                         3.47372
+  data arrival time                                                         -1.53232
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                1.94140
+
+
+
+  Startpoint: reset (input port clocked by CLK)
+  Endpoint: icache/ctrl/dirty_bits_way0/rfile_reg_2__0_ (rising edge-triggered flip-flop clocked by CLK)
+  Mode: FUNC
+  Corner: TT
+  Scenario: FUNC_TT
+  Path Group: **in2reg_default**
+  Path Type: max
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.14009      0.16429
+  input external delay                                          0.70000      0.86429 f
+  reset (in)                                       0.02855      0.02420      0.86429 f
+  HFSBUF_39112_618/Z (CLKBUF_X2)                   0.12178      0.16062      1.02491 f
+  HFSINV_32416_598/ZN (INV_X1)                     0.12064      0.21109      1.23599 r
+  icache/HFSBUF_26721_591/Z (CLKBUF_X1)            0.11909      0.17328      1.40927 r
+  icache/ctrl/dirty_bits_way0/U18/ZN (NAND2_X1)    0.04028      0.07729      1.48656 f
+  icache/ctrl/dirty_bits_way0/U27/ZN (OAI21_X1)    0.01984      0.04219      1.52875 r
+  icache/ctrl/dirty_bits_way0/rfile_reg_2__0_/D (DFF_X1)
+                                                   0.01984      0.00004      1.52879 r
+  data arrival time                                                          1.52879
+
+  clock CLK (rise edge)                                         3.50000      3.50000
+  clock network delay (propagated)                              0.08205      3.58205
+  icache/ctrl/dirty_bits_way0/rfile_reg_2__0_/CK (DFF_X1)
+                                                   0.04362      0.00000      3.58205 r
+  clock uncertainty                                            -0.08000      3.50205
+  library setup time                                           -0.02892      3.47313
+  data required time                                                         3.47314
+  -------------------------------------------------------------------------------------------
+  data required time                                                         3.47314
+  data arrival time                                                         -1.52879
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                1.94435
+
+
+1

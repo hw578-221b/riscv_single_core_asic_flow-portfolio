@@ -1,0 +1,204 @@
+INFO: wire-opt feature for router enabled
+INFO: wire-opt feature for router enabled
+Warning: Invalid fat threshold 0.0000 less than or equal to minWidth 0.0700 defined in tech file syntax fatTbl*Threshold on metal2. Automatically ignore this fat threshold. (ZRT-833)
+Warning: Invalid fat threshold 0.0000 less than or equal to minWidth 0.0700 defined in tech file syntax fatTbl*Threshold on metal3. Automatically ignore this fat threshold. (ZRT-833)
+Warning: Invalid fat threshold 0.0000 less than or equal to minWidth 0.1400 defined in tech file syntax fatTbl*Threshold on metal4. Automatically ignore this fat threshold. (ZRT-833)
+Warning: Invalid fat threshold 0.0000 less than or equal to minWidth 0.1400 defined in tech file syntax fatTbl*Threshold on metal5. Automatically ignore this fat threshold. (ZRT-833)
+Warning: Invalid fat threshold 0.0000 less than or equal to minWidth 0.1400 defined in tech file syntax fatTbl*Threshold on metal6. Automatically ignore this fat threshold. (ZRT-833)
+Warning: Invalid fat threshold 0.0000 less than or equal to minWidth 0.4000 defined in tech file syntax fatTbl*Threshold on metal7. Automatically ignore this fat threshold. (ZRT-833)
+Warning: Invalid fat threshold 0.0000 less than or equal to minWidth 0.4000 defined in tech file syntax fatTbl*Threshold on metal8. Automatically ignore this fat threshold. (ZRT-833)
+Warning: Invalid fat threshold 0.0000 less than or equal to minWidth 0.8000 defined in tech file syntax fatTbl*Threshold on metal9. Automatically ignore this fat threshold. (ZRT-833)
+Warning: Invalid fat threshold 0.0000 less than or equal to minWidth 0.8000 defined in tech file syntax fatTbl*Threshold on metal10. Automatically ignore this fat threshold. (ZRT-833)
+Warning: The option "route.detail.enable_via_in_non_preferred_region_check" is set, but the tech file syntax "contactDefaultPreferredRegionMode" is not set to 1. The option setting will be ignored. (ZRT-782)
+Cell Min-Routing-Layer = metal2
+Cell Max-Routing-Layer = metal6
+Turn off antenna since no rule is specified
+Information: Option route.detail.force_end_on_preferred_grid will be ignored since none of the layers have preferred grid. (ZRT-703)
+Warning: Port VDD of cell SingleCoreSys_routed is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port VSS of cell SingleCoreSys_routed is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Ignore 2 top cell ports with no pins. (ZRT-027)
+Skipping 4 internal pins that are not physical. Set route.common.verbose_level to > 0 and run routing command to get skipped pin names.
+Info: number of net_type_blockage: 0 
+Information: Via ladder engine would be activated for pattern must join connection in certain commands. Please refer to man-page for the command list. (ZRT-619)
+Information: AutoNdr rule can't be found. Check the settings.
+Via on layer (via1) needs more than one tracks
+Warning: Layer metal1 default pitch 0.140 may be too small to handle up/down via. Note, that minimum requirements are "wire/via-down 0.140" & "wire/via-up 0.170". (ZRT-026)
+Information: When applicable Min-max layer allow_pin_connection mode will allow paths of length 5.47 outside the layer range. (ZRT-707)
+Information: When applicable Min-max layer allow_pin_connection mode will allow paths of length 5.47 outside the layer range on clock nets. (ZRT-718)
+Information: When applicable layer based tapering will taper up to 0.00 in distance from the pin. (ZRT-706)
+
+
+Start checking for open nets ... 
+
+Total number of nets = 21754, of which 0 are not extracted
+Total number of open nets = 0, of which 0 are frozen
+
+Check 21754 nets, 0 have Errors
+
+[CHECK OPEN NETS] Elapsed real time: 0:00:00 
+[CHECK OPEN NETS] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[CHECK OPEN NETS] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[CHECK OPEN NETS] Total (MB): Used    0  Alloctr    0  Proc 6842 
+Printing options for 'route.common.*'
+common.eco_route_fix_existing_drc                       :	 true                
+common.verbose_level                                    :	 0                   
+
+Printing options for 'route.detail.*'
+detail.eco_route_use_soft_spacing_for_timing_optimization:	 true                
+detail.enable_auto_ndr_flow                             :	 true                
+
+Printing options for 'route.auto_via_ladder.*'
+
+There are 0 out of total 21754 nets with relaxed min layer from GR.
+
+Begin full DRC check ...
+
+Information: Using 1 threads for routing. (ZRT-444)
+Checked	1/36 Partitions, Violations =	0
+Checked	2/36 Partitions, Violations =	0
+Checked	3/36 Partitions, Violations =	0
+Checked	4/36 Partitions, Violations =	0
+Checked	5/36 Partitions, Violations =	0
+Checked	6/36 Partitions, Violations =	0
+Checked	7/36 Partitions, Violations =	0
+Checked	8/36 Partitions, Violations =	0
+Checked	9/36 Partitions, Violations =	0
+Checked	10/36 Partitions, Violations =	0
+Checked	11/36 Partitions, Violations =	0
+Checked	12/36 Partitions, Violations =	0
+Checked	13/36 Partitions, Violations =	0
+Checked	14/36 Partitions, Violations =	0
+Checked	15/36 Partitions, Violations =	0
+Checked	16/36 Partitions, Violations =	0
+Checked	17/36 Partitions, Violations =	0
+Checked	18/36 Partitions, Violations =	0
+Checked	19/36 Partitions, Violations =	0
+Checked	20/36 Partitions, Violations =	0
+Checked	21/36 Partitions, Violations =	0
+Checked	22/36 Partitions, Violations =	0
+Checked	23/36 Partitions, Violations =	0
+Checked	24/36 Partitions, Violations =	0
+Checked	25/36 Partitions, Violations =	0
+Checked	26/36 Partitions, Violations =	0
+Checked	27/36 Partitions, Violations =	0
+Checked	28/36 Partitions, Violations =	0
+Checked	29/36 Partitions, Violations =	0
+Checked	30/36 Partitions, Violations =	0
+Checked	31/36 Partitions, Violations =	0
+Checked	32/36 Partitions, Violations =	0
+Checked	33/36 Partitions, Violations =	0
+Checked	34/36 Partitions, Violations =	0
+Checked	35/36 Partitions, Violations =	0
+Checked	36/36 Partitions, Violations =	0
+[DRC CHECK] Elapsed real time: 0:00:06 
+[DRC CHECK] Elapsed cpu  time: sys=0:00:00 usr=0:00:05 total=0:00:05
+[DRC CHECK] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[DRC CHECK] Total (MB): Used    0  Alloctr    0  Proc 6842 
+Warning: No antenna rules defined, Skip antenna analysis. (ZRT-309)
+
+DRC-SUMMARY:
+	@@@@@@@ TOTAL VIOLATIONS =	0
+
+Information: The app option "route.detail.report_soft_drc_separately" will be on-by-default in future release. (ZRT-807)
+	@@@@@@@ TOTAL SOFT VIOLATIONS =	0
+
+
+Total Wire Length =                    406355 micron
+Total Number of Contacts =             179892
+Total Number of Wires =                173553
+Total Number of PtConns =              1400
+Total Number of Routed Wires =       169317
+Total Routed Wire Length =           406052 micron
+Total Number of Routed Contacts =       179892
+	Layer      metal1 :       2190 micron
+	Layer      metal2 :      89804 micron
+	Layer      metal3 :     163100 micron
+	Layer      metal4 :      87379 micron
+	Layer      metal5 :      29839 micron
+	Layer      metal6 :      33740 micron
+	Layer      metal7 :          0 micron
+	Layer      metal8 :          0 micron
+	Layer      metal9 :          0 micron
+	Layer     metal10 :          0 micron
+	Via        via5_0 :       1823
+	Via        via4_0 :       3189
+	Via        via3_2 :      26175
+	Via        via2_8 :      70804
+	Via        via2_4 :          7
+	Via        via2_5 :       3326
+	Via        via1_4 :      17455
+	Via        via1_1 :          4
+	Via        via1_2 :         19
+	Via        via1_3 :          2
+	Via        via1_5 :       3375
+	Via        via1_6 :      49225
+	Via   via1_6(rot) :          5
+	Via        via1_7 :       3753
+	Via        via1_8 :        114
+	Via   via1_8(rot) :        616
+
+ 
+Redundant via conversion report:
+--------------------------------
+
+  Total optimized via conversion rate =  0.00% (0 / 179892 vias)
+ 
+    Layer via1       =  0.00% (0      / 74568   vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    = 100.00% (74568   vias)
+    Layer via2       =  0.00% (0      / 74137   vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    = 100.00% (74137   vias)
+    Layer via3       =  0.00% (0      / 26175   vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    = 100.00% (26175   vias)
+    Layer via4       =  0.00% (0      / 3189    vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    = 100.00% (3189    vias)
+    Layer via5       =  0.00% (0      / 1823    vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    = 100.00% (1823    vias)
+ 
+  Total double via conversion rate    =  0.00% (0 / 179892 vias)
+ 
+    Layer via1       =  0.00% (0      / 74568   vias)
+    Layer via2       =  0.00% (0      / 74137   vias)
+    Layer via3       =  0.00% (0      / 26175   vias)
+    Layer via4       =  0.00% (0      / 3189    vias)
+    Layer via5       =  0.00% (0      / 1823    vias)
+ 
+  The optimized via conversion rate based on total routed via count =  0.00% (0 / 179892 vias)
+ 
+    Layer via1       =  0.00% (0      / 74568   vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    = 100.00% (74568   vias)
+    Layer via2       =  0.00% (0      / 74137   vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    = 100.00% (74137   vias)
+    Layer via3       =  0.00% (0      / 26175   vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    = 100.00% (26175   vias)
+    Layer via4       =  0.00% (0      / 3189    vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    = 100.00% (3189    vias)
+    Layer via5       =  0.00% (0      / 1823    vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    = 100.00% (1823    vias)
+ 
+
+
+Verify Summary:
+
+Total number of nets = 21754, of which 0 are not extracted
+Total number of open nets = 0, of which 0 are frozen
+Total number of excluded ports = 0 ports of 0 unplaced cells connected to 0 nets
+                                 0 ports without pins of 0 cells connected to 0 nets
+                                 0 ports of 0 cover cells connected to 0 non-pg nets
+
+Total number of DRCs = 0
+Total number of antenna violations = no antenna rules defined
+Total number of tie to rail violations = not checked
+Total number of tie to rail directly violations = not checked
+
+Total number of DRCs on metal3 and below = 0
+

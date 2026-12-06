@@ -1,0 +1,1372 @@
+ 
+****************************************
+Report : area
+Design : lab4_sys_SingleCoreSys
+Version: X-2025.06-SP4
+Date   : Fri Nov 20 16:36:22 2026
+****************************************
+
+Library(s) Used:
+
+    NangateOpenCellLibrary_slow (File: /home/hwang/EDA/projects/single-core-asic-flow/std_cells/NangateOpenCellLibrary_slow.db)
+
+Number of ports:                        15687
+Number of nets:                         35482
+Number of cells:                        23026
+Number of combinational cells:          14252
+Number of sequential cells:              7955
+Number of macros/black boxes:               0
+Number of buf/inv:                       1750
+Number of references:                      11
+
+Combinational area:              15728.846163
+Buf/Inv area:                     1065.595999
+Noncombinational area:           35385.712783
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                 51114.558946
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area            Local cell area
+                                  -------------------  ------------------------------ 
+Hierarchical cell                 Absolute    Percent  Combi-      Noncombi-   Black-
+                                  Total       Total    national    national    boxes   Design
+--------------------------------  ----------  -------  ----------  ----------  ------  -----------------------------------------------------------------------------------
+lab4_sys_SingleCoreSys            51114.5589    100.0     29.5260      0.0000  0.0000  lab4_sys_SingleCoreSys
+dcache                            17871.7416     35.0      0.0000      0.0000  0.0000  lab3_mem_CacheAlt_p_num_banks1_0
+dcache/ctrl                         498.2180      1.0     88.3120     23.4080  0.0000  lab3_mem_CacheAltCtrl_p_num_banks1_0
+dcache/ctrl/dirty_bits_way0          76.8740      0.2     40.6980     36.1760  0.0000  vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_2
+dcache/ctrl/dirty_bits_way1          76.8740      0.2     40.6980     36.1760  0.0000  vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_1
+dcache/ctrl/use_bits                 78.7360      0.2     42.5600     36.1760  0.0000  vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_0
+dcache/ctrl/valid_bits_way0          77.4060      0.2     41.2300     36.1760  0.0000  vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_4
+dcache/ctrl/valid_bits_way1          76.6080      0.1     40.4320     36.1760  0.0000  vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_3
+dcache/dpath                      17373.5236     34.0    145.7680      0.0000  0.0000  lab3_mem_CacheAltDpath_p_num_banks1_0
+dcache/dpath/cachereq_addr_reg      184.3380      0.4     34.5800    146.3000  0.0000  vc_EnResetReg_p_nbits32_2
+dcache/dpath/cachereq_addr_reg/clk_gate_q_reg
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_EnResetReg_p_nbits32_1_1
+dcache/dpath/cachereq_data_reg      183.8060      0.4     35.6440    144.7040  0.0000  vc_EnResetReg_p_nbits32_1
+dcache/dpath/cachereq_data_reg/clk_gate_q_reg
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_EnResetReg_p_nbits32_1_0
+dcache/dpath/cachereq_type_reg        7.1820      0.0      2.6600      4.5220  0.0000  vc_EnResetReg_p_nbits4_0
+dcache/dpath/data_array           12274.0377     24.0   2127.7340   9261.0557  0.0000  vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0
+dcache/dpath/data_array/clk_gate_mem_reg_0_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_241
+dcache/dpath/data_array/clk_gate_mem_reg_0__0
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_225
+dcache/dpath/data_array/clk_gate_mem_reg_0__1
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_209
+dcache/dpath/data_array/clk_gate_mem_reg_0__10
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_65
+dcache/dpath/data_array/clk_gate_mem_reg_0__11
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_49
+dcache/dpath/data_array/clk_gate_mem_reg_0__12
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_33
+dcache/dpath/data_array/clk_gate_mem_reg_0__13
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_17
+dcache/dpath/data_array/clk_gate_mem_reg_0__14
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_1
+dcache/dpath/data_array/clk_gate_mem_reg_0__2
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_193
+dcache/dpath/data_array/clk_gate_mem_reg_0__3
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_177
+dcache/dpath/data_array/clk_gate_mem_reg_0__4
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_161
+dcache/dpath/data_array/clk_gate_mem_reg_0__5
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_145
+dcache/dpath/data_array/clk_gate_mem_reg_0__6
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_129
+dcache/dpath/data_array/clk_gate_mem_reg_0__7
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_113
+dcache/dpath/data_array/clk_gate_mem_reg_0__8
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_97
+dcache/dpath/data_array/clk_gate_mem_reg_0__9
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_81
+dcache/dpath/data_array/clk_gate_mem_reg_10_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_251
+dcache/dpath/data_array/clk_gate_mem_reg_10__0
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_235
+dcache/dpath/data_array/clk_gate_mem_reg_10__1
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_219
+dcache/dpath/data_array/clk_gate_mem_reg_10__10
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_75
+dcache/dpath/data_array/clk_gate_mem_reg_10__11
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_59
+dcache/dpath/data_array/clk_gate_mem_reg_10__12
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_43
+dcache/dpath/data_array/clk_gate_mem_reg_10__13
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_27
+dcache/dpath/data_array/clk_gate_mem_reg_10__14
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_11
+dcache/dpath/data_array/clk_gate_mem_reg_10__2
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_203
+dcache/dpath/data_array/clk_gate_mem_reg_10__3
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_187
+dcache/dpath/data_array/clk_gate_mem_reg_10__4
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_171
+dcache/dpath/data_array/clk_gate_mem_reg_10__5
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_155
+dcache/dpath/data_array/clk_gate_mem_reg_10__6
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_139
+dcache/dpath/data_array/clk_gate_mem_reg_10__7
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_123
+dcache/dpath/data_array/clk_gate_mem_reg_10__8
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_107
+dcache/dpath/data_array/clk_gate_mem_reg_10__9
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_91
+dcache/dpath/data_array/clk_gate_mem_reg_11_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_252
+dcache/dpath/data_array/clk_gate_mem_reg_11__0
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_236
+dcache/dpath/data_array/clk_gate_mem_reg_11__1
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_220
+dcache/dpath/data_array/clk_gate_mem_reg_11__10
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_76
+dcache/dpath/data_array/clk_gate_mem_reg_11__11
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_60
+dcache/dpath/data_array/clk_gate_mem_reg_11__12
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_44
+dcache/dpath/data_array/clk_gate_mem_reg_11__13
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_28
+dcache/dpath/data_array/clk_gate_mem_reg_11__14
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_12
+dcache/dpath/data_array/clk_gate_mem_reg_11__2
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_204
+dcache/dpath/data_array/clk_gate_mem_reg_11__3
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_188
+dcache/dpath/data_array/clk_gate_mem_reg_11__4
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_172
+dcache/dpath/data_array/clk_gate_mem_reg_11__5
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_156
+dcache/dpath/data_array/clk_gate_mem_reg_11__6
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_140
+dcache/dpath/data_array/clk_gate_mem_reg_11__7
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_124
+dcache/dpath/data_array/clk_gate_mem_reg_11__8
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_108
+dcache/dpath/data_array/clk_gate_mem_reg_11__9
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_92
+dcache/dpath/data_array/clk_gate_mem_reg_12_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_253
+dcache/dpath/data_array/clk_gate_mem_reg_12__0
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_237
+dcache/dpath/data_array/clk_gate_mem_reg_12__1
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_221
+dcache/dpath/data_array/clk_gate_mem_reg_12__10
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_77
+dcache/dpath/data_array/clk_gate_mem_reg_12__11
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_61
+dcache/dpath/data_array/clk_gate_mem_reg_12__12
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_45
+dcache/dpath/data_array/clk_gate_mem_reg_12__13
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_29
+dcache/dpath/data_array/clk_gate_mem_reg_12__14
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_13
+dcache/dpath/data_array/clk_gate_mem_reg_12__2
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_205
+dcache/dpath/data_array/clk_gate_mem_reg_12__3
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_189
+dcache/dpath/data_array/clk_gate_mem_reg_12__4
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_173
+dcache/dpath/data_array/clk_gate_mem_reg_12__5
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_157
+dcache/dpath/data_array/clk_gate_mem_reg_12__6
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_141
+dcache/dpath/data_array/clk_gate_mem_reg_12__7
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_125
+dcache/dpath/data_array/clk_gate_mem_reg_12__8
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_109
+dcache/dpath/data_array/clk_gate_mem_reg_12__9
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_93
+dcache/dpath/data_array/clk_gate_mem_reg_13_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_254
+dcache/dpath/data_array/clk_gate_mem_reg_13__0
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_238
+dcache/dpath/data_array/clk_gate_mem_reg_13__1
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_222
+dcache/dpath/data_array/clk_gate_mem_reg_13__10
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_78
+dcache/dpath/data_array/clk_gate_mem_reg_13__11
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_62
+dcache/dpath/data_array/clk_gate_mem_reg_13__12
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_46
+dcache/dpath/data_array/clk_gate_mem_reg_13__13
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_30
+dcache/dpath/data_array/clk_gate_mem_reg_13__14
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_14
+dcache/dpath/data_array/clk_gate_mem_reg_13__2
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_206
+dcache/dpath/data_array/clk_gate_mem_reg_13__3
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_190
+dcache/dpath/data_array/clk_gate_mem_reg_13__4
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_174
+dcache/dpath/data_array/clk_gate_mem_reg_13__5
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_158
+dcache/dpath/data_array/clk_gate_mem_reg_13__6
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_142
+dcache/dpath/data_array/clk_gate_mem_reg_13__7
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_126
+dcache/dpath/data_array/clk_gate_mem_reg_13__8
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_110
+dcache/dpath/data_array/clk_gate_mem_reg_13__9
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_94
+dcache/dpath/data_array/clk_gate_mem_reg_14_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_255
+dcache/dpath/data_array/clk_gate_mem_reg_14__0
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_239
+dcache/dpath/data_array/clk_gate_mem_reg_14__1
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_223
+dcache/dpath/data_array/clk_gate_mem_reg_14__10
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_79
+dcache/dpath/data_array/clk_gate_mem_reg_14__11
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_63
+dcache/dpath/data_array/clk_gate_mem_reg_14__12
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_47
+dcache/dpath/data_array/clk_gate_mem_reg_14__13
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_31
+dcache/dpath/data_array/clk_gate_mem_reg_14__14
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_15
+dcache/dpath/data_array/clk_gate_mem_reg_14__2
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_207
+dcache/dpath/data_array/clk_gate_mem_reg_14__3
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_191
+dcache/dpath/data_array/clk_gate_mem_reg_14__4
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_175
+dcache/dpath/data_array/clk_gate_mem_reg_14__5
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_159
+dcache/dpath/data_array/clk_gate_mem_reg_14__6
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_143
+dcache/dpath/data_array/clk_gate_mem_reg_14__7
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_127
+dcache/dpath/data_array/clk_gate_mem_reg_14__8
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_111
+dcache/dpath/data_array/clk_gate_mem_reg_14__9
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_95
+dcache/dpath/data_array/clk_gate_mem_reg_15_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_0
+dcache/dpath/data_array/clk_gate_mem_reg_15__0
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_240
+dcache/dpath/data_array/clk_gate_mem_reg_15__1
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_224
+dcache/dpath/data_array/clk_gate_mem_reg_15__10
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_80
+dcache/dpath/data_array/clk_gate_mem_reg_15__11
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_64
+dcache/dpath/data_array/clk_gate_mem_reg_15__12
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_48
+dcache/dpath/data_array/clk_gate_mem_reg_15__13
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_32
+dcache/dpath/data_array/clk_gate_mem_reg_15__14
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_16
+dcache/dpath/data_array/clk_gate_mem_reg_15__2
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_208
+dcache/dpath/data_array/clk_gate_mem_reg_15__3
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_192
+dcache/dpath/data_array/clk_gate_mem_reg_15__4
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_176
+dcache/dpath/data_array/clk_gate_mem_reg_15__5
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_160
+dcache/dpath/data_array/clk_gate_mem_reg_15__6
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_144
+dcache/dpath/data_array/clk_gate_mem_reg_15__7
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_128
+dcache/dpath/data_array/clk_gate_mem_reg_15__8
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_112
+dcache/dpath/data_array/clk_gate_mem_reg_15__9
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_96
+dcache/dpath/data_array/clk_gate_mem_reg_1_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_242
+dcache/dpath/data_array/clk_gate_mem_reg_1__0
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_226
+dcache/dpath/data_array/clk_gate_mem_reg_1__1
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_210
+dcache/dpath/data_array/clk_gate_mem_reg_1__10
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_66
+dcache/dpath/data_array/clk_gate_mem_reg_1__11
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_50
+dcache/dpath/data_array/clk_gate_mem_reg_1__12
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_34
+dcache/dpath/data_array/clk_gate_mem_reg_1__13
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_18
+dcache/dpath/data_array/clk_gate_mem_reg_1__14
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_2
+dcache/dpath/data_array/clk_gate_mem_reg_1__2
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_194
+dcache/dpath/data_array/clk_gate_mem_reg_1__3
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_178
+dcache/dpath/data_array/clk_gate_mem_reg_1__4
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_162
+dcache/dpath/data_array/clk_gate_mem_reg_1__5
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_146
+dcache/dpath/data_array/clk_gate_mem_reg_1__6
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_130
+dcache/dpath/data_array/clk_gate_mem_reg_1__7
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_114
+dcache/dpath/data_array/clk_gate_mem_reg_1__8
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_98
+dcache/dpath/data_array/clk_gate_mem_reg_1__9
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_82
+dcache/dpath/data_array/clk_gate_mem_reg_2_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_243
+dcache/dpath/data_array/clk_gate_mem_reg_2__0
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_227
+dcache/dpath/data_array/clk_gate_mem_reg_2__1
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_211
+dcache/dpath/data_array/clk_gate_mem_reg_2__10
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_67
+dcache/dpath/data_array/clk_gate_mem_reg_2__11
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_51
+dcache/dpath/data_array/clk_gate_mem_reg_2__12
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_35
+dcache/dpath/data_array/clk_gate_mem_reg_2__13
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_19
+dcache/dpath/data_array/clk_gate_mem_reg_2__14
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_3
+dcache/dpath/data_array/clk_gate_mem_reg_2__2
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_195
+dcache/dpath/data_array/clk_gate_mem_reg_2__3
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_179
+dcache/dpath/data_array/clk_gate_mem_reg_2__4
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_163
+dcache/dpath/data_array/clk_gate_mem_reg_2__5
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_147
+dcache/dpath/data_array/clk_gate_mem_reg_2__6
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_131
+dcache/dpath/data_array/clk_gate_mem_reg_2__7
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_115
+dcache/dpath/data_array/clk_gate_mem_reg_2__8
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_99
+dcache/dpath/data_array/clk_gate_mem_reg_2__9
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_83
+dcache/dpath/data_array/clk_gate_mem_reg_3_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_244
+dcache/dpath/data_array/clk_gate_mem_reg_3__0
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_228
+dcache/dpath/data_array/clk_gate_mem_reg_3__1
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_212
+dcache/dpath/data_array/clk_gate_mem_reg_3__10
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_68
+dcache/dpath/data_array/clk_gate_mem_reg_3__11
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_52
+dcache/dpath/data_array/clk_gate_mem_reg_3__12
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_36
+dcache/dpath/data_array/clk_gate_mem_reg_3__13
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_20
+dcache/dpath/data_array/clk_gate_mem_reg_3__14
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_4
+dcache/dpath/data_array/clk_gate_mem_reg_3__2
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_196
+dcache/dpath/data_array/clk_gate_mem_reg_3__3
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_180
+dcache/dpath/data_array/clk_gate_mem_reg_3__4
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_164
+dcache/dpath/data_array/clk_gate_mem_reg_3__5
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_148
+dcache/dpath/data_array/clk_gate_mem_reg_3__6
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_132
+dcache/dpath/data_array/clk_gate_mem_reg_3__7
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_116
+dcache/dpath/data_array/clk_gate_mem_reg_3__8
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_100
+dcache/dpath/data_array/clk_gate_mem_reg_3__9
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_84
+dcache/dpath/data_array/clk_gate_mem_reg_4_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_245
+dcache/dpath/data_array/clk_gate_mem_reg_4__0
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_229
+dcache/dpath/data_array/clk_gate_mem_reg_4__1
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_213
+dcache/dpath/data_array/clk_gate_mem_reg_4__10
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_69
+dcache/dpath/data_array/clk_gate_mem_reg_4__11
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_53
+dcache/dpath/data_array/clk_gate_mem_reg_4__12
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_37
+dcache/dpath/data_array/clk_gate_mem_reg_4__13
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_21
+dcache/dpath/data_array/clk_gate_mem_reg_4__14
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_5
+dcache/dpath/data_array/clk_gate_mem_reg_4__2
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_197
+dcache/dpath/data_array/clk_gate_mem_reg_4__3
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_181
+dcache/dpath/data_array/clk_gate_mem_reg_4__4
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_165
+dcache/dpath/data_array/clk_gate_mem_reg_4__5
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_149
+dcache/dpath/data_array/clk_gate_mem_reg_4__6
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_133
+dcache/dpath/data_array/clk_gate_mem_reg_4__7
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_117
+dcache/dpath/data_array/clk_gate_mem_reg_4__8
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_101
+dcache/dpath/data_array/clk_gate_mem_reg_4__9
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_85
+dcache/dpath/data_array/clk_gate_mem_reg_5_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_246
+dcache/dpath/data_array/clk_gate_mem_reg_5__0
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_230
+dcache/dpath/data_array/clk_gate_mem_reg_5__1
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_214
+dcache/dpath/data_array/clk_gate_mem_reg_5__10
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_70
+dcache/dpath/data_array/clk_gate_mem_reg_5__11
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_54
+dcache/dpath/data_array/clk_gate_mem_reg_5__12
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_38
+dcache/dpath/data_array/clk_gate_mem_reg_5__13
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_22
+dcache/dpath/data_array/clk_gate_mem_reg_5__14
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_6
+dcache/dpath/data_array/clk_gate_mem_reg_5__2
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_198
+dcache/dpath/data_array/clk_gate_mem_reg_5__3
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_182
+dcache/dpath/data_array/clk_gate_mem_reg_5__4
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_166
+dcache/dpath/data_array/clk_gate_mem_reg_5__5
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_150
+dcache/dpath/data_array/clk_gate_mem_reg_5__6
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_134
+dcache/dpath/data_array/clk_gate_mem_reg_5__7
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_118
+dcache/dpath/data_array/clk_gate_mem_reg_5__8
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_102
+dcache/dpath/data_array/clk_gate_mem_reg_5__9
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_86
+dcache/dpath/data_array/clk_gate_mem_reg_6_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_247
+dcache/dpath/data_array/clk_gate_mem_reg_6__0
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_231
+dcache/dpath/data_array/clk_gate_mem_reg_6__1
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_215
+dcache/dpath/data_array/clk_gate_mem_reg_6__10
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_71
+dcache/dpath/data_array/clk_gate_mem_reg_6__11
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_55
+dcache/dpath/data_array/clk_gate_mem_reg_6__12
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_39
+dcache/dpath/data_array/clk_gate_mem_reg_6__13
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_23
+dcache/dpath/data_array/clk_gate_mem_reg_6__14
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_7
+dcache/dpath/data_array/clk_gate_mem_reg_6__2
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_199
+dcache/dpath/data_array/clk_gate_mem_reg_6__3
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_183
+dcache/dpath/data_array/clk_gate_mem_reg_6__4
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_167
+dcache/dpath/data_array/clk_gate_mem_reg_6__5
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_151
+dcache/dpath/data_array/clk_gate_mem_reg_6__6
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_135
+dcache/dpath/data_array/clk_gate_mem_reg_6__7
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_119
+dcache/dpath/data_array/clk_gate_mem_reg_6__8
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_103
+dcache/dpath/data_array/clk_gate_mem_reg_6__9
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_87
+dcache/dpath/data_array/clk_gate_mem_reg_7_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_248
+dcache/dpath/data_array/clk_gate_mem_reg_7__0
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_232
+dcache/dpath/data_array/clk_gate_mem_reg_7__1
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_216
+dcache/dpath/data_array/clk_gate_mem_reg_7__10
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_72
+dcache/dpath/data_array/clk_gate_mem_reg_7__11
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_56
+dcache/dpath/data_array/clk_gate_mem_reg_7__12
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_40
+dcache/dpath/data_array/clk_gate_mem_reg_7__13
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_24
+dcache/dpath/data_array/clk_gate_mem_reg_7__14
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_8
+dcache/dpath/data_array/clk_gate_mem_reg_7__2
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_200
+dcache/dpath/data_array/clk_gate_mem_reg_7__3
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_184
+dcache/dpath/data_array/clk_gate_mem_reg_7__4
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_168
+dcache/dpath/data_array/clk_gate_mem_reg_7__5
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_152
+dcache/dpath/data_array/clk_gate_mem_reg_7__6
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_136
+dcache/dpath/data_array/clk_gate_mem_reg_7__7
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_120
+dcache/dpath/data_array/clk_gate_mem_reg_7__8
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_104
+dcache/dpath/data_array/clk_gate_mem_reg_7__9
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_88
+dcache/dpath/data_array/clk_gate_mem_reg_8_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_249
+dcache/dpath/data_array/clk_gate_mem_reg_8__0
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_233
+dcache/dpath/data_array/clk_gate_mem_reg_8__1
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_217
+dcache/dpath/data_array/clk_gate_mem_reg_8__10
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_73
+dcache/dpath/data_array/clk_gate_mem_reg_8__11
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_57
+dcache/dpath/data_array/clk_gate_mem_reg_8__12
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_41
+dcache/dpath/data_array/clk_gate_mem_reg_8__13
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_25
+dcache/dpath/data_array/clk_gate_mem_reg_8__14
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_9
+dcache/dpath/data_array/clk_gate_mem_reg_8__2
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_201
+dcache/dpath/data_array/clk_gate_mem_reg_8__3
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_185
+dcache/dpath/data_array/clk_gate_mem_reg_8__4
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_169
+dcache/dpath/data_array/clk_gate_mem_reg_8__5
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_153
+dcache/dpath/data_array/clk_gate_mem_reg_8__6
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_137
+dcache/dpath/data_array/clk_gate_mem_reg_8__7
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_121
+dcache/dpath/data_array/clk_gate_mem_reg_8__8
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_105
+dcache/dpath/data_array/clk_gate_mem_reg_8__9
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_89
+dcache/dpath/data_array/clk_gate_mem_reg_9_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_250
+dcache/dpath/data_array/clk_gate_mem_reg_9__0
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_234
+dcache/dpath/data_array/clk_gate_mem_reg_9__1
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_218
+dcache/dpath/data_array/clk_gate_mem_reg_9__10
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_74
+dcache/dpath/data_array/clk_gate_mem_reg_9__11
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_58
+dcache/dpath/data_array/clk_gate_mem_reg_9__12
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_42
+dcache/dpath/data_array/clk_gate_mem_reg_9__13
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_26
+dcache/dpath/data_array/clk_gate_mem_reg_9__14
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_10
+dcache/dpath/data_array/clk_gate_mem_reg_9__2
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_202
+dcache/dpath/data_array/clk_gate_mem_reg_9__3
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_186
+dcache/dpath/data_array/clk_gate_mem_reg_9__4
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_170
+dcache/dpath/data_array/clk_gate_mem_reg_9__5
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_154
+dcache/dpath/data_array/clk_gate_mem_reg_9__6
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_138
+dcache/dpath/data_array/clk_gate_mem_reg_9__7
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_122
+dcache/dpath/data_array/clk_gate_mem_reg_9__8
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_106
+dcache/dpath/data_array/clk_gate_mem_reg_9__9
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_90
+dcache/dpath/evict_addr_reg         161.4620      0.3     31.3880    126.6160  0.0000  vc_EnResetReg_p_nbits32_0
+dcache/dpath/evict_addr_reg/clk_gate_q_reg
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_EnResetReg_p_nbits32_0_0
+dcache/dpath/memreq_addr_mux         52.1360      0.1     52.1360      0.0000  0.0000  vc_Mux2_p_nbits32_5
+dcache/dpath/memresp_data_reg       721.1260      1.4    138.8520    578.8160  0.0000  vc_EnResetReg_p_nbits128_1
+dcache/dpath/memresp_data_reg/clk_gate_q_reg
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_EnResetReg_p_nbits128_1_0
+dcache/dpath/read_data_reg          721.1260      1.4    138.8520    578.8160  0.0000  vc_EnResetReg_p_nbits128_0
+dcache/dpath/read_data_reg/clk_gate_q_reg
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_EnResetReg_p_nbits128_0_0
+dcache/dpath/read_data_zero_mux     137.5220      0.3    137.5220      0.0000  0.0000  vc_Mux2_p_nbits128_0
+dcache/dpath/tag_array_way0        1129.9680      2.2    197.9040    904.4000  0.0000  vc_CombinationalBitSRAM_1rw_p_data_nbits25_p_num_entries8_1
+dcache/dpath/tag_array_way0/clk_gate_mem_reg_0_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalBitSRAM_1rw_p_data_nbits25_p_num_entries8_0_8
+dcache/dpath/tag_array_way0/clk_gate_mem_reg_1_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalBitSRAM_1rw_p_data_nbits25_p_num_entries8_0_9
+dcache/dpath/tag_array_way0/clk_gate_mem_reg_2_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalBitSRAM_1rw_p_data_nbits25_p_num_entries8_0_10
+dcache/dpath/tag_array_way0/clk_gate_mem_reg_3_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalBitSRAM_1rw_p_data_nbits25_p_num_entries8_0_11
+dcache/dpath/tag_array_way0/clk_gate_mem_reg_4_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalBitSRAM_1rw_p_data_nbits25_p_num_entries8_0_12
+dcache/dpath/tag_array_way0/clk_gate_mem_reg_5_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalBitSRAM_1rw_p_data_nbits25_p_num_entries8_0_13
+dcache/dpath/tag_array_way0/clk_gate_mem_reg_6_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalBitSRAM_1rw_p_data_nbits25_p_num_entries8_0_14
+dcache/dpath/tag_array_way0/clk_gate_mem_reg_7_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalBitSRAM_1rw_p_data_nbits25_p_num_entries8_0_15
+dcache/dpath/tag_array_way1        1129.7020      2.2    197.6380    904.4000  0.0000  vc_CombinationalBitSRAM_1rw_p_data_nbits25_p_num_entries8_0
+dcache/dpath/tag_array_way1/clk_gate_mem_reg_0_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalBitSRAM_1rw_p_data_nbits25_p_num_entries8_0_1
+dcache/dpath/tag_array_way1/clk_gate_mem_reg_1_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalBitSRAM_1rw_p_data_nbits25_p_num_entries8_0_2
+dcache/dpath/tag_array_way1/clk_gate_mem_reg_2_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalBitSRAM_1rw_p_data_nbits25_p_num_entries8_0_3
+dcache/dpath/tag_array_way1/clk_gate_mem_reg_3_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalBitSRAM_1rw_p_data_nbits25_p_num_entries8_0_4
+dcache/dpath/tag_array_way1/clk_gate_mem_reg_4_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalBitSRAM_1rw_p_data_nbits25_p_num_entries8_0_5
+dcache/dpath/tag_array_way1/clk_gate_mem_reg_5_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalBitSRAM_1rw_p_data_nbits25_p_num_entries8_0_6
+dcache/dpath/tag_array_way1/clk_gate_mem_reg_6_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalBitSRAM_1rw_p_data_nbits25_p_num_entries8_0_7
+dcache/dpath/tag_array_way1/clk_gate_mem_reg_7_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalBitSRAM_1rw_p_data_nbits25_p_num_entries8_0_0
+dcache/dpath/way_evict_mux           50.5400      0.1     50.5400      0.0000  0.0000  vc_Mux2_p_nbits32_6
+dcache/dpath/wben_mux                17.5560      0.0     17.5560      0.0000  0.0000  vc_Mux2_p_nbits16_0
+dcache/dpath/word_select_mux        118.1040      0.2    118.1040      0.0000  0.0000  vc_Mux4_p_nbits32_0
+dcache/dpath/write_data_mux         339.1500      0.7    339.1500      0.0000  0.0000  vc_Mux2_p_nbits128_1
+icache                            17490.8296     34.2      0.0000      0.0000  0.0000  lab3_mem_CacheAlt_p_num_banks1_1
+icache/ctrl                         498.4840      1.0     86.4500     22.6100  0.0000  lab3_mem_CacheAltCtrl_p_num_banks1_1
+icache/ctrl/dirty_bits_way0          77.4060      0.2     41.2300     36.1760  0.0000  vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_7
+icache/ctrl/dirty_bits_way1          77.4060      0.2     41.2300     36.1760  0.0000  vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_6
+icache/ctrl/use_bits                 78.7360      0.2     42.5600     36.1760  0.0000  vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_5
+icache/ctrl/valid_bits_way0          77.9380      0.2     41.7620     36.1760  0.0000  vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_9
+icache/ctrl/valid_bits_way1          77.9380      0.2     41.7620     36.1760  0.0000  vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_8
+icache/dpath                      16992.3456     33.2    137.2560      0.0000  0.0000  lab3_mem_CacheAltDpath_p_num_banks1_1
+icache/dpath/cachereq_addr_reg      204.5540      0.4     35.6440    165.4520  0.0000  vc_EnResetReg_p_nbits32_5
+icache/dpath/cachereq_addr_reg/clk_gate_q_reg
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_EnResetReg_p_nbits32_0_3
+icache/dpath/data_array           12274.5697     24.0   2128.2661   9261.0557  0.0000  vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_1
+icache/dpath/data_array/clk_gate_mem_reg_0_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_496
+icache/dpath/data_array/clk_gate_mem_reg_0__0
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_480
+icache/dpath/data_array/clk_gate_mem_reg_0__1
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_464
+icache/dpath/data_array/clk_gate_mem_reg_0__10
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_320
+icache/dpath/data_array/clk_gate_mem_reg_0__11
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_304
+icache/dpath/data_array/clk_gate_mem_reg_0__12
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_288
+icache/dpath/data_array/clk_gate_mem_reg_0__13
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_272
+icache/dpath/data_array/clk_gate_mem_reg_0__14
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_256
+icache/dpath/data_array/clk_gate_mem_reg_0__2
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_448
+icache/dpath/data_array/clk_gate_mem_reg_0__3
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_432
+icache/dpath/data_array/clk_gate_mem_reg_0__4
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_416
+icache/dpath/data_array/clk_gate_mem_reg_0__5
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_400
+icache/dpath/data_array/clk_gate_mem_reg_0__6
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_384
+icache/dpath/data_array/clk_gate_mem_reg_0__7
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_368
+icache/dpath/data_array/clk_gate_mem_reg_0__8
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_352
+icache/dpath/data_array/clk_gate_mem_reg_0__9
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_336
+icache/dpath/data_array/clk_gate_mem_reg_10_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_506
+icache/dpath/data_array/clk_gate_mem_reg_10__0
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_490
+icache/dpath/data_array/clk_gate_mem_reg_10__1
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_474
+icache/dpath/data_array/clk_gate_mem_reg_10__10
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_330
+icache/dpath/data_array/clk_gate_mem_reg_10__11
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_314
+icache/dpath/data_array/clk_gate_mem_reg_10__12
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_298
+icache/dpath/data_array/clk_gate_mem_reg_10__13
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_282
+icache/dpath/data_array/clk_gate_mem_reg_10__14
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_266
+icache/dpath/data_array/clk_gate_mem_reg_10__2
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_458
+icache/dpath/data_array/clk_gate_mem_reg_10__3
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_442
+icache/dpath/data_array/clk_gate_mem_reg_10__4
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_426
+icache/dpath/data_array/clk_gate_mem_reg_10__5
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_410
+icache/dpath/data_array/clk_gate_mem_reg_10__6
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_394
+icache/dpath/data_array/clk_gate_mem_reg_10__7
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_378
+icache/dpath/data_array/clk_gate_mem_reg_10__8
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_362
+icache/dpath/data_array/clk_gate_mem_reg_10__9
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_346
+icache/dpath/data_array/clk_gate_mem_reg_11_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_507
+icache/dpath/data_array/clk_gate_mem_reg_11__0
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_491
+icache/dpath/data_array/clk_gate_mem_reg_11__1
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_475
+icache/dpath/data_array/clk_gate_mem_reg_11__10
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_331
+icache/dpath/data_array/clk_gate_mem_reg_11__11
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_315
+icache/dpath/data_array/clk_gate_mem_reg_11__12
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_299
+icache/dpath/data_array/clk_gate_mem_reg_11__13
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_283
+icache/dpath/data_array/clk_gate_mem_reg_11__14
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_267
+icache/dpath/data_array/clk_gate_mem_reg_11__2
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_459
+icache/dpath/data_array/clk_gate_mem_reg_11__3
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_443
+icache/dpath/data_array/clk_gate_mem_reg_11__4
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_427
+icache/dpath/data_array/clk_gate_mem_reg_11__5
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_411
+icache/dpath/data_array/clk_gate_mem_reg_11__6
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_395
+icache/dpath/data_array/clk_gate_mem_reg_11__7
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_379
+icache/dpath/data_array/clk_gate_mem_reg_11__8
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_363
+icache/dpath/data_array/clk_gate_mem_reg_11__9
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_347
+icache/dpath/data_array/clk_gate_mem_reg_12_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_508
+icache/dpath/data_array/clk_gate_mem_reg_12__0
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_492
+icache/dpath/data_array/clk_gate_mem_reg_12__1
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_476
+icache/dpath/data_array/clk_gate_mem_reg_12__10
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_332
+icache/dpath/data_array/clk_gate_mem_reg_12__11
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_316
+icache/dpath/data_array/clk_gate_mem_reg_12__12
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_300
+icache/dpath/data_array/clk_gate_mem_reg_12__13
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_284
+icache/dpath/data_array/clk_gate_mem_reg_12__14
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_268
+icache/dpath/data_array/clk_gate_mem_reg_12__2
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_460
+icache/dpath/data_array/clk_gate_mem_reg_12__3
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_444
+icache/dpath/data_array/clk_gate_mem_reg_12__4
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_428
+icache/dpath/data_array/clk_gate_mem_reg_12__5
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_412
+icache/dpath/data_array/clk_gate_mem_reg_12__6
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_396
+icache/dpath/data_array/clk_gate_mem_reg_12__7
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_380
+icache/dpath/data_array/clk_gate_mem_reg_12__8
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_364
+icache/dpath/data_array/clk_gate_mem_reg_12__9
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_348
+icache/dpath/data_array/clk_gate_mem_reg_13_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_509
+icache/dpath/data_array/clk_gate_mem_reg_13__0
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_493
+icache/dpath/data_array/clk_gate_mem_reg_13__1
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_477
+icache/dpath/data_array/clk_gate_mem_reg_13__10
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_333
+icache/dpath/data_array/clk_gate_mem_reg_13__11
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_317
+icache/dpath/data_array/clk_gate_mem_reg_13__12
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_301
+icache/dpath/data_array/clk_gate_mem_reg_13__13
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_285
+icache/dpath/data_array/clk_gate_mem_reg_13__14
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_269
+icache/dpath/data_array/clk_gate_mem_reg_13__2
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_461
+icache/dpath/data_array/clk_gate_mem_reg_13__3
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_445
+icache/dpath/data_array/clk_gate_mem_reg_13__4
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_429
+icache/dpath/data_array/clk_gate_mem_reg_13__5
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_413
+icache/dpath/data_array/clk_gate_mem_reg_13__6
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_397
+icache/dpath/data_array/clk_gate_mem_reg_13__7
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_381
+icache/dpath/data_array/clk_gate_mem_reg_13__8
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_365
+icache/dpath/data_array/clk_gate_mem_reg_13__9
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_349
+icache/dpath/data_array/clk_gate_mem_reg_14_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_510
+icache/dpath/data_array/clk_gate_mem_reg_14__0
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_494
+icache/dpath/data_array/clk_gate_mem_reg_14__1
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_478
+icache/dpath/data_array/clk_gate_mem_reg_14__10
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_334
+icache/dpath/data_array/clk_gate_mem_reg_14__11
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_318
+icache/dpath/data_array/clk_gate_mem_reg_14__12
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_302
+icache/dpath/data_array/clk_gate_mem_reg_14__13
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_286
+icache/dpath/data_array/clk_gate_mem_reg_14__14
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_270
+icache/dpath/data_array/clk_gate_mem_reg_14__2
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_462
+icache/dpath/data_array/clk_gate_mem_reg_14__3
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_446
+icache/dpath/data_array/clk_gate_mem_reg_14__4
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_430
+icache/dpath/data_array/clk_gate_mem_reg_14__5
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_414
+icache/dpath/data_array/clk_gate_mem_reg_14__6
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_398
+icache/dpath/data_array/clk_gate_mem_reg_14__7
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_382
+icache/dpath/data_array/clk_gate_mem_reg_14__8
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_366
+icache/dpath/data_array/clk_gate_mem_reg_14__9
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_350
+icache/dpath/data_array/clk_gate_mem_reg_15_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_511
+icache/dpath/data_array/clk_gate_mem_reg_15__0
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_495
+icache/dpath/data_array/clk_gate_mem_reg_15__1
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_479
+icache/dpath/data_array/clk_gate_mem_reg_15__10
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_335
+icache/dpath/data_array/clk_gate_mem_reg_15__11
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_319
+icache/dpath/data_array/clk_gate_mem_reg_15__12
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_303
+icache/dpath/data_array/clk_gate_mem_reg_15__13
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_287
+icache/dpath/data_array/clk_gate_mem_reg_15__14
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_271
+icache/dpath/data_array/clk_gate_mem_reg_15__2
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_463
+icache/dpath/data_array/clk_gate_mem_reg_15__3
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_447
+icache/dpath/data_array/clk_gate_mem_reg_15__4
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_431
+icache/dpath/data_array/clk_gate_mem_reg_15__5
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_415
+icache/dpath/data_array/clk_gate_mem_reg_15__6
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_399
+icache/dpath/data_array/clk_gate_mem_reg_15__7
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_383
+icache/dpath/data_array/clk_gate_mem_reg_15__8
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_367
+icache/dpath/data_array/clk_gate_mem_reg_15__9
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_351
+icache/dpath/data_array/clk_gate_mem_reg_1_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_497
+icache/dpath/data_array/clk_gate_mem_reg_1__0
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_481
+icache/dpath/data_array/clk_gate_mem_reg_1__1
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_465
+icache/dpath/data_array/clk_gate_mem_reg_1__10
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_321
+icache/dpath/data_array/clk_gate_mem_reg_1__11
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_305
+icache/dpath/data_array/clk_gate_mem_reg_1__12
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_289
+icache/dpath/data_array/clk_gate_mem_reg_1__13
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_273
+icache/dpath/data_array/clk_gate_mem_reg_1__14
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_257
+icache/dpath/data_array/clk_gate_mem_reg_1__2
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_449
+icache/dpath/data_array/clk_gate_mem_reg_1__3
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_433
+icache/dpath/data_array/clk_gate_mem_reg_1__4
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_417
+icache/dpath/data_array/clk_gate_mem_reg_1__5
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_401
+icache/dpath/data_array/clk_gate_mem_reg_1__6
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_385
+icache/dpath/data_array/clk_gate_mem_reg_1__7
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_369
+icache/dpath/data_array/clk_gate_mem_reg_1__8
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_353
+icache/dpath/data_array/clk_gate_mem_reg_1__9
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_337
+icache/dpath/data_array/clk_gate_mem_reg_2_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_498
+icache/dpath/data_array/clk_gate_mem_reg_2__0
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_482
+icache/dpath/data_array/clk_gate_mem_reg_2__1
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_466
+icache/dpath/data_array/clk_gate_mem_reg_2__10
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_322
+icache/dpath/data_array/clk_gate_mem_reg_2__11
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_306
+icache/dpath/data_array/clk_gate_mem_reg_2__12
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_290
+icache/dpath/data_array/clk_gate_mem_reg_2__13
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_274
+icache/dpath/data_array/clk_gate_mem_reg_2__14
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_258
+icache/dpath/data_array/clk_gate_mem_reg_2__2
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_450
+icache/dpath/data_array/clk_gate_mem_reg_2__3
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_434
+icache/dpath/data_array/clk_gate_mem_reg_2__4
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_418
+icache/dpath/data_array/clk_gate_mem_reg_2__5
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_402
+icache/dpath/data_array/clk_gate_mem_reg_2__6
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_386
+icache/dpath/data_array/clk_gate_mem_reg_2__7
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_370
+icache/dpath/data_array/clk_gate_mem_reg_2__8
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_354
+icache/dpath/data_array/clk_gate_mem_reg_2__9
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_338
+icache/dpath/data_array/clk_gate_mem_reg_3_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_499
+icache/dpath/data_array/clk_gate_mem_reg_3__0
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_483
+icache/dpath/data_array/clk_gate_mem_reg_3__1
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_467
+icache/dpath/data_array/clk_gate_mem_reg_3__10
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_323
+icache/dpath/data_array/clk_gate_mem_reg_3__11
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_307
+icache/dpath/data_array/clk_gate_mem_reg_3__12
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_291
+icache/dpath/data_array/clk_gate_mem_reg_3__13
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_275
+icache/dpath/data_array/clk_gate_mem_reg_3__14
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_259
+icache/dpath/data_array/clk_gate_mem_reg_3__2
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_451
+icache/dpath/data_array/clk_gate_mem_reg_3__3
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_435
+icache/dpath/data_array/clk_gate_mem_reg_3__4
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_419
+icache/dpath/data_array/clk_gate_mem_reg_3__5
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_403
+icache/dpath/data_array/clk_gate_mem_reg_3__6
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_387
+icache/dpath/data_array/clk_gate_mem_reg_3__7
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_371
+icache/dpath/data_array/clk_gate_mem_reg_3__8
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_355
+icache/dpath/data_array/clk_gate_mem_reg_3__9
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_339
+icache/dpath/data_array/clk_gate_mem_reg_4_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_500
+icache/dpath/data_array/clk_gate_mem_reg_4__0
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_484
+icache/dpath/data_array/clk_gate_mem_reg_4__1
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_468
+icache/dpath/data_array/clk_gate_mem_reg_4__10
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_324
+icache/dpath/data_array/clk_gate_mem_reg_4__11
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_308
+icache/dpath/data_array/clk_gate_mem_reg_4__12
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_292
+icache/dpath/data_array/clk_gate_mem_reg_4__13
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_276
+icache/dpath/data_array/clk_gate_mem_reg_4__14
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_260
+icache/dpath/data_array/clk_gate_mem_reg_4__2
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_452
+icache/dpath/data_array/clk_gate_mem_reg_4__3
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_436
+icache/dpath/data_array/clk_gate_mem_reg_4__4
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_420
+icache/dpath/data_array/clk_gate_mem_reg_4__5
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_404
+icache/dpath/data_array/clk_gate_mem_reg_4__6
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_388
+icache/dpath/data_array/clk_gate_mem_reg_4__7
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_372
+icache/dpath/data_array/clk_gate_mem_reg_4__8
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_356
+icache/dpath/data_array/clk_gate_mem_reg_4__9
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_340
+icache/dpath/data_array/clk_gate_mem_reg_5_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_501
+icache/dpath/data_array/clk_gate_mem_reg_5__0
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_485
+icache/dpath/data_array/clk_gate_mem_reg_5__1
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_469
+icache/dpath/data_array/clk_gate_mem_reg_5__10
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_325
+icache/dpath/data_array/clk_gate_mem_reg_5__11
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_309
+icache/dpath/data_array/clk_gate_mem_reg_5__12
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_293
+icache/dpath/data_array/clk_gate_mem_reg_5__13
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_277
+icache/dpath/data_array/clk_gate_mem_reg_5__14
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_261
+icache/dpath/data_array/clk_gate_mem_reg_5__2
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_453
+icache/dpath/data_array/clk_gate_mem_reg_5__3
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_437
+icache/dpath/data_array/clk_gate_mem_reg_5__4
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_421
+icache/dpath/data_array/clk_gate_mem_reg_5__5
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_405
+icache/dpath/data_array/clk_gate_mem_reg_5__6
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_389
+icache/dpath/data_array/clk_gate_mem_reg_5__7
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_373
+icache/dpath/data_array/clk_gate_mem_reg_5__8
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_357
+icache/dpath/data_array/clk_gate_mem_reg_5__9
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_341
+icache/dpath/data_array/clk_gate_mem_reg_6_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_502
+icache/dpath/data_array/clk_gate_mem_reg_6__0
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_486
+icache/dpath/data_array/clk_gate_mem_reg_6__1
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_470
+icache/dpath/data_array/clk_gate_mem_reg_6__10
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_326
+icache/dpath/data_array/clk_gate_mem_reg_6__11
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_310
+icache/dpath/data_array/clk_gate_mem_reg_6__12
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_294
+icache/dpath/data_array/clk_gate_mem_reg_6__13
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_278
+icache/dpath/data_array/clk_gate_mem_reg_6__14
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_262
+icache/dpath/data_array/clk_gate_mem_reg_6__2
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_454
+icache/dpath/data_array/clk_gate_mem_reg_6__3
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_438
+icache/dpath/data_array/clk_gate_mem_reg_6__4
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_422
+icache/dpath/data_array/clk_gate_mem_reg_6__5
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_406
+icache/dpath/data_array/clk_gate_mem_reg_6__6
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_390
+icache/dpath/data_array/clk_gate_mem_reg_6__7
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_374
+icache/dpath/data_array/clk_gate_mem_reg_6__8
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_358
+icache/dpath/data_array/clk_gate_mem_reg_6__9
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_342
+icache/dpath/data_array/clk_gate_mem_reg_7_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_503
+icache/dpath/data_array/clk_gate_mem_reg_7__0
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_487
+icache/dpath/data_array/clk_gate_mem_reg_7__1
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_471
+icache/dpath/data_array/clk_gate_mem_reg_7__10
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_327
+icache/dpath/data_array/clk_gate_mem_reg_7__11
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_311
+icache/dpath/data_array/clk_gate_mem_reg_7__12
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_295
+icache/dpath/data_array/clk_gate_mem_reg_7__13
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_279
+icache/dpath/data_array/clk_gate_mem_reg_7__14
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_263
+icache/dpath/data_array/clk_gate_mem_reg_7__2
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_455
+icache/dpath/data_array/clk_gate_mem_reg_7__3
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_439
+icache/dpath/data_array/clk_gate_mem_reg_7__4
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_423
+icache/dpath/data_array/clk_gate_mem_reg_7__5
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_407
+icache/dpath/data_array/clk_gate_mem_reg_7__6
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_391
+icache/dpath/data_array/clk_gate_mem_reg_7__7
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_375
+icache/dpath/data_array/clk_gate_mem_reg_7__8
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_359
+icache/dpath/data_array/clk_gate_mem_reg_7__9
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_343
+icache/dpath/data_array/clk_gate_mem_reg_8_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_504
+icache/dpath/data_array/clk_gate_mem_reg_8__0
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_488
+icache/dpath/data_array/clk_gate_mem_reg_8__1
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_472
+icache/dpath/data_array/clk_gate_mem_reg_8__10
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_328
+icache/dpath/data_array/clk_gate_mem_reg_8__11
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_312
+icache/dpath/data_array/clk_gate_mem_reg_8__12
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_296
+icache/dpath/data_array/clk_gate_mem_reg_8__13
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_280
+icache/dpath/data_array/clk_gate_mem_reg_8__14
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_264
+icache/dpath/data_array/clk_gate_mem_reg_8__2
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_456
+icache/dpath/data_array/clk_gate_mem_reg_8__3
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_440
+icache/dpath/data_array/clk_gate_mem_reg_8__4
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_424
+icache/dpath/data_array/clk_gate_mem_reg_8__5
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_408
+icache/dpath/data_array/clk_gate_mem_reg_8__6
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_392
+icache/dpath/data_array/clk_gate_mem_reg_8__7
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_376
+icache/dpath/data_array/clk_gate_mem_reg_8__8
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_360
+icache/dpath/data_array/clk_gate_mem_reg_8__9
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_344
+icache/dpath/data_array/clk_gate_mem_reg_9_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_505
+icache/dpath/data_array/clk_gate_mem_reg_9__0
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_489
+icache/dpath/data_array/clk_gate_mem_reg_9__1
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_473
+icache/dpath/data_array/clk_gate_mem_reg_9__10
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_329
+icache/dpath/data_array/clk_gate_mem_reg_9__11
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_313
+icache/dpath/data_array/clk_gate_mem_reg_9__12
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_297
+icache/dpath/data_array/clk_gate_mem_reg_9__13
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_281
+icache/dpath/data_array/clk_gate_mem_reg_9__14
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_265
+icache/dpath/data_array/clk_gate_mem_reg_9__2
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_457
+icache/dpath/data_array/clk_gate_mem_reg_9__3
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_441
+icache/dpath/data_array/clk_gate_mem_reg_9__4
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_425
+icache/dpath/data_array/clk_gate_mem_reg_9__5
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_409
+icache/dpath/data_array/clk_gate_mem_reg_9__6
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_393
+icache/dpath/data_array/clk_gate_mem_reg_9__7
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_377
+icache/dpath/data_array/clk_gate_mem_reg_9__8
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_361
+icache/dpath/data_array/clk_gate_mem_reg_9__9
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_0_345
+icache/dpath/evict_addr_reg         161.4620      0.3     31.3880    126.6160  0.0000  vc_EnResetReg_p_nbits32_3
+icache/dpath/evict_addr_reg/clk_gate_q_reg
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_EnResetReg_p_nbits32_0_1
+icache/dpath/memreq_addr_mux         52.1360      0.1     52.1360      0.0000  0.0000  vc_Mux2_p_nbits32_7
+icache/dpath/memresp_data_reg       721.1260      1.4    138.8520    578.8160  0.0000  vc_EnResetReg_p_nbits128_3
+icache/dpath/memresp_data_reg/clk_gate_q_reg
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_EnResetReg_p_nbits128_1_1
+icache/dpath/read_data_reg          721.1260      1.4    138.8520    578.8160  0.0000  vc_EnResetReg_p_nbits128_2
+icache/dpath/read_data_reg/clk_gate_q_reg
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_EnResetReg_p_nbits128_0_1
+icache/dpath/read_data_zero_mux     138.3200      0.3    138.3200      0.0000  0.0000  vc_Mux2_p_nbits128_2
+icache/dpath/tag_array_way0        1128.9040      2.2    196.8400    904.4000  0.0000  vc_CombinationalBitSRAM_1rw_p_data_nbits25_p_num_entries8_3
+icache/dpath/tag_array_way0/clk_gate_mem_reg_0_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalBitSRAM_1rw_p_data_nbits25_p_num_entries8_0_24
+icache/dpath/tag_array_way0/clk_gate_mem_reg_1_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalBitSRAM_1rw_p_data_nbits25_p_num_entries8_0_25
+icache/dpath/tag_array_way0/clk_gate_mem_reg_2_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalBitSRAM_1rw_p_data_nbits25_p_num_entries8_0_26
+icache/dpath/tag_array_way0/clk_gate_mem_reg_3_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalBitSRAM_1rw_p_data_nbits25_p_num_entries8_0_27
+icache/dpath/tag_array_way0/clk_gate_mem_reg_4_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalBitSRAM_1rw_p_data_nbits25_p_num_entries8_0_28
+icache/dpath/tag_array_way0/clk_gate_mem_reg_5_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalBitSRAM_1rw_p_data_nbits25_p_num_entries8_0_29
+icache/dpath/tag_array_way0/clk_gate_mem_reg_6_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalBitSRAM_1rw_p_data_nbits25_p_num_entries8_0_30
+icache/dpath/tag_array_way0/clk_gate_mem_reg_7_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalBitSRAM_1rw_p_data_nbits25_p_num_entries8_0_31
+icache/dpath/tag_array_way1        1129.1700      2.2    197.1060    904.4000  0.0000  vc_CombinationalBitSRAM_1rw_p_data_nbits25_p_num_entries8_2
+icache/dpath/tag_array_way1/clk_gate_mem_reg_0_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalBitSRAM_1rw_p_data_nbits25_p_num_entries8_0_16
+icache/dpath/tag_array_way1/clk_gate_mem_reg_1_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalBitSRAM_1rw_p_data_nbits25_p_num_entries8_0_17
+icache/dpath/tag_array_way1/clk_gate_mem_reg_2_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalBitSRAM_1rw_p_data_nbits25_p_num_entries8_0_18
+icache/dpath/tag_array_way1/clk_gate_mem_reg_3_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalBitSRAM_1rw_p_data_nbits25_p_num_entries8_0_19
+icache/dpath/tag_array_way1/clk_gate_mem_reg_4_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalBitSRAM_1rw_p_data_nbits25_p_num_entries8_0_20
+icache/dpath/tag_array_way1/clk_gate_mem_reg_5_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalBitSRAM_1rw_p_data_nbits25_p_num_entries8_0_21
+icache/dpath/tag_array_way1/clk_gate_mem_reg_6_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalBitSRAM_1rw_p_data_nbits25_p_num_entries8_0_22
+icache/dpath/tag_array_way1/clk_gate_mem_reg_7_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_CombinationalBitSRAM_1rw_p_data_nbits25_p_num_entries8_0_23
+icache/dpath/way_evict_mux           50.5400      0.1     50.5400      0.0000  0.0000  vc_Mux2_p_nbits32_8
+icache/dpath/wben_mux                17.5560      0.0     17.5560      0.0000  0.0000  vc_Mux2_p_nbits16_1
+icache/dpath/word_select_mux        118.1040      0.2    118.1040      0.0000  0.0000  vc_Mux4_p_nbits32_1
+icache/dpath/write_data_mux         137.5220      0.3    137.5220      0.0000  0.0000  vc_Mux2_p_nbits128_3
+proc                              15722.4618     30.8      3.4580      0.0000  0.0000  lab2_proc_ProcAlt_p_num_cores1_p_commit0
+proc/ctrl                           654.8920      1.3    373.7300    266.7980  0.0000  lab2_proc_ProcAltCtrl
+proc/ctrl/clk_gate_br_type_X_reg      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_lab2_proc_ProcAltCtrl_0
+proc/ctrl/clk_gate_stats_en_wen_M_reg
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_lab2_proc_ProcAltCtrl_2
+proc/ctrl/clk_gate_stats_en_wen_pending_W_reg
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_lab2_proc_ProcAltCtrl_1
+proc/ctrl/inst_unpack                 3.9900      0.0      3.9900      0.0000  0.0000  lab2_proc_tinyrv2_encoding_InstUnpack_1
+proc/dmem_queue                     459.1160      0.9      0.0000      0.0000  0.0000  vc_Queue_2_78_1
+proc/dmem_queue/genblk1_ctrl          9.0440      0.0      4.5220      4.5220  0.0000  vc_QueueCtrl1_2_1
+proc/dmem_queue/genblk1_dpath       450.0720      0.9      0.0000      0.0000  0.0000  vc_QueueDpath1_2_78
+proc/dmem_queue/genblk1_dpath/genblk1_bypass_mux
+                                    152.6840      0.3    152.6840      0.0000  0.0000  vc_Mux2_p_nbits78_0
+proc/dmem_queue/genblk1_dpath/qstore_reg
+                                    297.3880      0.6      0.0000    293.9300  0.0000  vc_EnReg_p_nbits78
+proc/dmem_queue/genblk1_dpath/qstore_reg/clk_gate_q_reg
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_EnReg_p_nbits78
+proc/dpath                        13901.9578     27.2     16.4920      0.0000  0.0000  lab2_proc_ProcAltDpath_p_num_cores1
+proc/dpath/alu                     1826.3560      3.6   1755.8660      0.0000  0.0000  lab2_proc_ProcDpathAlu
+proc/dpath/alu/cond_eq_comp          70.4900      0.1     70.4900      0.0000  0.0000  vc_EqComparator_p_nbits32
+proc/dpath/br_target_reg_X          183.8060      0.4     35.6440    144.7040  0.0000  vc_EnResetReg_32_00000000_4
+proc/dpath/br_target_reg_X/clk_gate_q_reg
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_EnResetReg_32_00000000_2_2
+proc/dpath/csrr_sel_mux_D            35.9100      0.1     35.9100      0.0000  0.0000  vc_Mux3_p_nbits32_2
+proc/dpath/dmem_write_data_reg_X    183.8060      0.4     35.6440    144.7040  0.0000  vc_EnResetReg_32_00000000_3
+proc/dpath/dmem_write_data_reg_X/clk_gate_q_reg
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_EnResetReg_32_00000000_2_1
+proc/dpath/ex_result_reg_M          183.8060      0.4     35.6440    144.7040  0.0000  vc_EnResetReg_32_00000000_2
+proc/dpath/ex_result_reg_M/clk_gate_q_reg
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_EnResetReg_32_00000000_2_0
+proc/dpath/ex_result_sel_mux_X      129.8080      0.3    129.8080      0.0000  0.0000  vc_Mux3_p_nbits32_0
+proc/dpath/imm_gen_D                 78.7360      0.2     78.7360      0.0000  0.0000  lab2_proc_ProcDpathImmGen
+proc/dpath/imul                    1790.4460      3.5      0.0000      0.0000  0.0000  lab1_imul_IntMulAlt
+proc/dpath/imul/control              18.3540      0.0      9.3100      9.0440  0.0000  FSMctl
+proc/dpath/imul/datapath           1772.0920      3.5     10.6400      0.0000  0.0000  dpath
+proc/dpath/imul/datapath/a_mux       60.6480      0.1     60.6480      0.0000  0.0000  vc_Mux2_p_nbits32_2
+proc/dpath/imul/datapath/a_reg      156.6740      0.3      0.0000    156.6740  0.0000  vc_Reg_p_nbits32_0
+proc/dpath/imul/datapath/a_shift    380.3800      0.7    380.3800      0.0000  0.0000  vc_LeftLogicalShifter_p_nbits32_p_shamt_nbits5
+proc/dpath/imul/datapath/add_mux     64.3720      0.1     64.3720      0.0000  0.0000  vc_Mux2_p_nbits32_0
+proc/dpath/imul/datapath/adder      216.2580      0.4    216.2580      0.0000  0.0000  vc_Adder_p_nbits32_0
+proc/dpath/imul/datapath/b_mux       60.3820      0.1     60.3820      0.0000  0.0000  vc_Mux2_p_nbits32_3
+proc/dpath/imul/datapath/b_reg      159.0680      0.3      0.0000    159.0680  0.0000  vc_Reg_p_nbits32_1
+proc/dpath/imul/datapath/b_shift    369.4740      0.7    369.4740      0.0000  0.0000  vc_RightLogicalShifter_p_nbits32_p_shamt_nbits5
+proc/dpath/imul/datapath/result_mux
+                                     34.5800      0.1     34.5800      0.0000  0.0000  vc_Mux2_p_nbits32_1
+proc/dpath/imul/datapath/result_reg
+                                    148.1620      0.3      0.0000    144.7040  0.0000  vc_EnReg_p_nbits32_0
+proc/dpath/imul/datapath/result_reg/clk_gate_q_reg
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_EnReg_p_nbits32_0_0
+proc/dpath/imul/datapath/trailing_zero_counter
+                                    111.4540      0.2    111.4540      0.0000  0.0000  TrailingZeroCounter32
+proc/dpath/inst_D_reg               183.8060      0.4     35.6440    144.7040  0.0000  vc_EnResetReg_32_00000000_7
+proc/dpath/inst_D_reg/clk_gate_q_reg
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_EnResetReg_32_00000000_0_2
+proc/dpath/inst_unpack                7.9800      0.0      7.9800      0.0000  0.0000  lab2_proc_tinyrv2_encoding_InstUnpack_0
+proc/dpath/op1_byp_mux_D            147.8960      0.3    147.8960      0.0000  0.0000  vc_Mux4_p_nbits32_3
+proc/dpath/op1_reg_X                183.8060      0.4     35.6440    144.7040  0.0000  vc_EnResetReg_32_00000000_6
+proc/dpath/op1_reg_X/clk_gate_q_reg
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_EnResetReg_32_00000000_2_4
+proc/dpath/op1_sel_mux_D             92.3020      0.2     92.3020      0.0000  0.0000  vc_Mux2_p_nbits32_10
+proc/dpath/op2_byp_mux_D            146.8320      0.3    146.8320      0.0000  0.0000  vc_Mux4_p_nbits32_2
+proc/dpath/op2_reg_X                183.8060      0.4     35.6440    144.7040  0.0000  vc_EnResetReg_32_00000000_5
+proc/dpath/op2_reg_X/clk_gate_q_reg
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_EnResetReg_32_00000000_2_3
+proc/dpath/op2_sel_mux_D            111.1880      0.2    111.1880      0.0000  0.0000  vc_Mux3_p_nbits32_1
+proc/dpath/pc_incr_F                100.0160      0.2    100.0160      0.0000  0.0000  vc_Incrementer_p_nbits32_p_inc_value4_1
+proc/dpath/pc_incr_X                102.1440      0.2    102.1440      0.0000  0.0000  vc_Incrementer_p_nbits32_p_inc_value4_0
+proc/dpath/pc_plus_imm_D            250.5720      0.5    250.5720      0.0000  0.0000  vc_Adder_p_nbits32_1
+proc/dpath/pc_reg_D                 183.8060      0.4     35.6440    144.7040  0.0000  vc_EnResetReg_p_nbits32_7
+proc/dpath/pc_reg_D/clk_gate_q_reg
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_EnResetReg_p_nbits32_1_3
+proc/dpath/pc_reg_F                 191.2540      0.4     37.5060    150.2900  0.0000  vc_EnResetReg_32_000001fc
+proc/dpath/pc_reg_F/clk_gate_q_reg
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_EnResetReg_32_000001fc
+proc/dpath/pc_reg_X                 183.8060      0.4     35.6440    144.7040  0.0000  vc_EnResetReg_p_nbits32_6
+proc/dpath/pc_reg_X/clk_gate_q_reg
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_EnResetReg_p_nbits32_1_2
+proc/dpath/pc_sel_mux_F             157.4720      0.3    157.4720      0.0000  0.0000  vc_Mux4_p_nbits32_4
+proc/dpath/rf                      6818.1119     13.3     73.4160      0.0000  0.0000  vc_Regfile_2r1w_zero
+proc/dpath/rf/rfile                6744.6959     13.2   2003.5120   4630.5278  0.0000  vc_Regfile_2r1w_p_data_nbits32_p_num_entries32
+proc/dpath/rf/rfile/clk_gate_rfile_reg_0_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_Regfile_2r1w_p_data_nbits32_p_num_entries32_1
+proc/dpath/rf/rfile/clk_gate_rfile_reg_10_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_Regfile_2r1w_p_data_nbits32_p_num_entries32_11
+proc/dpath/rf/rfile/clk_gate_rfile_reg_11_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_Regfile_2r1w_p_data_nbits32_p_num_entries32_12
+proc/dpath/rf/rfile/clk_gate_rfile_reg_12_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_Regfile_2r1w_p_data_nbits32_p_num_entries32_13
+proc/dpath/rf/rfile/clk_gate_rfile_reg_13_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_Regfile_2r1w_p_data_nbits32_p_num_entries32_14
+proc/dpath/rf/rfile/clk_gate_rfile_reg_14_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_Regfile_2r1w_p_data_nbits32_p_num_entries32_15
+proc/dpath/rf/rfile/clk_gate_rfile_reg_15_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_Regfile_2r1w_p_data_nbits32_p_num_entries32_16
+proc/dpath/rf/rfile/clk_gate_rfile_reg_16_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_Regfile_2r1w_p_data_nbits32_p_num_entries32_17
+proc/dpath/rf/rfile/clk_gate_rfile_reg_17_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_Regfile_2r1w_p_data_nbits32_p_num_entries32_18
+proc/dpath/rf/rfile/clk_gate_rfile_reg_18_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_Regfile_2r1w_p_data_nbits32_p_num_entries32_19
+proc/dpath/rf/rfile/clk_gate_rfile_reg_19_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_Regfile_2r1w_p_data_nbits32_p_num_entries32_20
+proc/dpath/rf/rfile/clk_gate_rfile_reg_1_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_Regfile_2r1w_p_data_nbits32_p_num_entries32_2
+proc/dpath/rf/rfile/clk_gate_rfile_reg_20_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_Regfile_2r1w_p_data_nbits32_p_num_entries32_21
+proc/dpath/rf/rfile/clk_gate_rfile_reg_21_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_Regfile_2r1w_p_data_nbits32_p_num_entries32_22
+proc/dpath/rf/rfile/clk_gate_rfile_reg_22_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_Regfile_2r1w_p_data_nbits32_p_num_entries32_23
+proc/dpath/rf/rfile/clk_gate_rfile_reg_23_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_Regfile_2r1w_p_data_nbits32_p_num_entries32_24
+proc/dpath/rf/rfile/clk_gate_rfile_reg_24_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_Regfile_2r1w_p_data_nbits32_p_num_entries32_25
+proc/dpath/rf/rfile/clk_gate_rfile_reg_25_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_Regfile_2r1w_p_data_nbits32_p_num_entries32_26
+proc/dpath/rf/rfile/clk_gate_rfile_reg_26_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_Regfile_2r1w_p_data_nbits32_p_num_entries32_27
+proc/dpath/rf/rfile/clk_gate_rfile_reg_27_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_Regfile_2r1w_p_data_nbits32_p_num_entries32_28
+proc/dpath/rf/rfile/clk_gate_rfile_reg_28_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_Regfile_2r1w_p_data_nbits32_p_num_entries32_29
+proc/dpath/rf/rfile/clk_gate_rfile_reg_29_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_Regfile_2r1w_p_data_nbits32_p_num_entries32_30
+proc/dpath/rf/rfile/clk_gate_rfile_reg_2_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_Regfile_2r1w_p_data_nbits32_p_num_entries32_3
+proc/dpath/rf/rfile/clk_gate_rfile_reg_30_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_Regfile_2r1w_p_data_nbits32_p_num_entries32_31
+proc/dpath/rf/rfile/clk_gate_rfile_reg_31_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_Regfile_2r1w_p_data_nbits32_p_num_entries32_0
+proc/dpath/rf/rfile/clk_gate_rfile_reg_3_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_Regfile_2r1w_p_data_nbits32_p_num_entries32_4
+proc/dpath/rf/rfile/clk_gate_rfile_reg_4_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_Regfile_2r1w_p_data_nbits32_p_num_entries32_5
+proc/dpath/rf/rfile/clk_gate_rfile_reg_5_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_Regfile_2r1w_p_data_nbits32_p_num_entries32_6
+proc/dpath/rf/rfile/clk_gate_rfile_reg_6_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_Regfile_2r1w_p_data_nbits32_p_num_entries32_7
+proc/dpath/rf/rfile/clk_gate_rfile_reg_7_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_Regfile_2r1w_p_data_nbits32_p_num_entries32_8
+proc/dpath/rf/rfile/clk_gate_rfile_reg_8_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_Regfile_2r1w_p_data_nbits32_p_num_entries32_9
+proc/dpath/rf/rfile/clk_gate_rfile_reg_9_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_Regfile_2r1w_p_data_nbits32_p_num_entries32_10
+proc/dpath/stats_en_reg_W           183.8060      0.4     35.6440    144.7040  0.0000  vc_EnResetReg_32_00000000_0
+proc/dpath/stats_en_reg_W/clk_gate_q_reg
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_EnResetReg_32_00000000_0_0
+proc/dpath/wb_result_reg_W          183.8060      0.4     35.6440    144.7040  0.0000  vc_EnResetReg_32_00000000_1
+proc/dpath/wb_result_reg_W/clk_gate_q_reg
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_EnResetReg_32_00000000_0_1
+proc/dpath/wb_result_sel_mux_M       60.3820      0.1     60.3820      0.0000  0.0000  vc_Mux2_p_nbits32_9
+proc/imem_queue                     449.5400      0.9      0.0000      0.0000  0.0000  vc_Queue_2_78_2
+proc/imem_queue/genblk1_ctrl         30.0580      0.1     11.7040      0.0000  0.0000  vc_QueueCtrl_2_2
+proc/imem_queue/genblk1_ctrl/deq_ptr_reg
+                                      5.8520      0.0      1.3300      4.5220  0.0000  vc_ResetReg_p_nbits1_1
+proc/imem_queue/genblk1_ctrl/enq_ptr_reg
+                                      6.6500      0.0      1.3300      5.3200  0.0000  vc_ResetReg_p_nbits1_2
+proc/imem_queue/genblk1_ctrl/full_reg
+                                      5.8520      0.0      1.3300      4.5220  0.0000  vc_ResetReg_p_nbits1_0
+proc/imem_queue/genblk1_dpath       419.4820      0.8      0.0000      0.0000  0.0000  vc_QueueDpath_2_78_2
+proc/imem_queue/genblk1_dpath/genblk1_bypass_mux
+                                     60.3820      0.1     60.3820      0.0000  0.0000  vc_Mux2_p_nbits78_1
+proc/imem_queue/genblk1_dpath/qstore
+                                    359.1000      0.7     62.7760    289.4080  0.0000  vc_Regfile_1r1w_p_data_nbits78_p_num_entries2
+proc/imem_queue/genblk1_dpath/qstore/clk_gate_rfile_reg_0_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_Regfile_1r1w_p_data_nbits78_p_num_entries2_1
+proc/imem_queue/genblk1_dpath/qstore/clk_gate_rfile_reg_1_
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_Regfile_1r1w_p_data_nbits78_p_num_entries2_0
+proc/imem_respstream_drop_unit       35.6440      0.1     31.1220      4.5220  0.0000  lab2_proc_DropUnit_p_msg_nbits48
+proc/proc2mngr_queue                217.8540      0.4      0.0000      0.0000  0.0000  vc_Queue_2_32_1
+proc/proc2mngr_queue/genblk1_ctrl     9.3100      0.0      4.7880      4.5220  0.0000  vc_QueueCtrl1_2_0
+proc/proc2mngr_queue/genblk1_dpath
+                                    208.5440      0.4      0.0000      0.0000  0.0000  vc_QueueDpath1_2_32
+proc/proc2mngr_queue/genblk1_dpath/genblk1_bypass_mux
+                                     60.3820      0.1     60.3820      0.0000  0.0000  vc_Mux2_p_nbits32_4
+proc/proc2mngr_queue/genblk1_dpath/qstore_reg
+                                    148.1620      0.3      0.0000    144.7040  0.0000  vc_EnReg_p_nbits32_1
+proc/proc2mngr_queue/genblk1_dpath/qstore_reg/clk_gate_q_reg
+                                      3.4580      0.0      0.0000      3.4580  0.0000  SNPS_CLOCK_GATE_HIGH_vc_EnReg_p_nbits32_0_1
+--------------------------------  ----------  -------  ----------  ----------  ------  -----------------------------------------------------------------------------------
+Total                                                  15728.8462  35385.7128  0.0000
+
+1

@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Han Wang">
+<meta name="description" content="Architecture trade-offs and ASIC implementation, supported by benchmark measurements and implementation reports.">
+
+<title>RISC-V Processor + L1 Caches – RISC-V · Architecture to Layout</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-f604c3396ad4055d3b8a84b9d542335a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">RISC-V / 45 nm</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html#architecture"> 
+<span class="menu-text">Architectural Analysis</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html#asic-synthesis"> 
+<span class="menu-text">Synthesis</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html#physical-design"> 
+<span class="menu-text">Physical Design</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html#ppa-analysis"> 
+<span class="menu-text">PPA Analysis</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html#conclusions"> 
+<span class="menu-text">Conclusions</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html#references-data"> 
+<span class="menu-text">Code &amp; Data</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html#acknowledgement"> 
+<span class="menu-text">Acknowledgement</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html#ai-usage"> 
+<span class="menu-text">AI Usage</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Project Overview</a></li>
+  <li><a href="#architecture" id="toc-architecture" class="nav-link" data-scroll-target="#architecture">Architectural Trade-off Analysis</a></li>
+  <li><a href="#asic-synthesis" id="toc-asic-synthesis" class="nav-link" data-scroll-target="#asic-synthesis">ASIC Synthesis</a></li>
+  <li><a href="#physical-design" id="toc-physical-design" class="nav-link" data-scroll-target="#physical-design">Physical Design &amp; Timing Closure</a></li>
+  <li><a href="#ppa-analysis" id="toc-ppa-analysis" class="nav-link" data-scroll-target="#ppa-analysis">PPA Analysis</a></li>
+  <li><a href="#conclusions" id="toc-conclusions" class="nav-link" data-scroll-target="#conclusions">Conclusions</a></li>
+  <li><a href="#references-data" id="toc-references-data" class="nav-link" data-scroll-target="#references-data">Code &amp; Data</a></li>
+  <li><a href="#future-work" id="toc-future-work" class="nav-link" data-scroll-target="#future-work">Future Optimizations</a></li>
+  <li><a href="#acknowledgement" id="toc-acknowledgement" class="nav-link" data-scroll-target="#acknowledgement">Acknowledgement</a></li>
+  <li><a href="#ai-usage" id="toc-ai-usage" class="nav-link" data-scroll-target="#ai-usage">AI Usage</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">RISC-V Processor + L1 Caches</h1>
+</div>
+
+<div>
+  <div class="description">
+    Architecture trade-offs and ASIC implementation, supported by benchmark measurements and implementation reports.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p><a href="https://www.linkedin.com/in/han-wang-510107264/">Han Wang</a> </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section class="hero" aria-label="Project overview">
+  <div>
+    <p class="eyebrow">Computer architecture / Digital ASIC design</p>
+    <p class="author-line">By Han Wang · <em>Cornell University</em> <span aria-hidden="true"> · </span><a href="https://www.linkedin.com/in/han-wang-510107264/" target="_blank" rel="noopener">LinkedIn</a></p>
+    <h1>RISC-V processor<br>From architecture<br>to layout</h1>
+    <p class="lead">Five-stage pipelined processor with L1 caches: reducing execution cycles through read-hit latency and branch-prediction optimizations, then evaluate ASIC timing, power, and area.</p>
+    <br>
+    <div class="tags"><span>SystemVerilog</span><span>Synopsys DC / FC</span><span>Tcl</span><span>Nangate 45 nm</span></div>
+    <div class="hero-links"><a href="#architecture">Explore benchmark results</a><a href="#references-data">Source &amp; reports</a></div>
+  </div>
+  <figure class="figure"><a href="assets/module_boundary.png" target="_blank" rel="noopener"><img src="assets/module_boundary.png" alt="Cell placement view of the single-core processor and caches, from the 70 percent target core utilization run." width="1293" height="1293" class="figure-img"></a><figcaption> Module boundary showing cell placement under 70% target core utilization.</figcaption></figure>
+</section>
+<div class="metrics">
+  <div class="metric"><a href="#architecture"><strong>2.90×</strong><span>Cycles/program speedup</span><small> For single-cycle read cache + BTB</small></a></div>
+  <div class="metric"><a href="#architecture"><strong>2.47×</strong><span>Execution time speedup</span><small>In post-route PPA analysis</small></a></div>
+  <div class="metric"><a href="#physical-design"><strong>286 MHz</strong><span>Post-route clock speed</span><small>≈3.5ns</small></a></div>
+  <div class="metric"><a href="#asic-synthesis"><strong>68.6%</strong><span>Lower estimated power</span><small>Via DC clock-gating</small></a></div>
+</div>
+<section id="overview" class="level2">
+<h2 class="anchored" data-anchor-id="overview">Project Overview</h2>
+<div class="overview-highlight">
+<blockquote class="blockquote">
+<p><em>A comprehensive comparison of architectural trade-offs in simulation and power, performance, and area (PPA) trade-offs in synthesis and physical design across different RISC-V single-core system designs.</em></p>
+</blockquote>
+</div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Design scope</th>
+<th>Implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Processor</td>
+<td>Five-stage RISC-V subset pipeline with operand bypassing, four-entry BTB variant</td>
+</tr>
+<tr class="even">
+<td>Memory hierarchy</td>
+<td>Two-way set-associative L1 instruction and data caches, with write-back, write-allocate and LRU replacement policy</td>
+</tr>
+<tr class="odd">
+<td>Design variant</td>
+<td>Four-cycle vs.&nbsp;single-cycle cache read hits, processor w/o BTB prediction</td>
+</tr>
+<tr class="even">
+<td>ASIC implementation</td>
+<td>DC synthesis and clock gating with FC placement, CTS, routing, and timing ECOs, using <a href="https://github.com/ABKGroup/NanGate45-Synopsys-Enablement">Nangate 45nm PDK</a></td>
+</tr>
+</tbody>
+</table>
+<p><br> The architectural trade-off analysis compare 3 designs via microbenchmarking and simulation. The physical PPA trade-off analysis take 2 RTL designs in architectural analysis and compare them in separate ASIC implementation runs.</p>
+</section>
+<section id="architecture" class="level2">
+<h2 class="anchored" data-anchor-id="architecture">Architectural Trade-off Analysis</h2>
+<p>Single-cycle cache read hits deliver <strong>2.71×</strong> geometric-mean speedup. Adding a four-entry BTB raises the combined result to <strong>2.90×</strong> across five microbenchmarks.</p>
+<section id="design-comparison" class="level3">
+<h3 class="anchored" data-anchor-id="design-comparison">Architectural Design Comparison</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Configuration</th>
+<th>Processor Module</th>
+<th>L1 read-hit latency</th>
+<th>Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Baseline</td>
+<td><code>ProcAlt</code></td>
+<td>4 cycles (<code>CacheAlt</code>)</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td>Cache optimization</td>
+<td><code>ProcAlt</code></td>
+<td>1 cycle (<code>CacheAltOp1</code>)</td>
+<td>Parallel tag check and data access</td>
+</tr>
+<tr class="odd">
+<td>Cache + BTB</td>
+<td><code>ProcAltBTB</code></td>
+<td>1 cycle (<code>CacheAltOp1</code>)</td>
+<td>Add 4-entry BTB prediction in F stage</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="benchmark-performance-comparison" class="level3">
+<h3 class="anchored" data-anchor-id="benchmark-performance-comparison">Benchmark Performance Comparison</h3>
+<div class="chart-shell">
+  <div class="chart-toolbar">
+    <span id="metric-label">Metric</span>
+    <div class="metric-buttons" role="group" aria-labelledby="metric-label">
+      <button type="button" data-metric="speedup" aria-pressed="true">Speedup</button>
+      <button type="button" data-metric="cycles" aria-pressed="false">Cycles</button>
+      <button type="button" data-metric="cpi" aria-pressed="false">CPI</button>
+      <button type="button" data-metric="icache_access" aria-pressed="false">icache accesses</button>
+      <button type="button" data-metric="dcache_access" aria-pressed="false">dcache accesses</button>
+      <button type="button" data-metric="icache_miss_rate" aria-pressed="false">icache miss rate</button>
+      <button type="button" data-metric="dcache_miss_rate" aria-pressed="false">dcache miss rate</button>
+    </div>
+    <label class="baseline-toggle"><input id="show-baseline" type="checkbox" checked=""> Show baseline</label>
+  </div>
+  <div class="chart-legend"><span><i class="swatch" style="background:#8494a4"></i>Baseline</span><span><i class="swatch" style="background:#1266bd"></i>Cache optimization</span><span><i class="swatch" style="background:#bf541b"></i>Cache + BTB</span></div>
+  <div class="chart-scroll" id="benchmark-chart"><img src="assets/benchmark-speedup.svg" alt="Speedup across five microbenchmarks. Cache optimization: 2.71 times geometric mean; cache plus BTB: 2.90 times. Exact values follow in the results table." style="width:100%;min-width:690px"></div>
+  <p id="chart-detail" class="chart-live" aria-live="polite">Hover or focus a bar for exact measurements. On a small screen, swipe the chart horizontally.</p>
+  <p class="chart-caption" id="chart-caption">Speedup = baseline cycles / configuration cycles. The geometric mean gives equal weight to each benchmark.</p>
+</div>
+<p><a href="data/benchmarks.csv" download="">Download raw benchmarking data (CSV)</a></p>
+</section>
+<section id="disscusions" class="level3">
+<h3 class="anchored" data-anchor-id="disscusions">Disscusions</h3>
+<ul>
+<li><strong>Cache read-hit latency is critical to the performance</strong>: Reducing read-hit cycle from 4 to 1 achieved a 2.71× geomean speedup accrossing 5 benchmarks. This is due to increased instruction fetch throughput (see line trace), as icache access in those benchmarks are mostly read hit.</li>
+<li><strong>BTB adds performace bonus by reducing mispredicted and squashed instructions</strong>: This is supported as the total execution cycle reduction after adding BTB is almost equal to the reduction in instruction cache access.</li>
+<li><strong>D-cache miss counts are unchanged</strong>: This support the conclusion that cache performance improvement comes primarily from reducing access latency rather than reducing cache misses.</li>
+</ul>
+<details>
+<summary>
+Micobenchmark name explaination
+</summary>
+<ul>
+<li><strong>vvadd:</strong> Element-wise vector-vector add</li>
+<li><strong>cmult:</strong> Element-wise complex multiplication</li>
+<li><strong>bsearch:</strong> Binary search in a linear array of key/value pairs</li>
+<li><strong>mfilt:</strong> Masked convolution on a small image</li>
+<li><strong>sort:</strong> Array sorting using heap sort</li>
+</ul>
+</details>
+</section>
+<section id="line-traces" class="level3">
+<h3 class="anchored" data-anchor-id="line-traces">Line-trace Evidence</h3>
+<p>The supplied excerpts show one vvadd iteration loop with initial D-cache miss and a separate BTB branch/jump test.</p>
+<details class="trace-evidence" id="cache-trace-evidence">
+<summary>vvadd: baseline vs. single-cycle read-hit cache<small>One example iteration loop with initial D-cache miss: 48 vs. 23 cycles to execute one loop between 2 designs</small></summary>
+
+<div class="trace-key"><span class="trace-memory">Write-back / refill</span><span class="trace-flow">Instruction progress</span><span class="trace-recovery">Branch recovery</span></div>
+<details><summary>Baseline trace</summary><pre class="trace-code" tabindex="0" aria-label="Baseline vvadd trace"><code><span class="trace-line ">cycle   F-stage  D-stage                 X    M    W     icache     dcache     imem  dmem</span><span class="trace-line ">3374: *#       |                       |    |    |    |(I   [...])(I   [...])      |</span><span class="trace-line ">3375: *#       |                       |    |    |    |(TC h[...])(I   [...])      |</span><span class="trace-line ">3376: *#       |                       |    |    |    |(RD  [...])(I   [...])      |</span><span class="trace-line ">3377: *00000308|                       |    |    |    |(W   [...])(I   [...])      |</span><span class="trace-line ">3378: *#       |lw     x15, 0x000(x11) |    |    |    |(I   [...])(I   [...])      |</span><span class="trace-line ">3379: *#       |                       |lw  |    |    |(TC h[...])(I   [...])      |</span><span class="trace-line trace-memory">3380: *#       |                       |    |#   |    |(RD  [...])(TC m[...])      |</span><span class="trace-line trace-memory">3381: *#       |                       |    |#   |    |(W   [...])(EP  [...])      |</span><span class="trace-line trace-memory">3382: *#       |                       |    |#   |    |(W   [...])(ER  [...])      |wr&gt;</span><span class="trace-line trace-memory">3383: *#       |                       |    |#   |    |(W   [...])(EW  [...])      |  &gt;wr</span><span class="trace-line trace-memory">3384: *#       |                       |    |#   |    |(W   [...])(RR  [...])      |rd&gt;</span><span class="trace-line trace-memory">3385: *#       |                       |    |#   |    |(W   [...])(RW  [...])      |  &gt;rd</span><span class="trace-line trace-memory">3386: *#       |                       |    |#   |    |(W   [...])(RU  [...])      |</span><span class="trace-line ">3387: *#       |                       |    |#   |    |(W   [...])(RD  [...])      |</span><span class="trace-line ">3388: *0000030c|                       |    |lw  |    |(W   [...])(W   [...])      |</span><span class="trace-line ">3389: *#       |lw     x14, 0x000(x12) |    |    |lw  |(I   [...])(I   [...])      |</span><span class="trace-line ">3390: *#       |                       |lw  |    |    |(TC h[...])(I   [...])      |</span><span class="trace-line ">3391: *#       |                       |    |#   |    |(RD  [...])(TC m[...])      |</span><span class="trace-line ">3392: *#       |                       |    |#   |    |(W   [...])(RR  [...])      |rd&gt;</span><span class="trace-line ">3393: *#       |                       |    |#   |    |(W   [...])(RW  [...])      |  &gt;rd</span><span class="trace-line ">3394: *#       |                       |    |#   |    |(W   [...])(RU  [...])      |</span><span class="trace-line ">3395: *#       |                       |    |#   |    |(W   [...])(RD  [...])      |</span><span class="trace-line trace-flow">3396: *00000310|                       |    |lw  |    |(W   [...])(W   [...])      |</span><span class="trace-line trace-flow">3397: *#       |addi   x11, x11, 0x004 |    |    |lw  |(I   [...])(I   [...])      |</span><span class="trace-line trace-flow">3398: *#       |                       |addi|    |    |(TC h[...])(I   [...])      |</span><span class="trace-line trace-flow">3399: *#       |                       |    |addi|    |(RD  [...])(I   [...])      |</span><span class="trace-line trace-flow">3400: *00000314|                       |    |    |addi|(W   [...])(I   [...])      |</span><span class="trace-line trace-flow">3401: *#       |addi   x12, x12, 0x004 |    |    |    |(I   [...])(I   [...])      |</span><span class="trace-line trace-flow">3402: *#       |                       |addi|    |    |(TC h[...])(I   [...])      |</span><span class="trace-line trace-flow">3403: *#       |                       |    |addi|    |(RD  [...])(I   [...])      |</span><span class="trace-line trace-flow">3404: *00000318|                       |    |    |addi|(W   [...])(I   [...])      |</span><span class="trace-line trace-flow">3405: *#       |add    x15, x15, x14   |    |    |    |(I   [...])(I   [...])      |</span><span class="trace-line trace-flow">3406: *#       |                       |add |    |    |(TC h[...])(I   [...])      |</span><span class="trace-line trace-flow">3407: *#       |                       |    |add |    |(RD  [...])(I   [...])      |</span><span class="trace-line trace-flow">3408: *0000031c|                       |    |    |add |(W   [...])(I   [...])      |</span><span class="trace-line ">3409: *#       |sw     x15, 0x000(x10) |    |    |    |(I   [...])(I   [...])      |</span><span class="trace-line ">3410: *#       |                       |sw  |    |    |(TC h[...])(I   [...])      |</span><span class="trace-line ">3411: *#       |                       |    |#   |    |(RD  [...])(TC h[...])      |</span><span class="trace-line ">3412: *#       |                       |    |#   |    |(W   [...])(WD  [...])      |</span><span class="trace-line ">3413: *00000320|                       |    |sw  |    |(W   [...])(W   [...])      |</span><span class="trace-line ">3414: *#       |addi   x10, x10, 0x004 |    |    |sw  |(I   [...])(I   [...])      |</span><span class="trace-line ">3415: *#       |                       |addi|    |    |(TC h[...])(I   [...])      |</span><span class="trace-line ">3416: *#       |                       |    |addi|    |(RD  [...])(I   [...])      |</span><span class="trace-line ">3417: *00000324|                       |    |    |addi|(W   [...])(I   [...])      |</span><span class="trace-line ">3418: *#       |bne    x11, x13, 0x1fe4|    |    |    |(I   [...])(I   [...])      |</span><span class="trace-line trace-recovery">3419: */       |                       |bne |    |    |(TC h[...])(I   [...])      |</span><span class="trace-line trace-recovery">3420: *#       |                       |    |bne |    |(RD  [...])(I   [...])      |</span><span class="trace-line trace-recovery">3421: *#       |                       |    |    |bne |(W   [...])(I   [...])      |</span><span class="trace-line trace-recovery">3422: *#       |                       |    |    |    |(I   [...])(I   [...])      |</span><span class="trace-line trace-recovery">3423: *#       |                       |    |    |    |(TC h[...])(I   [...])      |</span><span class="trace-line trace-recovery">3424: *#       |                       |    |    |    |(RD  [...])(I   [...])      |</span><span class="trace-line trace-recovery">3425: *00000308|                       |    |    |    |(W   [...])(I   [...])      |</span><span class="trace-line ">3426: *#       |lw     x15, 0x000(x11) |    |    |    |(I   [...])(I   [...])      |</span></code></pre>
+</details>
+<details><summary>Optimized-cache trace</summary><pre class="trace-code" tabindex="0" aria-label="Optimized cache vvadd trace"><code><span class="trace-line ">cycle   F-stage  D-stage                 X    M    W     icache     dcache      imem  dmem</span><span class="trace-line ">1514: *0000030c|lw     x15, 0x000(x11) |    |    |bne |(TCR h[...])(I    [...])      |</span><span class="trace-line ">1515: *00000310|lw     x14, 0x000(x12) |lw  |    |    |(TCR h[...])(I    [...])      |</span><span class="trace-line trace-memory">1516: *#       |#                      |#   |#   |    |(TCR h[...])(TCR m[...])      |</span><span class="trace-line trace-memory">1517: *#       |#                      |#   |#   |    |(W    [...])(EP   [...])      |</span><span class="trace-line trace-memory">1518: *#       |#                      |#   |#   |    |(W    [...])(ER   [...])      |wr&gt;</span><span class="trace-line trace-memory">1519: *#       |#                      |#   |#   |    |(W    [...])(EW   [...])      |  &gt;wr</span><span class="trace-line trace-memory">1520: *#       |#                      |#   |#   |    |(W    [...])(RR   [...])      |rd&gt;</span><span class="trace-line trace-memory">1521: *#       |#                      |#   |#   |    |(W    [...])(RW   [...])      |  &gt;rd</span><span class="trace-line trace-memory">1522: *#       |#                      |#   |#   |    |(W    [...])(RU   [...])      |</span><span class="trace-line ">1523: *00000314|addi   x11, x11, 0x004 |lw  |lw  |    |(W    [...])(TCR m[...])      |</span><span class="trace-line ">1524: *#       |#                      |#   |#   |lw  |(TCR h[...])(TCR m[...])      |</span><span class="trace-line ">1525: *#       |#                      |#   |#   |    |(W    [...])(RR   [...])      |rd&gt;</span><span class="trace-line ">1526: *#       |#                      |#   |#   |    |(W    [...])(RW   [...])      |  &gt;rd</span><span class="trace-line ">1527: *#       |#                      |#   |#   |    |(W    [...])(RU   [...])      |</span><span class="trace-line trace-flow">1528: *00000318|addi   x12, x12, 0x004 |addi|lw  |    |(W    [...])(TCR m[...])      |</span><span class="trace-line trace-flow">1529: *0000031c|add    x15, x15, x14   |addi|addi|lw  |(TCR h[...])(I    [...])      |</span><span class="trace-line trace-flow">1530: *00000320|sw     x15, 0x000(x10) |add |addi|addi|(TCR h[...])(I    [...])      |</span><span class="trace-line trace-flow">1531: *00000324|addi   x10, x10, 0x004 |sw  |add |addi|(TCR h[...])(I    [...])      |</span><span class="trace-line ">1532: *#       |#                      |#   |#   |add |(TCR h[...])(TCR h[...])      |</span><span class="trace-line ">1533: *#       |#                      |#   |#   |    |(W    [...])(WD   [...])      |</span><span class="trace-line ">1534: *00000328|bne    x11, x13, 0x1fe4|addi|sw  |    |(W    [...])(W    [...])      |</span><span class="trace-line trace-recovery">1535: */       |/                      |bne |addi|sw  |(TCR h[...])(I    [...])      |</span><span class="trace-line trace-recovery">1536: *00000308|                       |    |bne |addi|(TCR h[...])(I    [...])      |</span><span class="trace-line ">1537: *0000030c|lw     x15, 0x000(x11) |    |    |bne |(TCR h[...])(I    [...])      |</span></code></pre>
+</details>
+<p class="trace-note"><strong>Legend:</strong> F/D/X/M/W = pipeline stages; # = stalled stage; / = squashed stage; TC = tag check; TCR = combined tag check/read; RD/WD = read/write data; EP/ER/EW = eviction prepare/request/wait; RR/RW/RU = refill request/wait/update; cache W = response wait; h/m = hit/miss. Cache W and pipeline W refer to different things.</p>
+</details>
+
+<details class="trace-evidence" id="btb-trace-evidence" open="">
+<summary>BTB: branch prediction, jump conflicts, and loop-exit recovery<small>gen_btb_branch_jump_test() on four-entry BTB</small></summary>
+<p>The test mixes a four-iteration loop, a JAL call, a JALR return, and a conditional branch. <a href="https://github.com/hw578-221b/ece4750-labs/blob/main/sim/lab2_proc/test/btb.py" target="_blank" rel="noopener">Test source</a>.</p>
+<div class="trace-key"><span class="trace-memory">Target selection / BTB update</span><span class="trace-flow">Predicted branch path</span><span class="trace-recovery">Loop-exit recovery</span></div>
+<pre class="trace-code" tabindex="0" aria-label="BTB branch and jump test trace"><code><span class="trace-line "> 1r         |                       |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line "> 2r         |                       |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line "> 3:         |                       |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line "> 4: 00000200|                       |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line "> 5: 00000204|csrr   x01, mngr2proc  |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line "> 6: 00000208|csrr   x02, mngr2proc  |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line "> 7: 0000020c|csrr   x03, mngr2proc  |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line "> 8: 00000210|addi   x02, x02, 0x001 |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line "> 9: 00000214|addi   x03, x03, 0x001 |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line ">10: 00000218|addi   x01, x01, 0xfff |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line trace-memory">11: /       |jal    x04, 0x00000c   |pred_taken:0|pc_sel:2|redir_D:1|redir_X:0|wren:1|</span><span class="trace-line ">12: 00000224|                       |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line ">13: 00000228|addi   x02, x02, 0x001 |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line ">14: 0000022c|jalr   x00, x04, 0x000 |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line trace-memory">15: /       |/                      |pred_taken:0|pc_sel:3|redir_D:0|redir_X:1|wren:1|</span><span class="trace-line ">16: 0000021c|                       |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line ">17: 00000220|bne    x01, x00, 0x1ff0|pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line trace-memory">18: /       |/                      |pred_taken:0|pc_sel:1|redir_D:0|redir_X:1|wren:1|</span><span class="trace-line ">19: 0000020c|                       |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line ">20: 00000210|addi   x02, x02, 0x001 |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line ">21: 00000214|addi   x03, x03, 0x001 |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line ">22: 00000218|addi   x01, x01, 0xfff |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line trace-memory">23: /       |jal    x04, 0x00000c   |pred_taken:1|pc_sel:2|redir_D:1|redir_X:0|wren:1|</span><span class="trace-line ">24: 00000224|                       |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line ">25: 00000228|addi   x02, x02, 0x001 |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line ">26: 0000022c|jalr   x00, x04, 0x000 |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line trace-memory">27: /       |/                      |pred_taken:0|pc_sel:3|redir_D:0|redir_X:1|wren:1|</span><span class="trace-line trace-flow">28: 0000021c|                       |pred_taken:1|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line trace-flow">29: 0000020c|bne    x01, x00, 0x1ff0|pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line trace-flow">30: 00000210|addi   x02, x02, 0x001 |pred_taken:0|pc_sel:0|redir_D:0|redir_X:1|wren:0|</span><span class="trace-line ">31: 00000214|addi   x03, x03, 0x001 |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line ">32: 00000218|addi   x01, x01, 0xfff |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line trace-memory">33: /       |jal    x04, 0x00000c   |pred_taken:1|pc_sel:2|redir_D:1|redir_X:0|wren:1|</span><span class="trace-line ">34: 00000224|                       |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line ">35: 00000228|addi   x02, x02, 0x001 |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line ">36: 0000022c|jalr   x00, x04, 0x000 |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line trace-memory">37: /       |/                      |pred_taken:0|pc_sel:3|redir_D:0|redir_X:1|wren:1|</span><span class="trace-line trace-flow">38: 0000021c|                       |pred_taken:1|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line trace-flow">39: 0000020c|bne    x01, x00, 0x1ff0|pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line trace-flow">40: 00000210|addi   x02, x02, 0x001 |pred_taken:0|pc_sel:0|redir_D:0|redir_X:1|wren:0|</span><span class="trace-line ">41: 00000214|addi   x03, x03, 0x001 |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line ">42: 00000218|addi   x01, x01, 0xfff |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line trace-memory">43: /       |jal    x04, 0x00000c   |pred_taken:1|pc_sel:2|redir_D:1|redir_X:0|wren:1|</span><span class="trace-line ">44: 00000224|                       |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line ">45: 00000228|addi   x02, x02, 0x001 |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line ">46: 0000022c|jalr   x00, x04, 0x000 |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line trace-memory">47: /       |/                      |pred_taken:0|pc_sel:3|redir_D:0|redir_X:1|wren:1|</span><span class="trace-line trace-flow">48: 0000021c|                       |pred_taken:1|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line trace-flow">49: 0000020c|bne    x01, x00, 0x1ff0|pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line trace-recovery">50: /       |/                      |pred_taken:0|pc_sel:4|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line trace-recovery">51: 00000220|                       |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line ">52: /       |jal    x00, 0x00000c   |pred_taken:0|pc_sel:2|redir_D:1|redir_X:0|wren:1|</span><span class="trace-line ">53: 0000022c|                       |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line ">54: 00000230|addi   x03, x03, 0x001 |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line ">55: 00000234|csrw   proc2mngr, x02  |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line ">56: 00000238|csrw   proc2mngr, x03  |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line ">57: #       |#                      |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line ">58: #       |#                      |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line ">59: #       |#                      |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line ">60: #       |#                      |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line ">61: #       |#                      |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line ">62: #       |#                      |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line ">63: #       |#                      |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span><span class="trace-line ">64: #       |#                      |pred_taken:0|pc_sel:0|redir_D:0|redir_X:0|wren:0|</span></code></pre>
+<p class="trace-note"><strong>Signal annotation:</strong> pred_taken is the current F-stage lookup; redir_D/redir_X describe D/X-stage branch/jump resolution. pc_sel: 0 = normal/predicted fetch; 1 = branch target; 2 = JAL target; 3 = JALR target; 4 = branch fall-through recovery. wren = BTB write enable.</p>
+<p><a href="https://github.com/hw578-221b/riscv_single_core_asic_flow/blob/main/sim/lab2_proc/ProcAltBTBCtrl.v" target="_blank" rel="noopener">Control signal definitions</a></p>
+</details>
+</section>
+</section>
+<section id="asic-synthesis" class="level2">
+<h2 class="anchored" data-anchor-id="asic-synthesis">ASIC Synthesis</h2>
+<p>Synthesis was done under <strong>Nangate slow library (0.95V, 125C)</strong>. Note that data and tag arrays in the cache are synthesize using flip-flops instead of dedicated SRAM macro, as this design assume combinational read SRAM behavior, while most open-source SRAM macros use synchronous read. Dynamic power part is estimated using default switching activity (static probability: 0.5, toggle rate: 0.1, for all ports except clk and reset).</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th>Without clock gating</th>
+<th>With clock gating</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mapped cell area (µm²)</td>
+<td>58,712</td>
+<td>51,114</td>
+<td>12.94% lower</td>
+</tr>
+<tr class="even">
+<td>Estimated total power (mW)</td>
+<td>11.60</td>
+<td>3.64</td>
+<td>68.6% lower</td>
+</tr>
+<tr class="odd">
+<td>Clock-gated registers</td>
+<td>0</td>
+<td>7,183 in 7,351</td>
+<td>97.71% coverage</td>
+</tr>
+</tbody>
+</table>
+<p>Since the data and tag arrays are synthesized using flip-flops, one can see in <a href="reports/dc-ungated-power.rpt">power report</a> that before clock gating, <strong>data array</strong> alone accounts for <strong>54.6% of the total power</strong>, while 94% of the power comsumption come from internal power (inside the std cells). This is anticipated as the <strong>clock and clock inverters are always switching</strong> even when the flip-flop doesn’t recieve any new data.</p>
+<p>Clock gating significantly reduces estimated power as shown in the table. It also reduces mapped cell area at the same 3.5 ns synthesis target. Here minimum gating bit width is set to 8 bits to <strong>balance bewteen over inserting to many ICG cells and enough gating register coverage</strong>, as data arrays have per-byte write enable. This achieve a good gated register coverage of <strong>97.71%</strong> accordin to the <a href="reports/dc-clock-gating.rpt">clock gating report</a>.</p>
+</section>
+<section id="physical-design" class="level2">
+<h2 class="anchored" data-anchor-id="physical-design">Physical Design &amp; Timing Closure</h2>
+<p>This section shows the physical design and optimization process on the baseline design in the <a href="#design-comparison">Design Table</a>.</p>
+<section id="floorplanning" class="level3">
+<h3 class="anchored" data-anchor-id="floorplanning">Floorplanning Optimization</h3>
+<p>Floorplan and powerplan optimization are performed under baseline architecture design. Here, by increasing core utilization from 50% to 70%, we <strong>decreased the die area by 27.8%</strong>, while also <strong>reduced local routing congestion</strong>.</p>
+<div id="fig-cell-occupation" class="physical-figure-group" role="group" aria-labelledby="cell-occupation-title">
+<p class="physical-figure-title" id="cell-occupation-title">Standard cell occupation mapping at different core utilization rate</p>
+<div class="physical-pair">
+  <figure class="figure">
+    <a href="assets/physical/cells-50.png"><img src="assets/physical/cells-50.png" alt="Standard-cell occupation at 50% target core utilization, with open space between cell clusters." loading="lazy" class="figure-img"></a>
+    <figcaption><strong>50% core utilization</strong><span>329.5 × 329.5 µm die</span><span>108,570 µm²</span></figcaption>
+  </figure>
+  <figure class="figure">
+    <a href="assets/physical/cells-70.png"><img src="assets/physical/cells-70.png" alt="Denser standard-cell occupation at 70% target core utilization." loading="lazy" class="figure-img"></a>
+    <figcaption><strong>70% core utilization</strong><span>280 × 280 µm die</span><span>78,400 µm² <b class="physical-gain">27.8% smaller</b></span></figcaption>
+  </figure>
+</div>
+</div>
+<p>Higher utilization reduces die area but <strong>leaves less room for routing and ECO repair</strong>. Lower utilization provides more whitespace at the <strong>cost of a larger die</strong> and potentially longer wires. Here, two different core ultilization rates are compared to balance those effects achieve better PPA results.</p>
+<div id="fig-congestion-comparison" class="physical-figure-group" role="group" aria-labelledby="congestion-comparison-title">
+<p class="physical-figure-title" id="congestion-comparison-title">Congestion map comparison for Metal2 layer</p>
+<div class="physical-pair">
+  <figure class="figure">
+    <a href="assets/physical/congestion-50.png"><img src="assets/physical/congestion-50.png" alt="50% utilization congestion map with metal2 overflow markers across the floorplan." loading="lazy" class="figure-img"></a>
+    <figcaption><strong>50% utilization</strong><span>More visible congestion hot spots</span></figcaption>
+  </figure>
+  <figure class="figure">
+    <a href="assets/physical/congestion-70.png"><img src="assets/physical/congestion-70.png" alt="70% utilization congestion map with fewer visible metal2 overflow markers." loading="lazy" class="figure-img"></a>
+    <figcaption><strong>70% utilization</strong><span><b class="physical-gain">Fewer</b> visible congestion hot spots</span></figcaption>
+  </figure>
+</div>
+<div class="overflow-key" aria-label="Metal2 congestion color legend">
+<p class="overflow-key-title">GRC overflow <span>(routing demand − capacity)</span></p>
+<ul class="overflow-key-bins">
+<li><span class="overflow-key-color" style="background:#006db5" aria-hidden="true"></span><span>1–2</span></li>
+<li><span class="overflow-key-color" style="background:#016b6d" aria-hidden="true"></span><span>2–3</span></li>
+<li><span class="overflow-key-color" style="background:#008a21" aria-hidden="true"></span><span>3–4</span></li>
+<li><span class="overflow-key-color" style="background:#21c34a" aria-hidden="true"></span><span>4–5</span></li>
+<li><span class="overflow-key-color" style="background:#ffcb39" aria-hidden="true"></span><span>5–6</span></li>
+<li><span class="overflow-key-color" style="background:#de9600" aria-hidden="true"></span><span>6–7</span></li>
+<li><span class="overflow-key-color" style="background:#ff0000" aria-hidden="true"></span><span>7–12</span></li>
+</ul>
+</div>
+</div>
+<p>The optimized 70% run shows <strong>fewer congestion hot spots despite its smaller die</strong>. <a href="reports/physical/postCTScongestion-70.rpt">Post-CTS congestion report</a> show that total overflow falls from 559 to 531. This run also uses the wider VDD–VSS spacing discussed below.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th style="text-align: right;">50% utilization</th>
+<th style="text-align: right;">70% utilization</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Total overflow</td>
+<td style="text-align: right;">559</td>
+<td style="text-align: right;">531</td>
+</tr>
+<tr class="even">
+<td>Maximum overflow</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td>GRCs with overflow</td>
+<td style="text-align: right;">416</td>
+<td style="text-align: right;">407</td>
+</tr>
+<tr class="even">
+<td>GRCs with overflow (%)</td>
+<td style="text-align: right;">0.37%</td>
+<td style="text-align: right;">0.50%</td>
+</tr>
+<tr class="odd">
+<td>Horizontal / vertical overflow</td>
+<td style="text-align: right;">9 / 550</td>
+<td style="text-align: right;">12 / 519</td>
+</tr>
+</tbody>
+</table>
+<p class="physical-caption">
+Source: <a href="reports/physical/postCTScongestion-50.rpt">post-CTS congestion report-50%</a>, <a href="reports/physical/postCTScongestion-70.rpt">post-CTS congestion report-70%</a>, <a href="https://github.com/hw578-221b/riscv_single_core_asic_flow/blob/main/op_runs/floorplan_areaop.tcl">Floorplan optimization script</a>. GRC stands for global routing cells.
+</p>
+</section>
+<section id="timing-eco" class="level3">
+<h3 class="anchored" data-anchor-id="timing-eco">Post-route Setup / Hold ECO Repair</h3>
+<p>At 70% utilization with 3.5 ns cycle time constraint, initial route casued <a href="reports/physical/initial/FUNC_FF_hold.rpt">several hold violations</a>, including serveral <strong>FF-&gt;output</strong> paths and one <strong>FF-&gt;FF</strong> path. First ECO tried inserting <code>BUF_X1</code> into the affected paths, this adds delay and fixed hold violations. However, the buffer on <code>icache_miss</code> <strong>also lies on a setup-critical path</strong>, creating a setup violation. Second ECO resizing it to <code>BUF_X2</code>, which have higher drive strength thus lower delay. This turns out solved the setup violation while retaining enough hold margin.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 28%">
+<col style="width: 28%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Stage</th>
+<th>ECO action</th>
+<th style="text-align: right;">Worst setup slack (ns)</th>
+<th style="text-align: right;">Worst hold slack (ns)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Initial route</td>
+<td>No ECO</td>
+<td style="text-align: right;">+0.00195</td>
+<td style="text-align: right;">−0.00115</td>
+</tr>
+<tr class="even">
+<td>Hold repair</td>
+<td>Insert <code>BUF_X1</code></td>
+<td style="text-align: right;">−0.02094</td>
+<td style="text-align: right;">+0.00007</td>
+</tr>
+<tr class="odd">
+<td>Setup recovery</td>
+<td>Resize shared buffer to <code>BUF_X2</code></td>
+<td style="text-align: right;">+0.00202</td>
+<td style="text-align: right;">+0.00007</td>
+</tr>
+</tbody>
+</table>
+<p class="physical-caption">
+Worst slack across SS, TT and FF. Expand below to follow the representative paths ending at <code>icache_miss</code>.
+</p>
+<details class="physical-detail timing-detail" open="">
+<summary>
+Stage 1: Initial route — hold violation
+</summary>
+<p>The FF hold path reaches <code>icache_miss</code> too early, with −0.00069 ns slack.</p>
+<pre class="text"><code>  Startpoint: proc/imem_respstream_drop_unit/state_reg (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: icache_miss (output port clocked by CLK)
+  Mode: FUNC
+  Corner: FF
+  Scenario: FUNC_FF
+  Path Group: **reg2out_default**
+  Path Type: min
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.05079      0.05079
+
+  proc/imem_respstream_drop_unit/state_reg/CK (DFF_X1)
+                                                   0.02480      0.00000      0.05079 r
+  proc/imem_respstream_drop_unit/state_reg/QN (DFF_X1)
+                                                   0.00746      0.04244      0.09323 f
+  proc/imem_respstream_drop_unit/U5/ZN (NAND2_X1)
+                                                   0.00658      0.01129      0.10452 r
+  proc/imem_respstream_drop_unit/U3/ZN (NOR2_X1)   0.00690      0.01057      0.11509 f
+  proc/ctrl/U28/ZN (NAND2_X1)                      0.00547      0.00984      0.12493 r
+  proc/ctrl/U27/ZN (NAND2_X1)                      0.00628      0.00982      0.13475 f
+  proc/imem_respstream_drop_unit/U37/ZN (OR2_X1)   0.00908      0.03256      0.16731 f
+  U89/ZN (AND3_X2)                                 0.01255      0.02665      0.19396 f
+  icache_miss (out)                                0.01818      0.01118      0.20514 f
+  data arrival time                                                          0.20514
+
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.07582      0.07582
+  clock uncertainty                                             0.03000      0.10582
+  output external delay                                         0.10000      0.20582
+  data required time                                                         0.20583
+  -------------------------------------------------------------------------------------------
+  data required time                                                         0.20583
+  data arrival time                                                         -0.20514
+  -------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                          -0.00069</code></pre>
+<p><a href="reports/physical/initial/FUNC_FF_hold.rpt">Initial hold report</a></p>
+</details>
+<details class="physical-detail timing-detail">
+<summary>
+Stage 2: BUF_X1 insertion — hold passes, setup fails
+</summary>
+<p><code>eco_cell_5_0</code> adds delay near the shared output. The SS setup path now has <strong>−0.02094 ns</strong> slack.</p>
+<pre class="text"><code>  Startpoint: proc/dpath/op1_reg_X/q_reg_4_ (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: icache_miss (output port clocked by CLK)
+  Mode: FUNC
+  Corner: SS
+  Scenario: FUNC_SS
+  Path Group: **reg2out_default**
+  Path Type: max
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.30577      0.30577
+
+  proc/dpath/op1_reg_X/q_reg_4_/CK (DFF_X1)        0.08997      0.00000      0.30577 r
+  proc/dpath/op1_reg_X/q_reg_4_/Q (DFF_X1)         0.16760      0.48096      0.78672 r
+  proc/dpath/alu/U644/ZN (INV_X1)                  0.05362      0.10000      0.88673 f
+  proc/dpath/alu/U529/ZN (AND2_X1)                 0.03328      0.14294      1.02966 f
+  proc/dpath/alu/ctmTdsLR_1_3216/ZN (NOR4_X1)      0.17935      0.27954      1.30920 r
+  proc/dpath/alu/U559/ZN (NAND3_X1)                0.05556      0.12533      1.43454 f
+  proc/dpath/alu/U200/ZN (NAND4_X1)                0.05255      0.08913      1.52367 r
+  proc/dpath/alu/U107/ZN (NAND2_X1)                0.05398      0.08881      1.61247 f
+  proc/dpath/alu/ctmTdsLR_2_933/ZN (NAND3_X1)      0.04038      0.07151      1.68398 r
+  proc/dpath/alu/ctmTdsLR_3_934/ZN (OAI211_X1)     0.10189      0.15196      1.83594 f
+  proc/ctrl/U47/ZN (OAI211_X1)                     0.11713      0.19104      2.02698 r
+  proc/ctrl/ctmTdsLR_1_2968/ZN (NAND3_X1)          0.05768      0.11005      2.13703 f
+  proc/ctrl/U79/ZN (NAND2_X1)                      0.03487      0.06884      2.20587 r
+  proc/ctrl/ctmTdsLR_1_3160/ZN (NAND4_X1)          0.04097      0.07809      2.28395 f
+  proc/ctrl/ctmTdsLR_1_3187/ZN (OAI21_X1)          0.12138      0.10286      2.38682 r
+  proc/ctrl/U41/ZN (NOR2_X1)                       0.03502      0.06649      2.45331 f
+  proc/imem_respstream_drop_unit/U3/ZN (NOR2_X1)   0.11589      0.15503      2.60834 r
+  proc/ctrl/U28/ZN (NAND2_X1)                      0.04135      0.06365      2.67199 f
+  proc/ctrl/U27/ZN (NAND2_X1)                      0.04063      0.06784      2.73983 r
+  proc/imem_respstream_drop_unit/U37/ZN (OR2_X1)   0.06062      0.11814      2.85797 r
+  U89/ZN (AND3_X2)                                 0.08278      0.19098      3.04895 r
+  eco_cell_5_0/Z (BUF_X1)                          0.09481      0.16983      3.21878 r
+  icache_miss (out)                                0.09481      0.00038      3.21917 r
+  data arrival time                                                          3.21917
+
+  clock CLK (rise edge)                                         3.50000      3.50000
+  clock network delay (propagated)                              0.47821      3.97821
+  clock uncertainty                                            -0.08000      3.89821
+  output external delay                                        -0.70000      3.19821
+  data required time                                                         3.19822
+  -------------------------------------------------------------------------------------------
+  data required time                                                         3.19822
+  data arrival time                                                         -3.21917
+  -------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                          -0.02094</code></pre>
+<p><a href="reports/physical/buf-x1/FUNC_SS_setup.rpt">Setup report</a> / <a href="reports/physical/buf-x1/FUNC_FF_hold.rpt">Hold report</a> / <a href="https://github.com/hw578-221b/riscv_single_core_asic_flow/blob/main/tcl/route_hold_fix3_eco.tcl">BUF_X1 insertion script</a></p>
+</details>
+<details class="physical-detail timing-detail">
+<summary>
+Stage 3: BUF_X2 resizing — setup and hold pass
+</summary>
+<p>The same output has <strong>+0.02110 ns setup slack</strong> at SS and <strong>+0.01405 ns hold slack</strong> at FF after resizing.</p>
+<p><strong>Setup path</strong></p>
+<pre class="text"><code>  Startpoint: proc/dpath/op1_reg_X/q_reg_4_ (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: icache_miss (output port clocked by CLK)
+  Mode: FUNC
+  Corner: SS
+  Scenario: FUNC_SS
+  Path Group: **reg2out_default**
+  Path Type: max
+
+  Point                                             Incr         Path  
+  ------------------------------------------------------------------------------
+  clock CLK (rise edge)                            0.00000      0.00000
+  clock network delay (propagated)                 0.30577      0.30577
+
+  proc/dpath/op1_reg_X/q_reg_4_/CK (DFF_X1)        0.00000      0.30577 r
+  proc/dpath/op1_reg_X/q_reg_4_/Q (DFF_X1)         0.48096      0.78672 r
+  proc/dpath/alu/U644/ZN (INV_X1)                  0.10000      0.88673 f
+  proc/dpath/alu/U529/ZN (AND2_X1)                 0.14294      1.02966 f
+  proc/dpath/alu/ctmTdsLR_1_3216/ZN (NOR4_X1)      0.27954      1.30920 r
+  proc/dpath/alu/U559/ZN (NAND3_X1)                0.12533      1.43454 f
+  proc/dpath/alu/U200/ZN (NAND4_X1)                0.08913      1.52367 r
+  proc/dpath/alu/U107/ZN (NAND2_X1)                0.08881      1.61247 f
+  proc/dpath/alu/ctmTdsLR_2_933/ZN (NAND3_X1)      0.07151      1.68398 r
+  proc/dpath/alu/ctmTdsLR_3_934/ZN (OAI211_X1)     0.15196      1.83594 f
+  proc/ctrl/U47/ZN (OAI211_X1)                     0.19106      2.02700 r
+  proc/ctrl/ctmTdsLR_1_2968/ZN (NAND3_X1)          0.11005      2.13705 f
+  proc/ctrl/U79/ZN (NAND2_X1)                      0.06884      2.20589 r
+  proc/ctrl/ctmTdsLR_1_3160/ZN (NAND4_X1)          0.07809      2.28397 f
+  proc/ctrl/ctmTdsLR_1_3187/ZN (OAI21_X1)          0.10286      2.38684 r
+  proc/ctrl/U41/ZN (NOR2_X1)                       0.06649      2.45333 f
+  proc/imem_respstream_drop_unit/U3/ZN (NOR2_X1)   0.15503      2.60836 r
+  proc/ctrl/U28/ZN (NAND2_X1)                      0.06365      2.67200 f
+  proc/ctrl/U27/ZN (NAND2_X1)                      0.06784      2.73985 r
+  proc/imem_respstream_drop_unit/U37/ZN (OR2_X1)   0.11814      2.85799 r
+  U89/ZN (AND3_X2)                                 0.19428      3.05227 r
+  eco_cell_5_0/Z (BUF_X2)                          0.12447      3.17675 r
+  icache_miss (out)                                0.00038      3.17713 r
+  data arrival time                                             3.17713
+
+  clock CLK (rise edge)                            3.50000      3.50000
+  clock network delay (propagated)                 0.47821      3.97821
+  clock uncertainty                               -0.08000      3.89821
+  output external delay                           -0.70000      3.19821
+  data required time                                            3.19822
+  ------------------------------------------------------------------------------
+  data required time                                            3.19822
+  data arrival time                                            -3.17713
+  ------------------------------------------------------------------------------
+  slack (MET)                                                   0.02110</code></pre>
+<p><strong>Hold path</strong></p>
+<pre class="text"><code>  Startpoint: proc/imem_respstream_drop_unit/state_reg (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: icache_miss (output port clocked by CLK)
+  Mode: FUNC
+  Corner: FF
+  Scenario: FUNC_FF
+  Path Group: **reg2out_default**
+  Path Type: min
+
+  Point                                             Incr         Path  
+  ------------------------------------------------------------------------------
+  clock CLK (rise edge)                            0.00000      0.00000
+  clock network delay (propagated)                 0.05079      0.05079
+
+  proc/imem_respstream_drop_unit/state_reg/CK (DFF_X1)
+                                                   0.00000      0.05079 r
+  proc/imem_respstream_drop_unit/state_reg/QN (DFF_X1)
+                                                   0.04244      0.09323 f
+  proc/imem_respstream_drop_unit/U5/ZN (NAND2_X1)
+                                                   0.01129      0.10452 r
+  proc/imem_respstream_drop_unit/U3/ZN (NOR2_X1)   0.01057      0.11509 f
+  proc/ctrl/U28/ZN (NAND2_X1)                      0.00984      0.12493 r
+  proc/ctrl/U27/ZN (NAND2_X1)                      0.00982      0.13475 f
+  proc/imem_respstream_drop_unit/U37/ZN (OR2_X1)   0.03256      0.16731 f
+  U89/ZN (AND3_X2)                                 0.02512      0.19243 f
+  eco_cell_5_0/Z (BUF_X2)                          0.02707      0.21950 f
+  icache_miss (out)                                0.00038      0.21988 f
+  data arrival time                                             0.21988
+
+  clock CLK (rise edge)                            0.00000      0.00000
+  clock network delay (propagated)                 0.07582      0.07582
+  clock uncertainty                                0.03000      0.10582
+  output external delay                            0.10000      0.20582
+  data required time                                            0.20583
+  ------------------------------------------------------------------------------
+  data required time                                            0.20583
+  data arrival time                                            -0.21988
+  ------------------------------------------------------------------------------
+  slack (MET)                                                   0.01405</code></pre>
+<p><a href="reports/physical/buf-x2/FUNC_SS_setup.rpt">Setup path report</a> / <a href="reports/physical/buf-x2/FUNC_FF_hold.rpt">Hold path report</a> / <a href="https://github.com/hw578-221b/riscv_single_core_asic_flow/blob/main/tcl/route_hold_fix4_eco.tcl">BUF_X2 resizing script</a></p>
+</details>
+<p><strong>Timing closure across corners</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Corner</th>
+<th>Worst reported setup slack (ns)</th>
+<th>Worst reported hold slack (ns)</th>
+<th>Reported timing</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SS</td>
+<td>+0.00202</td>
+<td>+0.02847</td>
+<td>Met</td>
+</tr>
+<tr class="even">
+<td>TT</td>
+<td>+1.60732</td>
+<td>+0.02811</td>
+<td>Met</td>
+</tr>
+<tr class="odd">
+<td>FF</td>
+<td>+1.72757</td>
+<td>+0.00007</td>
+<td>Met</td>
+</tr>
+</tbody>
+</table>
+<p>Setup and hold close across SS, TT and FF at 3.5 ns (≈286 MHz). <a href="reports/physical/buf-x2/route_check.rpt">Route checks</a> report 0 DRCs and 0 open nets.</p>
+</section>
+<section id="power-planning" class="level3">
+<h3 class="anchored" data-anchor-id="power-planning">Power Planning Optimization</h3>
+<p>The <a href="#fig-power-via-capacity">figure</a> below shows reduced GRC capacity near the VDD and VSS power vias. The via stacks extend from M6 power stripes through M2, consuming signal-routing resources. Congestion therefore tends to cluster along the power stripes, as also seen in the <a href="#fig-congestion-comparison">Metal2 congestion map comparison</a>.</p>
+<figure class="physical-wide figure" id="fig-power-via-capacity" aria-labelledby="power-via-title">
+<p class="physical-figure-title" id="power-via-title">M2 routing capacity near the power via</p>
+  <a href="assets/physical/metal2-power-vias.png"><img src="assets/physical/metal2-power-vias.png" alt="Metal2 congestion detail at 50% utilization, showing reduced routing capacity around the VDD and VSS power-via regions." loading="lazy" class="figure-img"></a>
+</figure>
+<p>Increasing stripe pitch may reduce power-grid density and could worsen IR drop. So first trial instead <strong>increases VDD–VSS spacing from 1 to 3 µm</strong>, keeping the 17 µm pitch and 1 µm stripe width. This turns ouut relieved placement-stage routing congestion as shown in the table below</p>
+<details class="physical-detail">
+<summary>
+Placement congestion under different Vdd-Vss spacing
+</summary>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Placement congestion</th>
+<th style="text-align: right;">1 µm spacing</th>
+<th style="text-align: right;">3 µm spacing</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Total overflow</td>
+<td style="text-align: right;">663</td>
+<td style="text-align: right;"><strong>619 (−6.6%)</strong></td>
+</tr>
+<tr class="even">
+<td>GRCs with overflow</td>
+<td style="text-align: right;">480</td>
+<td style="text-align: right;"><strong>451 (−6.0%)</strong></td>
+</tr>
+<tr class="odd">
+<td>Maximum overflow</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;"><strong>4</strong></td>
+</tr>
+</tbody>
+</table>
+<p><a href="reports/physical/placement-spacing-1um.rpt">1 µm placement congestion report</a> / <a href="reports/physical/placement-spacing-3um.rpt">3 µm placement congestion report</a> / <a href="https://github.com/hw578-221b/riscv_single_core_asic_flow/blob/main/op_runs/power_plan_areaop.tcl">Power-plan optimization script</a></p>
+</details>
+</section>
+</section>
+<section id="ppa-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="ppa-analysis">PPA Analysis</h2>
+<p>To evaluate whether BTB branch prediction and single-cycle cache read hits offer <strong>a better power, area, and performance trade-off</strong>, the Cache + BTB design (alternative design) in the <a href="#design-comparison">Design Table</a> is synthesized and physically implemented using the same physical-design parameters as the baseline.</p>
+<section id="clock-period-and-critical-path" class="level3">
+<h3 class="anchored" data-anchor-id="clock-period-and-critical-path">Clock Period and Critical Path</h3>
+<p>For the alternative design, the final post-route clock period increases from <strong>3.50 ns to 4.11 ns (286 → 243 MHz)</strong>. The single-cycle cache adds a longer combinational path from tag lookup to the processor.</p>
+<p><strong>Comparing the critical path in the two design:</strong></p>
+<ul>
+<li>Baseline (<code>ProcAlt</code> + <code>CacheAlt</code>): the worst path is inside the multiplier, from <code>b_reg</code> through the trailing-zero counter and shift logic to <code>a_reg</code>.</li>
+<li>Alternative (<code>ProcAltBTB</code> + <code>CacheAltOp1</code>): after <code>tag_array_way0</code>, tag-match logic drives the cache controller and <code>parallel_rd_mux</code>. The path continues through word selection and processor bypass logic to the multiplier’s <code>a_reg</code>. The baseline’s registered cache read-data path breaks this same-cycle chain.</li>
+</ul>
+<figure class="ppa-path-figure figure" id="fig-alternative-critical-path">
+<div class="ppa-path-flow" aria-label="Critical path from cache address register to multiplier register in alternative design">
+  <span>D-cache address register</span><b aria-hidden="true">→</b>
+  <span>Tag array + match</span><b aria-hidden="true">→</b>
+  <span>Cache control</span><b aria-hidden="true">→</b>
+  <span class="ppa-path-focus">parallel_rd_mux</span><b aria-hidden="true">→</b>
+  <span>Word select + bypass</span><b aria-hidden="true">→</b>
+  <span>Multiplier A register</span>
+</div>
+<figcaption>Illustration of critical path in the alternative design</figcaption>
+</figure>
+<details class="physical-detail timing-detail">
+<summary>
+Baseline critical path — 3.50 ns clock
+</summary>
+<p><strong>SS setup slack: +0.00202 ns.</strong> Multiplier <code>b_reg[5]</code> → <code>a_reg[21]</code>.</p>
+<pre class="text"><code>  Startpoint: proc/dpath/imul/datapath/b_reg/q_reg_5_ (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: proc/dpath/imul/datapath/a_reg/q_reg_21_ (rising edge-triggered flip-flop clocked by CLK)
+  Mode: FUNC
+  Corner: SS
+  Scenario: FUNC_SS
+  Path Group: CLK
+  Path Type: max
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.19794      0.19794
+
+  proc/dpath/imul/datapath/b_reg/q_reg_5_/CK (DFF_X1)
+                                                   0.12447      0.00000      0.19794 r
+  proc/dpath/imul/datapath/b_reg/q_reg_5_/Q (DFF_X1)
+                                                   0.03601      0.32730      0.52525 f
+  proc/dpath/imul/datapath/trailing_zero_counter/U32/ZN (OR2_X1)
+                                                   0.03386      0.20281      0.72805 f
+  proc/dpath/imul/datapath/trailing_zero_counter/U16/ZN (INV_X1)
+                                                   0.03565      0.06247      0.79052 r
+  proc/dpath/imul/datapath/trailing_zero_counter/U3/ZN (AND4_X1)
+                                                   0.04629      0.18061      0.97113 r
+  proc/dpath/imul/datapath/trailing_zero_counter/U35/ZN (AND2_X1)
+                                                   0.03410      0.10813      1.07925 r
+  proc/dpath/imul/datapath/trailing_zero_counter/U37/ZN (NAND2_X1)
+                                                   0.03326      0.06037      1.13962 f
+  proc/dpath/imul/datapath/trailing_zero_counter/U4/ZN (INV_X1)
+                                                   0.04843      0.07599      1.21561 r
+  proc/dpath/imul/datapath/trailing_zero_counter/ctmTdsLR_1_667/ZN (NAND3_X1)
+                                                   0.02872      0.05867      1.27428 f
+  proc/dpath/imul/datapath/trailing_zero_counter/ctmTdsLR_2_668/ZN (NOR2_X1)
+                                                   0.11187      0.16636      1.44064 r
+  proc/dpath/imul/datapath/trailing_zero_counter/U11/ZN (INV_X1)
+                                                   0.02581      0.03672      1.47736 f
+  proc/dpath/imul/datapath/trailing_zero_counter/U7/ZN (NAND4_X1)
+                                                   0.08139      0.10204      1.57940 r
+  proc/dpath/imul/datapath/trailing_zero_counter/U56/ZN (NOR2_X1)
+                                                   0.02523      0.05129      1.63069 f
+  proc/dpath/imul/datapath/trailing_zero_counter/U57/ZN (OR2_X2)
+                                                   0.07021      0.23464      1.86533 f
+  proc/dpath/imul/datapath/U7/ZN (INV_X1)          0.03201      0.06887      1.93420 r
+  proc/dpath/imul/datapath/U9/ZN (NAND4_X1)        0.05104      0.09657      2.03077 f
+  proc/dpath/imul/datapath/U11/ZN (NAND2_X2)       0.12676      0.16212      2.19290 r
+  proc/dpath/imul/datapath/a_shift/U46/ZN (AND2_X1)
+                                                   0.24349      0.36491      2.55781 r
+  proc/dpath/imul/datapath/a_shift/U104/ZN (INV_X1)
+                                                   0.06731      0.10899      2.66680 f
+  proc/dpath/imul/datapath/a_shift/U5/ZN (INV_X1)
+                                                   0.19556      0.25042      2.91721 r
+  proc/dpath/imul/datapath/a_shift/ctmTdsLR_2_3343/ZN (AOI22_X1)
+                                                   0.06651      0.09947      3.01668 f
+  proc/dpath/imul/datapath/a_shift/ctmTdsLR_3_2021/ZN (AND2_X1)
+                                                   0.03584      0.16434      3.18102 f
+  proc/dpath/imul/datapath/a_shift/U160/ZN (OR2_X1)
+                                                   0.03178      0.17721      3.35823 f
+  proc/dpath/imul/datapath/a_shift/ctmTdsLR_2_3046/ZN (OAI211_X1)
+                                                   0.07982      0.08406      3.44229 r
+  proc/dpath/imul/datapath/a_shift/ctmTdsLR_2_3437/ZN (INV_X1)
+                                                   0.01995      0.03294      3.47523 f
+  proc/dpath/imul/datapath/a_shift/ctmTdsLR_1_3436/ZN (NAND3_X1)
+                                                   0.03511      0.04576      3.52098 r
+  proc/dpath/imul/datapath/a_mux/U6/Z (MUX2_X1)    0.05146      0.12770      3.64868 r
+  proc/dpath/imul/datapath/a_reg/q_reg_21_/D (DFF_X1)
+                                                   0.05146      0.00021      3.64889 r
+  data arrival time                                                          3.64889
+
+  clock CLK (rise edge)                                         3.50000      3.50000
+  clock network delay (propagated)                              0.29203      3.79203
+  proc/dpath/imul/datapath/a_reg/q_reg_21_/CK (DFF_X1)
+                                                   0.09609      0.00000      3.79203 r
+  clock uncertainty                                            -0.08000      3.71203
+  library setup time                                           -0.06114      3.65090
+  data required time                                                         3.65091
+  -------------------------------------------------------------------------------------------
+  data required time                                                         3.65091
+  data arrival time                                                         -3.64889
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                0.00202</code></pre>
+<p><a href="reports/ppa/baseline/FUNC_SS_setup.rpt">Full baseline setup report</a></p>
+</details>
+<details class="physical-detail timing-detail">
+<summary>
+Alternative critical path — 4.11 ns clock
+</summary>
+<p><strong>SS setup slack: +0.00963 ns.</strong> D-cache <code>cachereq_addr_reg[4]</code> → multiplier <code>a_reg[11]</code>.</p>
+<p>The <code>XNOR2</code> immediately after <code>tag_array_way0</code> starts the tag comparison. Its result passes through <code>dcache/ctrl</code> to <code>parallel_rd_mux</code>, selecting read data without waiting for the cache read-data register.</p>
+<pre class="text"><code>  Startpoint: dcache/dpath/cachereq_addr_reg/q_reg_4_ (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: proc/dpath/imul/datapath/a_reg/q_reg_11_ (rising edge-triggered flip-flop clocked by CLK)
+  Mode: FUNC
+  Corner: SS
+  Scenario: FUNC_SS
+  Path Group: CLK
+  Path Type: max
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.50617      0.50617
+
+  dcache/dpath/cachereq_addr_reg/q_reg_4_/CK (SDFF_X1)
+                                                   0.08032      0.00000      0.50617 r
+  dcache/dpath/cachereq_addr_reg/q_reg_4_/Q (SDFF_X1)
+                                                   0.06525      0.32331      0.82949 f
+  dcache/dpath/HFSINV_3511_210/ZN (INV_X4)         0.07999      0.12512      0.95461 r
+  dcache/dpath/HFSBUF_3234_209/Z (BUF_X4)          0.12983      0.19415      1.14876 r
+  dcache/dpath/tag_array_way0/ctmTdsLR_2_3862/ZN (NAND3_X2)
+                                                   0.05295      0.10077      1.24952 f
+  dcache/dpath/tag_array_way0/ctmTdsLR_1_3861/ZN (INV_X4)
+                                                   0.10899      0.14748      1.39700 r
+  dcache/dpath/tag_array_way0/ctmTdsLR_2_1827/ZN (AOI22_X1)
+                                                   0.04347      0.09027      1.48727 f
+  dcache/dpath/tag_array_way0/ctmTdsLR_1_2036/ZN (INV_X1)
+                                                   0.03595      0.06811      1.55539 r
+  dcache/dpath/tag_array_way0/ctmTdsLR_2_2037/ZN (AOI21_X1)
+                                                   0.05468      0.03532      1.59071 f
+  dcache/dpath/tag_array_way0/U65/ZN (NAND4_X1)    0.08905      0.11885      1.70956 r
+  dcache/dpath/U33/ZN (XNOR2_X1)                   0.06117      0.13348      1.84303 r
+  dcache/dpath/ctmTdsLR_1_3336/ZN (AND4_X1)        0.03645      0.16510      2.00813 r
+  dcache/dpath/ctmTdsLR_4_1283/ZN (NAND4_X1)       0.05903      0.08982      2.09795 f
+  dcache/dpath/ctmTdsLR_7_1286/ZN (NOR2_X2)        0.08360      0.13100      2.22895 r
+  dcache/ctrl/U11/ZN (NAND2_X2)                    0.03691      0.07004      2.29898 f
+  dcache/ctrl/ctmTdsLR_1_741/ZN (NAND2_X2)         0.03969      0.04942      2.34840 r
+  dcache/ctrl/ZINV_4_inst_3260/ZN (INV_X1)         0.01463      0.03231      2.38071 f
+  dcache/ctrl/U9/ZN (AND2_X4)                      0.02329      0.09352      2.47423 f
+  dcache/dpath/parallel_rd_mux/U26/ZN (NAND2_X2)   0.07660      0.09615      2.57038 r
+  dcache/dpath/parallel_rd_mux/HFSBUF_134_240/Z (BUF_X4)
+                                                   0.13884      0.19693      2.76731 r
+  dcache/dpath/parallel_rd_mux/U182/ZN (NOR2_X1)   0.03334      0.06138      2.82869 f
+  dcache/dpath/parallel_rd_mux/U19/ZN (NOR3_X1)    0.17033      0.27147      3.10017 r
+  dcache/dpath/word_select_mux/U108/ZN (INV_X1)    0.04570      0.07341      3.17358 f
+  dcache/dpath/word_select_mux/ctmTdsLR_2_1154/ZN (AOI22_X1)
+                                                   0.09396      0.12743      3.30101 r
+  dcache/dpath/word_select_mux/ctmTdsLR_3_1155/ZN (NAND2_X1)
+                                                   0.06569      0.11818      3.41919 f
+  proc/dpath/wb_result_sel_mux_M/U2/Z (MUX2_X2)    0.04107      0.25259      3.67178 f
+  proc/dpath/op1_byp_mux_D/U48/ZN (NAND2_X1)       0.04007      0.06014      3.73192 r
+  proc/dpath/op1_byp_mux_D/ctmTdsLR_2_1484/ZN (NAND3_X1)
+                                                   0.03998      0.06636      3.79827 f
+  proc/dpath/op1_sel_mux_D/U17/ZN (NAND2_X1)       0.08072      0.07847      3.87674 r
+  proc/dpath/op1_sel_mux_D/ctmTdsLR_2_1753/ZN (OAI21_X1)
+                                                   0.11435      0.10218      3.97892 f
+  proc/dpath/imul/datapath/a_mux/U10/Z (MUX2_X1)   0.03363      0.26510      4.24402 f
+  proc/dpath/imul/datapath/a_reg/q_reg_11_/D (DFF_X1)
+                                                   0.03363      0.00004      4.24406 f
+  data arrival time                                                          4.24406
+
+  clock CLK (rise edge)                                         4.11000      4.11000
+  clock network delay (propagated)                              0.33955      4.44955
+  proc/dpath/imul/datapath/a_reg/q_reg_11_/CK (DFF_X1)
+                                                   0.09415      0.00000      4.44955 r
+  clock uncertainty                                            -0.08000      4.36955
+  library setup time                                           -0.11586      4.25369
+  data required time                                                         4.25369
+  -------------------------------------------------------------------------------------------
+  data required time                                                         4.25369
+  data arrival time                                                         -4.24406
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                0.00963</code></pre>
+<p><a href="reports/ppa/optimized/FUNC_SS_setup.rpt">Full optimized setup report</a></p>
+</details>
+</section>
+<section id="power-area-and-execution-time" class="level3">
+<h3 class="anchored" data-anchor-id="power-area-and-execution-time">Power, Area and Execution Time</h3>
+<p>Despite the <strong>17.4% longer clock period</strong>, the optimized design achieves <strong>2.47× geometric mean performance speedup</strong> across five benchmarks. <strong>Execution time reduces by 59.6%</strong>, with <strong>5.7% more cell area</strong>.</p>
+<div class="ppa-summary-bars">
+<section class="ppa-panel" aria-label="Estimated total power (SS)"><h4 class="anchored">Estimated total power (SS)</h4>
+<div class="ppa-bar-row" tabindex="0" title="Baseline: 3.87 mW" aria-label="Baseline: 3.87 mW"><div class="ppa-bar-label"><span>Baseline</span><strong>3.87 <small>mW</small></strong></div><div class="ppa-bar-track" aria-hidden="true"><span class="ppa-bar ppa-baseline" style="width:90.909091%"></span></div></div>
+<div class="ppa-bar-row" tabindex="0" title="Cache + BTB: 3.64 mW" aria-label="Cache + BTB: 3.64 mW"><div class="ppa-bar-label"><span>Cache + BTB</span><strong>3.64 <small>mW</small></strong></div><div class="ppa-bar-track" aria-hidden="true"><span class="ppa-bar ppa-optimized" style="width:85.506225%"></span></div></div>
+<div class="ppa-axis" aria-hidden="true"><span>0</span><span>4.3</span></div>
+<p class="ppa-delta">5.9% lower power</p>
+</section>
+<section class="ppa-panel" aria-label="Post-route cell area"><h4 class="anchored">Post-route cell area</h4>
+<div class="ppa-bar-row" tabindex="0" title="Baseline: 50,590 µm²" aria-label="Baseline: 50,590 µm²"><div class="ppa-bar-label"><span>Baseline</span><strong>50,590 <small>µm²</small></strong></div><div class="ppa-bar-track" aria-hidden="true"><span class="ppa-bar ppa-baseline" style="width:85.969821%"></span></div></div>
+<div class="ppa-bar-row" tabindex="0" title="Cache + BTB: 53,497 µm²" aria-label="Cache + BTB: 53,497 µm²"><div class="ppa-bar-label"><span>Cache + BTB</span><strong>53,497 <small>µm²</small></strong></div><div class="ppa-bar-track" aria-hidden="true"><span class="ppa-bar ppa-optimized" style="width:90.909091%"></span></div></div>
+<div class="ppa-axis" aria-hidden="true"><span>0</span><span>58,846</span></div>
+<p class="ppa-delta">5.7% more cell area</p>
+</section>
+<section class="ppa-panel" aria-label="Geomean execution time"><h4 class="anchored">Geomean execution time</h4>
+<div class="ppa-bar-row" tabindex="0" title="Baseline: 58.72 µs" aria-label="Baseline: 58.72 µs"><div class="ppa-bar-label"><span>Baseline</span><strong>58.72 <small>µs</small></strong></div><div class="ppa-bar-track" aria-hidden="true"><span class="ppa-bar ppa-baseline" style="width:90.909091%"></span></div></div>
+<div class="ppa-bar-row" tabindex="0" title="Cache + BTB: 23.74 µs" aria-label="Cache + BTB: 23.74 µs"><div class="ppa-bar-label"><span>Cache + BTB</span><strong>23.74 <small>µs</small></strong></div><div class="ppa-bar-track" aria-hidden="true"><span class="ppa-bar ppa-optimized" style="width:36.753240%"></span></div></div>
+<div class="ppa-axis" aria-hidden="true"><span>0</span><span>64.6</span></div>
+<p class="ppa-delta">59.6% less time</p>
+</section>
+</div>
+<p class="physical-caption">
+Execution time = cycles/program × clock period. Cycles/program comes from <a href="#metric-label">architectural benchmarking data</a>, clock period comes from post-route timing closure clock period. Power is the post-route SS estimate (0.95 V, 125°C), using vectorless activity at each design’s operating clock. Area is final cell area. The geometric mean gives equal weight to each benchmark.
+</p>
+<details class="physical-detail">
+<summary>
+Execution-time comparison for all five benchmarks
+</summary>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Benchmark</th>
+<th style="text-align: right;">Baseline cycles</th>
+<th style="text-align: right;">Cache + BTB cycles</th>
+<th style="text-align: right;">Baseline time (µs)</th>
+<th style="text-align: right;">Cache + BTB time (µs)</th>
+<th style="text-align: right;">Speedup</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>vvadd</td>
+<td style="text-align: right;">4,267</td>
+<td style="text-align: right;">1,392</td>
+<td style="text-align: right;">14.934</td>
+<td style="text-align: right;">5.721</td>
+<td style="text-align: right;">2.61×</td>
+</tr>
+<tr class="even">
+<td>cmult</td>
+<td style="text-align: right;">12,461</td>
+<td style="text-align: right;">7,224</td>
+<td style="text-align: right;">43.614</td>
+<td style="text-align: right;">29.691</td>
+<td style="text-align: right;">1.47×</td>
+</tr>
+<tr class="odd">
+<td>bsearch</td>
+<td style="text-align: right;">10,705</td>
+<td style="text-align: right;">3,264</td>
+<td style="text-align: right;">37.468</td>
+<td style="text-align: right;">13.415</td>
+<td style="text-align: right;">2.79×</td>
+</tr>
+<tr class="even">
+<td>mfilt</td>
+<td style="text-align: right;">29,093</td>
+<td style="text-align: right;">8,571</td>
+<td style="text-align: right;">101.826</td>
+<td style="text-align: right;">35.227</td>
+<td style="text-align: right;">2.89×</td>
+</tr>
+<tr class="odd">
+<td>sort</td>
+<td style="text-align: right;">80,246</td>
+<td style="text-align: right;">22,848</td>
+<td style="text-align: right;">280.861</td>
+<td style="text-align: right;">93.905</td>
+<td style="text-align: right;">2.99×</td>
+</tr>
+<tr class="even">
+<td><strong>Geometric mean</strong></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong>58.717</strong></td>
+<td style="text-align: right;"><strong>23.738</strong></td>
+<td style="text-align: right;"><strong>2.47×</strong></td>
+</tr>
+</tbody>
+</table>
+</details>
+<details class="physical-detail">
+<summary>
+Exact PPA values and source reports
+</summary>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Source report</th>
+<th>Baseline</th>
+<th>Cache + BTB</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SS power</td>
+<td><a href="reports/ppa/baseline/FUNC_SS_power.rpt">Report</a></td>
+<td><a href="reports/ppa/optimized/FUNC_SS_power.rpt">Report</a></td>
+</tr>
+<tr class="even">
+<td>Cell area</td>
+<td><a href="reports/ppa/baseline/pnr_final_area.rpt">Report</a></td>
+<td><a href="reports/ppa/optimized/pnr_final_area.rpt">Report</a></td>
+</tr>
+<tr class="odd">
+<td>Floorplan</td>
+<td><a href="reports/ppa/baseline/floorplan_info.rpt">Report</a></td>
+<td><a href="reports/ppa/optimized/floorplan_info.rpt">Report</a></td>
+</tr>
+<tr class="even">
+<td>Switching activity</td>
+<td><a href="reports/ppa/baseline/FUNC_SS_activity.rpt">Report</a></td>
+<td><a href="reports/ppa/optimized/FUNC_SS_activity.rpt">Report</a></td>
+</tr>
+</tbody>
+</table>
+</details>
+</section>
+</section>
+<section id="conclusions" class="level2">
+<h2 class="anchored" data-anchor-id="conclusions">Conclusions</h2>
+<p>This project connects RISC-V processor and L1 cache design, verification and architectural benchmarking with ASIC synthesis, physical optimization and timing closure using Nangate 45 nm.</p>
+<p>The alternative design combines single-cycle cache read hits with BTB prediction to achieve <strong>2.47× geometric-mean speedup</strong> accross 5 microbenchmarks, <strong>reducing execution time by 59.6%</strong> despite the <strong>clock period increasing from 3.50 ns to 4.11 ns</strong>. It requires <strong>5.7% more cell area</strong>, while estimated SS power is <strong>5.9% lower</strong> at the respective operating clocks. For the five tested workloads, the substantial execution-time improvement outweighs the modest area increase, making the <strong>alternative design the better PPA trade-off</strong> when performance is the priority.</p>
+</section>
+<section id="references-data" class="level2">
+<h2 class="anchored" data-anchor-id="references-data">Code &amp; Data</h2>
+<ul>
+<li><a href="https://github.com/hw578-221b/riscv_single_core_asic_flow">ASIC flow RTL and Scripts (Github)</a></li>
+<li><a href="https://github.com/hw578-221b/ece4750-labs/tree/main/app">Microbenchmarking Suite and Performance Simulator (Github)</a></li>
+<li><a href="data/benchmarks.csv">Original benchmarking data</a></li>
+<li><a href="https://github.com/hw578-221b/ece4750-labs/blob/main/sim/lab3_mem/CacheAltCtrlOp1.v">Optimized single cycle read cache controller</a></li>
+<li><a href="https://github.com/hw578-221b/riscv_single_core_asic_flow/blob/main/sim/lab2_proc/btb_proc.v">BTB implementation</a></li>
+<li><a href="https://github.com/hw578-221b/riscv_single_core_asic_flow/blob/main/tcl/synth.tcl">Synthesis script</a></li>
+<li><a href="https://github.com/hw578-221b/riscv_single_core_asic_flow/blob/main/tcl/constraints.tcl">Timing constraints setup</a></li>
+<li><a href="https://github.com/hw578-221b/riscv_single_core_asic_flow/blob/main/tcl/MMMC.tcl">Timing corners setup (MMMC analysis)</a></li>
+</ul>
+<details>
+<summary>
+Original Synthesis and Physical Design Report
+</summary>
+<section id="synthesis-reports" class="level3">
+<h3 class="anchored" data-anchor-id="synthesis-reports">Synthesis Reports</h3>
+<ul>
+<li><a href="reports/dc-clock-gating.rpt">dc-clock-gating</a></li>
+<li><a href="reports/dc-gated-area.rpt">dc-gated-area</a></li>
+<li><a href="reports/dc-gated-power.rpt">dc-gated-power</a></li>
+<li><a href="reports/dc-gated-timing.rpt">dc-gated-timing</a></li>
+<li><a href="reports/dc-ungated-area.rpt">dc-ungated-area</a></li>
+<li><a href="reports/dc-ungated-power.rpt">dc-ungated-power</a></li>
+<li><a href="reports/dc-ungated-timing.rpt">dc-ungated-timing</a></li>
+</ul>
+</section>
+<section id="physical-design-reports" class="level3">
+<h3 class="anchored" data-anchor-id="physical-design-reports">Physical Design Reports</h3>
+<ul>
+<li><a href="reports/fc-FF-hold.rpt">fc-FF-hold</a></li>
+<li><a href="reports/fc-FF-setup.rpt">fc-FF-setup</a></li>
+<li><a href="reports/fc-final-qor.rpt">fc-final-qor</a></li>
+<li><a href="reports/fc-route-check.rpt">fc-route-check</a></li>
+<li><a href="reports/fc-SS-hold.rpt">fc-SS-hold</a></li>
+<li><a href="reports/fc-SS-setup.rpt">fc-SS-setup</a></li>
+<li><a href="reports/fc-TT-hold.rpt">fc-TT-hold</a></li>
+<li><a href="reports/fc-TT-setup.rpt">fc-TT-setup</a></li>
+</ul>
+</section></details>
+</section>
+
+<section id="future-work" class="level2">
+<h2 class="anchored" data-anchor-id="future-work">Future Optimizations</h2>
+<ul>
+<li>Perform more realistic dynamic power estimation under different workload using <code>.saif</code> files.</li>
+<li>Use dedicated SRAM macro to model the cache data and tag array instead of flip-flops for a more industry-accurate PPA data.</li>
+<li>Use Synposys PrimeTime for delicated ECO optimization and standard cell resizing during post-route timing closure.</li>
+</ul>
+</section>
+<section id="acknowledgement" class="level2">
+<h2 class="anchored" data-anchor-id="acknowledgement">Acknowledgement</h2>
+<p>The author thanks Cornell ECE 4750 (Computer Architecture) for providing the initial processor and cache starter code, as well as the microbenchmarking design, documented in the <a href="https://www.csl.cornell.edu/courses/ece4750/handouts/ece4750-lab2-proc.pdf">Lab 2: Pipelined Processor handout</a> and <a href="https://www.csl.cornell.edu/courses/ece4750/handouts/ece4750-lab3-mem.pdf">Lab 3: Blocking Cache handout</a>.</p>
+<p>The author acknowledges the Udemy course <a href="https://www.udemy.com/course/complete-digital-ic-design-flow-from-concept-to-silicon/">Complete ASIC Design Flow: VLSI From Idea to Silicon</a> for providing the foundational ASIC-flow knowledge and initial scripts used to develop this project’s synthesis and physical-design flow.</p>
+<p>The author also thanks Nangate Inc.&nbsp;for providing the free educational PDK (<a href="https://github.com/ABKGroup/NanGate45-Synopsys-Enablement">NanGate45</a>) used in this project.</p>
+</section>
+<section id="ai-usage" class="level2">
+<h2 class="anchored" data-anchor-id="ai-usage">AI Usage</h2>
+<p>All RTL design codes and verification in SystemVerilog were written independently by the author. OpenAI ChatGPT is used only for leaning new concepts/designs, provide suggestions, and assist with debugging during this process.</p>
+<p>OpenAI Codex was used in converting the physical design TCL scripts originally built for Candence Innovus to Synopsys Fusion Compiler. Codex also assisted with constructing the website page layout and styles, summarzing the data and reports.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script src="assets/benchmark-data.js"></script>
+
+<script src="assets/benchmark-chart.js"></script>
+
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>RISC-V processor + L1 caches · Nangate 45 nm</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Architecture → synthesis → physical implementation</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

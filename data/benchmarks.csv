@@ -1,0 +1,16 @@
+benchmark,configuration,num_cycles,num_inst,num_icache_access,num_icache_miss,num_dcache_access,num_dcache_miss
+vvadd,baseline,4267,812,913,6,301,75
+vvadd,cache,1586,812,1013,7,301,75
+vvadd,btb,1392,812,819,7,301,75
+cmult,baseline,12461,1812,1913,9,801,150
+cmult,cache,7418,1812,2012,9,802,150
+cmult,btb,7224,1812,1818,9,802,150
+bsearch,baseline,10705,2124,2497,12,240,136
+bsearch,cache,3635,2124,2764,12,241,136
+bsearch,btb,3264,2124,2393,12,241,136
+mfilt,baseline,29093,6241,6800,24,1083,184
+mfilt,cache,8670,6241,7205,24,1083,184
+mfilt,btb,8571,6241,7106,24,1083,184
+sort,baseline,80246,16817,18800,26,4357,119
+sort,cache,24580,16817,20417,26,4357,119
+sort,btb,22848,16817,18685,26,4357,119

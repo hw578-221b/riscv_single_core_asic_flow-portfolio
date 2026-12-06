@@ -1,0 +1,340 @@
+****************************************
+Report : timing
+        -path_type full
+        -delay_type min
+        -max_paths 10
+        -report_by design
+        -transition_time
+Design : lab4_sys_SingleCoreSys
+Version: X-2025.06
+Date   : Fri Dec  4 23:50:22 2026
+****************************************
+
+  Startpoint: proc/ctrl/rf_wen_X_reg (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: proc/ctrl/rf_wen_M_reg (rising edge-triggered flip-flop clocked by CLK)
+  Mode: FUNC
+  Corner: TT
+  Scenario: FUNC_TT
+  Path Group: CLK
+  Path Type: min
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.11568      0.11568
+
+  proc/ctrl/rf_wen_X_reg/CK (DFF_X1)               0.03126      0.00000      0.11568 r
+  proc/ctrl/rf_wen_X_reg/Q (DFF_X1)                0.01963      0.10775      0.22343 r
+  proc/ctrl/rf_wen_M_reg/D (DFF_X1)                0.01963      0.00048      0.22390 r
+  data arrival time                                                          0.22390
+
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.16218      0.16218
+  proc/ctrl/rf_wen_M_reg/CK (DFF_X1)               0.03536      0.00000      0.16218 r
+  clock uncertainty                                             0.03000      0.19218
+  library hold time                                             0.01909      0.21127
+  data required time                                                         0.21127
+  -------------------------------------------------------------------------------------------
+  data required time                                                         0.21127
+  data arrival time                                                         -0.22390
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                0.01263
+
+
+
+  Startpoint: proc/ctrl/dmem_type_X_reg_0_ (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: proc/ctrl/dmem_type_M_reg_0_ (rising edge-triggered flip-flop clocked by CLK)
+  Mode: FUNC
+  Corner: TT
+  Scenario: FUNC_TT
+  Path Group: CLK
+  Path Type: min
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.11606      0.11606
+
+  proc/ctrl/dmem_type_X_reg_0_/CK (DFF_X1)         0.03119      0.00000      0.11606 r
+  proc/ctrl/dmem_type_X_reg_0_/Q (DFF_X1)          0.01989      0.10799      0.22406 r
+  proc/ctrl/dmem_type_M_reg_0_/D (DFF_X1)          0.01989      0.00074      0.22480 r
+  data arrival time                                                          0.22480
+
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.16218      0.16218
+  proc/ctrl/dmem_type_M_reg_0_/CK (DFF_X1)         0.03536      0.00000      0.16218 r
+  clock uncertainty                                             0.03000      0.19218
+  library hold time                                             0.01917      0.21136
+  data required time                                                         0.21136
+  -------------------------------------------------------------------------------------------
+  data required time                                                         0.21136
+  data arrival time                                                         -0.22480
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                0.01344
+
+
+
+  Startpoint: proc/ctrl/dmem_type_X_reg_1_ (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: proc/ctrl/dmem_type_M_reg_1_ (rising edge-triggered flip-flop clocked by CLK)
+  Mode: FUNC
+  Corner: TT
+  Scenario: FUNC_TT
+  Path Group: CLK
+  Path Type: min
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.11591      0.11591
+
+  proc/ctrl/dmem_type_X_reg_1_/CK (DFF_X1)         0.03120      0.00000      0.11591 r
+  proc/ctrl/dmem_type_X_reg_1_/Q (DFF_X1)          0.02047      0.10859      0.22449 r
+  proc/ctrl/dmem_type_M_reg_1_/D (DFF_X1)          0.02047      0.00082      0.22532 r
+  data arrival time                                                          0.22532
+
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.16216      0.16216
+  proc/ctrl/dmem_type_M_reg_1_/CK (DFF_X1)         0.03536      0.00000      0.16216 r
+  clock uncertainty                                             0.03000      0.19216
+  library hold time                                             0.01935      0.21152
+  data required time                                                         0.21152
+  -------------------------------------------------------------------------------------------
+  data required time                                                         0.21152
+  data arrival time                                                         -0.22532
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                0.01380
+
+
+
+  Startpoint: proc/ctrl/rf_waddr_X_reg_2_ (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: proc/ctrl/rf_waddr_M_reg_2_ (rising edge-triggered flip-flop clocked by CLK)
+  Mode: FUNC
+  Corner: TT
+  Scenario: FUNC_TT
+  Path Group: CLK
+  Path Type: min
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.11591      0.11591
+
+  proc/ctrl/rf_waddr_X_reg_2_/CK (DFF_X1)          0.03107      0.00000      0.11591 r
+  proc/ctrl/rf_waddr_X_reg_2_/Q (DFF_X1)           0.02180      0.10990      0.22581 r
+  proc/ctrl/rf_waddr_M_reg_2_/D (DFF_X1)           0.02180      0.00038      0.22619 r
+  data arrival time                                                          0.22619
+
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.16218      0.16218
+  proc/ctrl/rf_waddr_M_reg_2_/CK (DFF_X1)          0.03536      0.00000      0.16218 r
+  clock uncertainty                                             0.03000      0.19218
+  library hold time                                             0.01977      0.21195
+  data required time                                                         0.21196
+  -------------------------------------------------------------------------------------------
+  data required time                                                         0.21196
+  data arrival time                                                         -0.22619
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                0.01424
+
+
+
+  Startpoint: proc/ctrl/rf_waddr_X_reg_1_ (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: proc/ctrl/rf_waddr_M_reg_1_ (rising edge-triggered flip-flop clocked by CLK)
+  Mode: FUNC
+  Corner: TT
+  Scenario: FUNC_TT
+  Path Group: CLK
+  Path Type: min
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.11591      0.11591
+
+  proc/ctrl/rf_waddr_X_reg_1_/CK (DFF_X1)          0.03107      0.00000      0.11591 r
+  proc/ctrl/rf_waddr_X_reg_1_/Q (DFF_X1)           0.01451      0.10290      0.21881 f
+  proc/ctrl/rf_waddr_M_reg_1_/D (DFF_X1)           0.01451      0.00036      0.21917 f
+  data arrival time                                                          0.21917
+
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.16216      0.16216
+  proc/ctrl/rf_waddr_M_reg_1_/CK (DFF_X1)          0.03536      0.00000      0.16216 r
+  clock uncertainty                                             0.03000      0.19216
+  library hold time                                             0.00904      0.20121
+  data required time                                                         0.20121
+  -------------------------------------------------------------------------------------------
+  data required time                                                         0.20121
+  data arrival time                                                         -0.21917
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                0.01796
+
+
+
+  Startpoint: proc/ctrl/rf_waddr_X_reg_4_ (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: proc/ctrl/rf_waddr_M_reg_4_ (rising edge-triggered flip-flop clocked by CLK)
+  Mode: FUNC
+  Corner: TT
+  Scenario: FUNC_TT
+  Path Group: CLK
+  Path Type: min
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.11591      0.11591
+
+  proc/ctrl/rf_waddr_X_reg_4_/CK (DFF_X1)          0.03119      0.00000      0.11591 r
+  proc/ctrl/rf_waddr_X_reg_4_/Q (DFF_X1)           0.01530      0.10403      0.21994 f
+  proc/ctrl/rf_waddr_M_reg_4_/D (DFF_X1)           0.01530      0.00034      0.22028 f
+  data arrival time                                                          0.22028
+
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.16216      0.16216
+  proc/ctrl/rf_waddr_M_reg_4_/CK (DFF_X1)          0.03536      0.00000      0.16216 r
+  clock uncertainty                                             0.03000      0.19216
+  library hold time                                             0.00905      0.20121
+  data required time                                                         0.20122
+  -------------------------------------------------------------------------------------------
+  data required time                                                         0.20122
+  data arrival time                                                         -0.22028
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                0.01906
+
+
+
+  Startpoint: proc/ctrl/rf_waddr_X_reg_3_ (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: proc/ctrl/rf_waddr_M_reg_3_ (rising edge-triggered flip-flop clocked by CLK)
+  Mode: FUNC
+  Corner: TT
+  Scenario: FUNC_TT
+  Path Group: CLK
+  Path Type: min
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.11591      0.11591
+
+  proc/ctrl/rf_waddr_X_reg_3_/CK (DFF_X1)          0.03107      0.00000      0.11591 r
+  proc/ctrl/rf_waddr_X_reg_3_/Q (DFF_X1)           0.01566      0.10450      0.22041 f
+  proc/ctrl/rf_waddr_M_reg_3_/D (DFF_X1)           0.01566      0.00059      0.22100 f
+  data arrival time                                                          0.22100
+
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.16214      0.16214
+  proc/ctrl/rf_waddr_M_reg_3_/CK (DFF_X1)          0.03536      0.00000      0.16214 r
+  clock uncertainty                                             0.03000      0.19214
+  library hold time                                             0.00905      0.20120
+  data required time                                                         0.20120
+  -------------------------------------------------------------------------------------------
+  data required time                                                         0.20120
+  data arrival time                                                         -0.22100
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                0.01980
+
+
+
+  Startpoint: proc/ctrl/rf_waddr_X_reg_0_ (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: proc/ctrl/rf_waddr_M_reg_0_ (rising edge-triggered flip-flop clocked by CLK)
+  Mode: FUNC
+  Corner: TT
+  Scenario: FUNC_TT
+  Path Group: CLK
+  Path Type: min
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.11591      0.11591
+
+  proc/ctrl/rf_waddr_X_reg_0_/CK (DFF_X1)          0.03119      0.00000      0.11591 r
+  proc/ctrl/rf_waddr_X_reg_0_/Q (DFF_X1)           0.01614      0.10521      0.22112 f
+  proc/ctrl/rf_waddr_M_reg_0_/D (DFF_X1)           0.01614      0.00061      0.22173 f
+  data arrival time                                                          0.22173
+
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.16216      0.16216
+  proc/ctrl/rf_waddr_M_reg_0_/CK (DFF_X1)          0.03536      0.00000      0.16216 r
+  clock uncertainty                                             0.03000      0.19216
+  library hold time                                             0.00906      0.20122
+  data required time                                                         0.20122
+  -------------------------------------------------------------------------------------------
+  data required time                                                         0.20122
+  data arrival time                                                         -0.22173
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                0.02051
+
+
+
+  Startpoint: icache/dpath/cachereq_addr_reg/q_reg_29_ (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: icache/dpath/tag_array_way1/mem_reg_6__22_ (rising edge-triggered flip-flop clocked by CLK)
+  Mode: FUNC
+  Corner: TT
+  Scenario: FUNC_TT
+  Path Group: CLK
+  Path Type: min
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.13391      0.13391
+
+  icache/dpath/cachereq_addr_reg/q_reg_29_/CK (DFF_X1)
+                                                   0.04499      0.00000      0.13391 r
+  icache/dpath/cachereq_addr_reg/q_reg_29_/Q (DFF_X1)
+                                                   0.04557      0.13666      0.27058 f
+  icache/dpath/tag_array_way1/mem_reg_6__22_/D (DFF_X1)
+                                                   0.04650      0.00511      0.27569 f
+  data arrival time                                                          0.27569
+
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.20401      0.20401
+  icache/dpath/tag_array_way1/mem_reg_6__22_/CK (DFF_X1)
+                                                   0.04570      0.00000      0.20401 r
+  clock uncertainty                                             0.03000      0.23401
+  library hold time                                             0.01218      0.24619
+  data required time                                                         0.24619
+  -------------------------------------------------------------------------------------------
+  data required time                                                         0.24619
+  data arrival time                                                         -0.27569
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                0.02950
+
+
+
+  Startpoint: icache/dpath/cachereq_addr_reg/q_reg_29_ (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: icache/dpath/tag_array_way1/mem_reg_7__22_ (rising edge-triggered flip-flop clocked by CLK)
+  Mode: FUNC
+  Corner: TT
+  Scenario: FUNC_TT
+  Path Group: CLK
+  Path Type: min
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.13391      0.13391
+
+  icache/dpath/cachereq_addr_reg/q_reg_29_/CK (DFF_X1)
+                                                   0.04499      0.00000      0.13391 r
+  icache/dpath/cachereq_addr_reg/q_reg_29_/Q (DFF_X1)
+                                                   0.09825      0.18496      0.31887 r
+  icache/dpath/tag_array_way1/mem_reg_7__22_/D (DFF_X1)
+                                                   0.09895      0.00629      0.32516 r
+  data arrival time                                                          0.32516
+
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.20334      0.20334
+  icache/dpath/tag_array_way1/mem_reg_7__22_/CK (DFF_X1)
+                                                   0.08614      0.00000      0.20334 r
+  clock uncertainty                                             0.03000      0.23334
+  library hold time                                             0.06096      0.29430
+  data required time                                                         0.29430
+  -------------------------------------------------------------------------------------------
+  data required time                                                         0.29430
+  data arrival time                                                         -0.32516
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                0.03086
+
+
+1

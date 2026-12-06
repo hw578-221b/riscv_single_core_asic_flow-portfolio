@@ -1,0 +1,1314 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -input_pins
+        -max_paths 15
+Design : lab4_sys_SingleCoreSys
+Version: X-2025.06-SP4
+Date   : Fri Nov 20 16:36:22 2026
+****************************************
+
+Operating Conditions: slow   Library: NangateOpenCellLibrary_slow
+Wire Load Model Mode: top
+
+  Startpoint: proc/dpath/op2_reg_X/q_reg_2_
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: icache_miss
+            (output port clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  lab4_sys_SingleCoreSys
+                     5K_hvratio_1_1        NangateOpenCellLibrary_slow
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  proc/dpath/op2_reg_X/q_reg_2_/CK (DFF_X1)               0.00       0.00 r
+  proc/dpath/op2_reg_X/q_reg_2_/Q (DFF_X1)                0.33       0.33 r
+  proc/dpath/op2_reg_X/q[2] (vc_EnResetReg_32_00000000_5)
+                                                          0.00       0.33 r
+  proc/dpath/U4/A (CLKBUF_X2)                             0.01       0.34 r
+  proc/dpath/U4/Z (CLKBUF_X2)                             0.15       0.49 r
+  proc/dpath/alu/in1[2] (lab2_proc_ProcDpathAlu)          0.00       0.49 r
+  proc/dpath/alu/U114/A1 (AND2_X2)                        0.02       0.51 r
+  proc/dpath/alu/U114/ZN (AND2_X2)                        0.22       0.73 r
+  proc/dpath/alu/U112/C1 (OAI211_X1)                      0.02       0.75 r
+  proc/dpath/alu/U112/ZN (OAI211_X1)                      0.08       0.83 f
+  proc/dpath/alu/U110/A1 (AND2_X1)                        0.01       0.83 f
+  proc/dpath/alu/U110/ZN (AND2_X1)                        0.11       0.94 f
+  proc/dpath/alu/U559/A1 (NAND3_X1)                       0.01       0.95 f
+  proc/dpath/alu/U559/ZN (NAND3_X1)                       0.05       1.00 r
+  proc/dpath/alu/U200/A2 (NAND4_X1)                       0.01       1.02 r
+  proc/dpath/alu/U200/ZN (NAND4_X1)                       0.10       1.11 f
+  proc/dpath/alu/U107/A1 (NAND2_X2)                       0.02       1.13 f
+  proc/dpath/alu/U107/ZN (NAND2_X2)                       0.07       1.20 r
+  proc/dpath/alu/U108/A1 (NAND2_X1)                       0.01       1.21 r
+  proc/dpath/alu/U108/ZN (NAND2_X1)                       0.05       1.26 f
+  proc/dpath/alu/U141/B2 (OAI21_X2)                       0.02       1.28 f
+  proc/dpath/alu/U141/ZN (OAI21_X2)                       0.13       1.41 r
+  proc/dpath/alu/ops_lt (lab2_proc_ProcDpathAlu)          0.00       1.41 r
+  proc/dpath/br_cond_lt_X (lab2_proc_ProcAltDpath_p_num_cores1)
+                                                          0.00       1.41 r
+  proc/ctrl/br_cond_lt_X (lab2_proc_ProcAltCtrl)          0.00       1.41 r
+  proc/ctrl/U47/C1 (OAI211_X2)                            0.02       1.43 r
+  proc/ctrl/U47/ZN (OAI211_X2)                            0.07       1.51 f
+  proc/ctrl/U80/A1 (AND2_X2)                              0.01       1.52 f
+  proc/ctrl/U80/ZN (AND2_X2)                              0.10       1.62 f
+  proc/ctrl/U52/A1 (NOR2_X1)                              0.01       1.63 f
+  proc/ctrl/U52/ZN (NOR2_X1)                              0.09       1.72 r
+  proc/ctrl/U49/A (INV_X1)                                0.01       1.73 r
+  proc/ctrl/U49/ZN (INV_X1)                               0.04       1.77 f
+  proc/ctrl/U96/A3 (NAND3_X1)                             0.01       1.78 f
+  proc/ctrl/U96/ZN (NAND3_X1)                             0.07       1.85 r
+  proc/ctrl/U12/A1 (NAND2_X1)                             0.01       1.86 r
+  proc/ctrl/U12/ZN (NAND2_X1)                             0.07       1.93 f
+  proc/ctrl/U26/A (AOI21_X4)                              0.04       1.97 f
+  proc/ctrl/U26/ZN (AOI21_X4)                             0.16       2.13 r
+  proc/ctrl/U28/A1 (NAND2_X1)                             0.02       2.15 r
+  proc/ctrl/U28/ZN (NAND2_X1)                             0.05       2.20 f
+  proc/ctrl/U27/A1 (NAND2_X1)                             0.01       2.21 f
+  proc/ctrl/U27/ZN (NAND2_X1)                             0.06       2.27 r
+  proc/ctrl/imem_respstream_rdy (lab2_proc_ProcAltCtrl)
+                                                          0.00       2.27 r
+  proc/imem_respstream_drop_unit/ostream_rdy (lab2_proc_DropUnit_p_msg_nbits48)
+                                                          0.00       2.27 r
+  proc/imem_respstream_drop_unit/U37/A2 (OR2_X1)          0.01       2.28 r
+  proc/imem_respstream_drop_unit/U37/ZN (OR2_X1)          0.11       2.38 r
+  proc/imem_respstream_drop_unit/istream_rdy (lab2_proc_DropUnit_p_msg_nbits48)
+                                                          0.00       2.38 r
+  proc/imem_respstream_rdy (lab2_proc_ProcAlt_p_num_cores1_p_commit0)
+                                                          0.00       2.38 r
+  U89/A1 (AND3_X1)                                        0.01       2.39 r
+  U89/ZN (AND3_X1)                                        0.21       2.60 r
+  icache_miss (out)                                       0.06       2.67 r
+  data arrival time                                                  2.67
+
+  clock CLK (rise edge)                                   3.50       3.50
+  clock network delay (ideal)                             0.00       3.50
+  clock uncertainty                                      -0.13       3.37
+  output external delay                                  -0.70       2.67
+  data required time                                                 2.67
+  --------------------------------------------------------------------------
+  data required time                                                 2.67
+  data arrival time                                                 -2.67
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: icache/dpath/cachereq_addr_reg/q_reg_4_
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: icache/dpath/read_data_reg/q_reg_96_
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  lab4_sys_SingleCoreSys
+                     5K_hvratio_1_1        NangateOpenCellLibrary_slow
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  icache/dpath/cachereq_addr_reg/q_reg_4_/CK (DFF_X2)     0.00       0.00 r
+  icache/dpath/cachereq_addr_reg/q_reg_4_/Q (DFF_X2)      0.52       0.52 r
+  icache/dpath/cachereq_addr_reg/q[4] (vc_EnResetReg_p_nbits32_5)
+                                                          0.00       0.52 r
+  icache/dpath/cachereq_addr[4] (lab3_mem_CacheAltDpath_p_num_banks1_1)
+                                                          0.00       0.52 r
+  icache/ctrl/cachereq_addr[4] (lab3_mem_CacheAltCtrl_p_num_banks1_1)
+                                                          0.00       0.52 r
+  icache/ctrl/U76/A (BUF_X4)                              0.04       0.56 r
+  icache/ctrl/U76/Z (BUF_X4)                              0.20       0.76 r
+  icache/ctrl/use_bits/read_addr[0] (vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_5)
+                                                          0.00       0.76 r
+  icache/ctrl/use_bits/U4/A (INV_X1)                      0.03       0.80 r
+  icache/ctrl/use_bits/U4/ZN (INV_X1)                     0.10       0.90 f
+  icache/ctrl/use_bits/U9/B2 (AOI22_X1)                   0.02       0.91 f
+  icache/ctrl/use_bits/U9/ZN (AOI22_X1)                   0.19       1.10 r
+  icache/ctrl/use_bits/U11/B1 (OAI21_X1)                  0.01       1.12 r
+  icache/ctrl/use_bits/U11/ZN (OAI21_X1)                  0.06       1.18 f
+  icache/ctrl/use_bits/U12/A1 (NAND2_X1)                  0.01       1.19 f
+  icache/ctrl/use_bits/U12/ZN (NAND2_X1)                  0.07       1.26 r
+  icache/ctrl/use_bits/U13/A (OAI221_X4)                  0.01       1.27 r
+  icache/ctrl/use_bits/U13/ZN (OAI221_X4)                 0.21       1.48 f
+  icache/ctrl/use_bits/read_data[0] (vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_5)
+                                                          0.00       1.48 f
+  icache/ctrl/way_sel (lab3_mem_CacheAltCtrl_p_num_banks1_1)
+                                                          0.00       1.48 f
+  icache/dpath/way_sel (lab3_mem_CacheAltDpath_p_num_banks1_1)
+                                                          0.00       1.48 f
+  icache/dpath/data_array/read_addr[3] (vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_1)
+                                                          0.00       1.48 f
+  icache/dpath/data_array/U70/A1 (NAND2_X1)               0.02       1.50 f
+  icache/dpath/data_array/U70/ZN (NAND2_X1)               0.08       1.58 r
+  icache/dpath/data_array/U83/A2 (OR2_X1)                 0.01       1.59 r
+  icache/dpath/data_array/U83/ZN (OR2_X1)                 0.47       2.06 r
+  icache/dpath/data_array/U1262/A (INV_X2)                0.05       2.11 r
+  icache/dpath/data_array/U1262/ZN (INV_X2)               0.36       2.46 f
+  icache/dpath/data_array/U976/B1 (AOI22_X1)              0.04       2.50 f
+  icache/dpath/data_array/U976/ZN (AOI22_X1)              0.23       2.73 r
+  icache/dpath/data_array/U978/A3 (NAND4_X1)              0.01       2.74 r
+  icache/dpath/data_array/U978/ZN (NAND4_X1)              0.10       2.84 f
+  icache/dpath/data_array/U984/A1 (OR2_X1)                0.01       2.85 f
+  icache/dpath/data_array/U984/ZN (OR2_X1)                0.17       3.02 f
+  icache/dpath/data_array/read_data[96] (vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_1)
+                                                          0.00       3.02 f
+  icache/dpath/read_data_zero_mux/in0[96] (vc_Mux2_p_nbits128_2)
+                                                          0.00       3.02 f
+  icache/dpath/read_data_zero_mux/U86/A1 (AND2_X1)        0.01       3.03 f
+  icache/dpath/read_data_zero_mux/U86/ZN (AND2_X1)        0.10       3.13 f
+  icache/dpath/read_data_zero_mux/out[96] (vc_Mux2_p_nbits128_2)
+                                                          0.00       3.13 f
+  icache/dpath/read_data_reg/d[96] (vc_EnResetReg_p_nbits128_2)
+                                                          0.00       3.13 f
+  icache/dpath/read_data_reg/U38/A1 (AND2_X1)             0.01       3.13 f
+  icache/dpath/read_data_reg/U38/ZN (AND2_X1)             0.09       3.23 f
+  icache/dpath/read_data_reg/q_reg_96_/D (DFF_X1)         0.01       3.24 f
+  data arrival time                                                  3.24
+
+  clock CLK (rise edge)                                   3.50       3.50
+  clock network delay (ideal)                             0.00       3.50
+  clock uncertainty                                      -0.13       3.37
+  icache/dpath/read_data_reg/q_reg_96_/CK (DFF_X1)        0.00       3.37 r
+  library setup time                                     -0.13       3.24
+  data required time                                                 3.24
+  --------------------------------------------------------------------------
+  data required time                                                 3.24
+  data arrival time                                                 -3.24
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: icache/dpath/cachereq_addr_reg/q_reg_4_
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: icache/dpath/read_data_reg/q_reg_93_
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  lab4_sys_SingleCoreSys
+                     5K_hvratio_1_1        NangateOpenCellLibrary_slow
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  icache/dpath/cachereq_addr_reg/q_reg_4_/CK (DFF_X2)     0.00       0.00 r
+  icache/dpath/cachereq_addr_reg/q_reg_4_/Q (DFF_X2)      0.52       0.52 r
+  icache/dpath/cachereq_addr_reg/q[4] (vc_EnResetReg_p_nbits32_5)
+                                                          0.00       0.52 r
+  icache/dpath/cachereq_addr[4] (lab3_mem_CacheAltDpath_p_num_banks1_1)
+                                                          0.00       0.52 r
+  icache/ctrl/cachereq_addr[4] (lab3_mem_CacheAltCtrl_p_num_banks1_1)
+                                                          0.00       0.52 r
+  icache/ctrl/U76/A (BUF_X4)                              0.04       0.56 r
+  icache/ctrl/U76/Z (BUF_X4)                              0.20       0.76 r
+  icache/ctrl/use_bits/read_addr[0] (vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_5)
+                                                          0.00       0.76 r
+  icache/ctrl/use_bits/U4/A (INV_X1)                      0.03       0.80 r
+  icache/ctrl/use_bits/U4/ZN (INV_X1)                     0.10       0.90 f
+  icache/ctrl/use_bits/U9/B2 (AOI22_X1)                   0.02       0.91 f
+  icache/ctrl/use_bits/U9/ZN (AOI22_X1)                   0.19       1.10 r
+  icache/ctrl/use_bits/U11/B1 (OAI21_X1)                  0.01       1.12 r
+  icache/ctrl/use_bits/U11/ZN (OAI21_X1)                  0.06       1.18 f
+  icache/ctrl/use_bits/U12/A1 (NAND2_X1)                  0.01       1.19 f
+  icache/ctrl/use_bits/U12/ZN (NAND2_X1)                  0.07       1.26 r
+  icache/ctrl/use_bits/U13/A (OAI221_X4)                  0.01       1.27 r
+  icache/ctrl/use_bits/U13/ZN (OAI221_X4)                 0.21       1.48 f
+  icache/ctrl/use_bits/read_data[0] (vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_5)
+                                                          0.00       1.48 f
+  icache/ctrl/way_sel (lab3_mem_CacheAltCtrl_p_num_banks1_1)
+                                                          0.00       1.48 f
+  icache/dpath/way_sel (lab3_mem_CacheAltDpath_p_num_banks1_1)
+                                                          0.00       1.48 f
+  icache/dpath/data_array/read_addr[3] (vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_1)
+                                                          0.00       1.48 f
+  icache/dpath/data_array/U70/A1 (NAND2_X1)               0.02       1.50 f
+  icache/dpath/data_array/U70/ZN (NAND2_X1)               0.08       1.58 r
+  icache/dpath/data_array/U83/A2 (OR2_X1)                 0.01       1.59 r
+  icache/dpath/data_array/U83/ZN (OR2_X1)                 0.47       2.06 r
+  icache/dpath/data_array/U1262/A (INV_X2)                0.05       2.11 r
+  icache/dpath/data_array/U1262/ZN (INV_X2)               0.36       2.46 f
+  icache/dpath/data_array/U932/B1 (AOI22_X1)              0.04       2.50 f
+  icache/dpath/data_array/U932/ZN (AOI22_X1)              0.23       2.73 r
+  icache/dpath/data_array/U934/A3 (NAND4_X1)              0.01       2.74 r
+  icache/dpath/data_array/U934/ZN (NAND4_X1)              0.10       2.84 f
+  icache/dpath/data_array/U940/A1 (OR2_X1)                0.01       2.85 f
+  icache/dpath/data_array/U940/ZN (OR2_X1)                0.17       3.02 f
+  icache/dpath/data_array/read_data[93] (vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_1)
+                                                          0.00       3.02 f
+  icache/dpath/read_data_zero_mux/in0[93] (vc_Mux2_p_nbits128_2)
+                                                          0.00       3.02 f
+  icache/dpath/read_data_zero_mux/U7/A1 (AND2_X1)         0.01       3.03 f
+  icache/dpath/read_data_zero_mux/U7/ZN (AND2_X1)         0.10       3.13 f
+  icache/dpath/read_data_zero_mux/out[93] (vc_Mux2_p_nbits128_2)
+                                                          0.00       3.13 f
+  icache/dpath/read_data_reg/d[93] (vc_EnResetReg_p_nbits128_2)
+                                                          0.00       3.13 f
+  icache/dpath/read_data_reg/U34/A1 (AND2_X1)             0.01       3.13 f
+  icache/dpath/read_data_reg/U34/ZN (AND2_X1)             0.09       3.23 f
+  icache/dpath/read_data_reg/q_reg_93_/D (DFF_X1)         0.01       3.24 f
+  data arrival time                                                  3.24
+
+  clock CLK (rise edge)                                   3.50       3.50
+  clock network delay (ideal)                             0.00       3.50
+  clock uncertainty                                      -0.13       3.37
+  icache/dpath/read_data_reg/q_reg_93_/CK (DFF_X1)        0.00       3.37 r
+  library setup time                                     -0.13       3.24
+  data required time                                                 3.24
+  --------------------------------------------------------------------------
+  data required time                                                 3.24
+  data arrival time                                                 -3.24
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: icache/dpath/cachereq_addr_reg/q_reg_4_
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: icache/dpath/read_data_reg/q_reg_88_
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  lab4_sys_SingleCoreSys
+                     5K_hvratio_1_1        NangateOpenCellLibrary_slow
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  icache/dpath/cachereq_addr_reg/q_reg_4_/CK (DFF_X2)     0.00       0.00 r
+  icache/dpath/cachereq_addr_reg/q_reg_4_/Q (DFF_X2)      0.52       0.52 r
+  icache/dpath/cachereq_addr_reg/q[4] (vc_EnResetReg_p_nbits32_5)
+                                                          0.00       0.52 r
+  icache/dpath/cachereq_addr[4] (lab3_mem_CacheAltDpath_p_num_banks1_1)
+                                                          0.00       0.52 r
+  icache/ctrl/cachereq_addr[4] (lab3_mem_CacheAltCtrl_p_num_banks1_1)
+                                                          0.00       0.52 r
+  icache/ctrl/U76/A (BUF_X4)                              0.04       0.56 r
+  icache/ctrl/U76/Z (BUF_X4)                              0.20       0.76 r
+  icache/ctrl/use_bits/read_addr[0] (vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_5)
+                                                          0.00       0.76 r
+  icache/ctrl/use_bits/U4/A (INV_X1)                      0.03       0.80 r
+  icache/ctrl/use_bits/U4/ZN (INV_X1)                     0.10       0.90 f
+  icache/ctrl/use_bits/U9/B2 (AOI22_X1)                   0.02       0.91 f
+  icache/ctrl/use_bits/U9/ZN (AOI22_X1)                   0.19       1.10 r
+  icache/ctrl/use_bits/U11/B1 (OAI21_X1)                  0.01       1.12 r
+  icache/ctrl/use_bits/U11/ZN (OAI21_X1)                  0.06       1.18 f
+  icache/ctrl/use_bits/U12/A1 (NAND2_X1)                  0.01       1.19 f
+  icache/ctrl/use_bits/U12/ZN (NAND2_X1)                  0.07       1.26 r
+  icache/ctrl/use_bits/U13/A (OAI221_X4)                  0.01       1.27 r
+  icache/ctrl/use_bits/U13/ZN (OAI221_X4)                 0.21       1.48 f
+  icache/ctrl/use_bits/read_data[0] (vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_5)
+                                                          0.00       1.48 f
+  icache/ctrl/way_sel (lab3_mem_CacheAltCtrl_p_num_banks1_1)
+                                                          0.00       1.48 f
+  icache/dpath/way_sel (lab3_mem_CacheAltDpath_p_num_banks1_1)
+                                                          0.00       1.48 f
+  icache/dpath/data_array/read_addr[3] (vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_1)
+                                                          0.00       1.48 f
+  icache/dpath/data_array/U70/A1 (NAND2_X1)               0.02       1.50 f
+  icache/dpath/data_array/U70/ZN (NAND2_X1)               0.08       1.58 r
+  icache/dpath/data_array/U83/A2 (OR2_X1)                 0.01       1.59 r
+  icache/dpath/data_array/U83/ZN (OR2_X1)                 0.47       2.06 r
+  icache/dpath/data_array/U1262/A (INV_X2)                0.05       2.11 r
+  icache/dpath/data_array/U1262/ZN (INV_X2)               0.36       2.46 f
+  icache/dpath/data_array/U867/B1 (AOI22_X1)              0.04       2.50 f
+  icache/dpath/data_array/U867/ZN (AOI22_X1)              0.23       2.73 r
+  icache/dpath/data_array/U869/A3 (NAND4_X1)              0.01       2.74 r
+  icache/dpath/data_array/U869/ZN (NAND4_X1)              0.10       2.84 f
+  icache/dpath/data_array/U875/A1 (OR2_X1)                0.01       2.85 f
+  icache/dpath/data_array/U875/ZN (OR2_X1)                0.17       3.02 f
+  icache/dpath/data_array/read_data[88] (vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_1)
+                                                          0.00       3.02 f
+  icache/dpath/read_data_zero_mux/in0[88] (vc_Mux2_p_nbits128_2)
+                                                          0.00       3.02 f
+  icache/dpath/read_data_zero_mux/U6/A1 (AND2_X1)         0.01       3.03 f
+  icache/dpath/read_data_zero_mux/U6/ZN (AND2_X1)         0.10       3.13 f
+  icache/dpath/read_data_zero_mux/out[88] (vc_Mux2_p_nbits128_2)
+                                                          0.00       3.13 f
+  icache/dpath/read_data_reg/d[88] (vc_EnResetReg_p_nbits128_2)
+                                                          0.00       3.13 f
+  icache/dpath/read_data_reg/U28/A1 (AND2_X1)             0.01       3.13 f
+  icache/dpath/read_data_reg/U28/ZN (AND2_X1)             0.09       3.23 f
+  icache/dpath/read_data_reg/q_reg_88_/D (DFF_X1)         0.01       3.24 f
+  data arrival time                                                  3.24
+
+  clock CLK (rise edge)                                   3.50       3.50
+  clock network delay (ideal)                             0.00       3.50
+  clock uncertainty                                      -0.13       3.37
+  icache/dpath/read_data_reg/q_reg_88_/CK (DFF_X1)        0.00       3.37 r
+  library setup time                                     -0.13       3.24
+  data required time                                                 3.24
+  --------------------------------------------------------------------------
+  data required time                                                 3.24
+  data arrival time                                                 -3.24
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: icache/dpath/cachereq_addr_reg/q_reg_4_
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: icache/dpath/read_data_reg/q_reg_64_
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  lab4_sys_SingleCoreSys
+                     5K_hvratio_1_1        NangateOpenCellLibrary_slow
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  icache/dpath/cachereq_addr_reg/q_reg_4_/CK (DFF_X2)     0.00       0.00 r
+  icache/dpath/cachereq_addr_reg/q_reg_4_/Q (DFF_X2)      0.52       0.52 r
+  icache/dpath/cachereq_addr_reg/q[4] (vc_EnResetReg_p_nbits32_5)
+                                                          0.00       0.52 r
+  icache/dpath/cachereq_addr[4] (lab3_mem_CacheAltDpath_p_num_banks1_1)
+                                                          0.00       0.52 r
+  icache/ctrl/cachereq_addr[4] (lab3_mem_CacheAltCtrl_p_num_banks1_1)
+                                                          0.00       0.52 r
+  icache/ctrl/U76/A (BUF_X4)                              0.04       0.56 r
+  icache/ctrl/U76/Z (BUF_X4)                              0.20       0.76 r
+  icache/ctrl/use_bits/read_addr[0] (vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_5)
+                                                          0.00       0.76 r
+  icache/ctrl/use_bits/U4/A (INV_X1)                      0.03       0.80 r
+  icache/ctrl/use_bits/U4/ZN (INV_X1)                     0.10       0.90 f
+  icache/ctrl/use_bits/U9/B2 (AOI22_X1)                   0.02       0.91 f
+  icache/ctrl/use_bits/U9/ZN (AOI22_X1)                   0.19       1.10 r
+  icache/ctrl/use_bits/U11/B1 (OAI21_X1)                  0.01       1.12 r
+  icache/ctrl/use_bits/U11/ZN (OAI21_X1)                  0.06       1.18 f
+  icache/ctrl/use_bits/U12/A1 (NAND2_X1)                  0.01       1.19 f
+  icache/ctrl/use_bits/U12/ZN (NAND2_X1)                  0.07       1.26 r
+  icache/ctrl/use_bits/U13/A (OAI221_X4)                  0.01       1.27 r
+  icache/ctrl/use_bits/U13/ZN (OAI221_X4)                 0.21       1.48 f
+  icache/ctrl/use_bits/read_data[0] (vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_5)
+                                                          0.00       1.48 f
+  icache/ctrl/way_sel (lab3_mem_CacheAltCtrl_p_num_banks1_1)
+                                                          0.00       1.48 f
+  icache/dpath/way_sel (lab3_mem_CacheAltDpath_p_num_banks1_1)
+                                                          0.00       1.48 f
+  icache/dpath/data_array/read_addr[3] (vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_1)
+                                                          0.00       1.48 f
+  icache/dpath/data_array/U70/A1 (NAND2_X1)               0.02       1.50 f
+  icache/dpath/data_array/U70/ZN (NAND2_X1)               0.08       1.58 r
+  icache/dpath/data_array/U83/A2 (OR2_X1)                 0.01       1.59 r
+  icache/dpath/data_array/U83/ZN (OR2_X1)                 0.47       2.06 r
+  icache/dpath/data_array/U1262/A (INV_X2)                0.05       2.11 r
+  icache/dpath/data_array/U1262/ZN (INV_X2)               0.36       2.46 f
+  icache/dpath/data_array/U1020/B1 (AOI22_X1)             0.04       2.50 f
+  icache/dpath/data_array/U1020/ZN (AOI22_X1)             0.23       2.73 r
+  icache/dpath/data_array/U1022/A3 (NAND4_X1)             0.01       2.74 r
+  icache/dpath/data_array/U1022/ZN (NAND4_X1)             0.10       2.84 f
+  icache/dpath/data_array/U1028/A1 (OR2_X1)               0.01       2.85 f
+  icache/dpath/data_array/U1028/ZN (OR2_X1)               0.17       3.02 f
+  icache/dpath/data_array/read_data[64] (vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_1)
+                                                          0.00       3.02 f
+  icache/dpath/read_data_zero_mux/in0[64] (vc_Mux2_p_nbits128_2)
+                                                          0.00       3.02 f
+  icache/dpath/read_data_zero_mux/U5/A1 (AND2_X1)         0.01       3.03 f
+  icache/dpath/read_data_zero_mux/U5/ZN (AND2_X1)         0.10       3.13 f
+  icache/dpath/read_data_zero_mux/out[64] (vc_Mux2_p_nbits128_2)
+                                                          0.00       3.13 f
+  icache/dpath/read_data_reg/d[64] (vc_EnResetReg_p_nbits128_2)
+                                                          0.00       3.13 f
+  icache/dpath/read_data_reg/U42/A1 (AND2_X1)             0.01       3.13 f
+  icache/dpath/read_data_reg/U42/ZN (AND2_X1)             0.09       3.23 f
+  icache/dpath/read_data_reg/q_reg_64_/D (DFF_X1)         0.01       3.24 f
+  data arrival time                                                  3.24
+
+  clock CLK (rise edge)                                   3.50       3.50
+  clock network delay (ideal)                             0.00       3.50
+  clock uncertainty                                      -0.13       3.37
+  icache/dpath/read_data_reg/q_reg_64_/CK (DFF_X1)        0.00       3.37 r
+  library setup time                                     -0.13       3.24
+  data required time                                                 3.24
+  --------------------------------------------------------------------------
+  data required time                                                 3.24
+  data arrival time                                                 -3.24
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: icache/dpath/cachereq_addr_reg/q_reg_4_
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: icache/dpath/read_data_reg/q_reg_63_
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  lab4_sys_SingleCoreSys
+                     5K_hvratio_1_1        NangateOpenCellLibrary_slow
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  icache/dpath/cachereq_addr_reg/q_reg_4_/CK (DFF_X2)     0.00       0.00 r
+  icache/dpath/cachereq_addr_reg/q_reg_4_/Q (DFF_X2)      0.52       0.52 r
+  icache/dpath/cachereq_addr_reg/q[4] (vc_EnResetReg_p_nbits32_5)
+                                                          0.00       0.52 r
+  icache/dpath/cachereq_addr[4] (lab3_mem_CacheAltDpath_p_num_banks1_1)
+                                                          0.00       0.52 r
+  icache/ctrl/cachereq_addr[4] (lab3_mem_CacheAltCtrl_p_num_banks1_1)
+                                                          0.00       0.52 r
+  icache/ctrl/U76/A (BUF_X4)                              0.04       0.56 r
+  icache/ctrl/U76/Z (BUF_X4)                              0.20       0.76 r
+  icache/ctrl/use_bits/read_addr[0] (vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_5)
+                                                          0.00       0.76 r
+  icache/ctrl/use_bits/U4/A (INV_X1)                      0.03       0.80 r
+  icache/ctrl/use_bits/U4/ZN (INV_X1)                     0.10       0.90 f
+  icache/ctrl/use_bits/U9/B2 (AOI22_X1)                   0.02       0.91 f
+  icache/ctrl/use_bits/U9/ZN (AOI22_X1)                   0.19       1.10 r
+  icache/ctrl/use_bits/U11/B1 (OAI21_X1)                  0.01       1.12 r
+  icache/ctrl/use_bits/U11/ZN (OAI21_X1)                  0.06       1.18 f
+  icache/ctrl/use_bits/U12/A1 (NAND2_X1)                  0.01       1.19 f
+  icache/ctrl/use_bits/U12/ZN (NAND2_X1)                  0.07       1.26 r
+  icache/ctrl/use_bits/U13/A (OAI221_X4)                  0.01       1.27 r
+  icache/ctrl/use_bits/U13/ZN (OAI221_X4)                 0.21       1.48 f
+  icache/ctrl/use_bits/read_data[0] (vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_5)
+                                                          0.00       1.48 f
+  icache/ctrl/way_sel (lab3_mem_CacheAltCtrl_p_num_banks1_1)
+                                                          0.00       1.48 f
+  icache/dpath/way_sel (lab3_mem_CacheAltDpath_p_num_banks1_1)
+                                                          0.00       1.48 f
+  icache/dpath/data_array/read_addr[3] (vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_1)
+                                                          0.00       1.48 f
+  icache/dpath/data_array/U70/A1 (NAND2_X1)               0.02       1.50 f
+  icache/dpath/data_array/U70/ZN (NAND2_X1)               0.08       1.58 r
+  icache/dpath/data_array/U83/A2 (OR2_X1)                 0.01       1.59 r
+  icache/dpath/data_array/U83/ZN (OR2_X1)                 0.47       2.06 r
+  icache/dpath/data_array/U1262/A (INV_X2)                0.05       2.11 r
+  icache/dpath/data_array/U1262/ZN (INV_X2)               0.36       2.46 f
+  icache/dpath/data_array/U889/B1 (AOI22_X1)              0.04       2.50 f
+  icache/dpath/data_array/U889/ZN (AOI22_X1)              0.23       2.73 r
+  icache/dpath/data_array/U891/A3 (NAND4_X1)              0.01       2.74 r
+  icache/dpath/data_array/U891/ZN (NAND4_X1)              0.10       2.84 f
+  icache/dpath/data_array/U897/A1 (OR2_X1)                0.01       2.85 f
+  icache/dpath/data_array/U897/ZN (OR2_X1)                0.17       3.02 f
+  icache/dpath/data_array/read_data[63] (vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_1)
+                                                          0.00       3.02 f
+  icache/dpath/read_data_zero_mux/in0[63] (vc_Mux2_p_nbits128_2)
+                                                          0.00       3.02 f
+  icache/dpath/read_data_zero_mux/U79/A1 (AND2_X1)        0.01       3.03 f
+  icache/dpath/read_data_zero_mux/U79/ZN (AND2_X1)        0.10       3.13 f
+  icache/dpath/read_data_zero_mux/out[63] (vc_Mux2_p_nbits128_2)
+                                                          0.00       3.13 f
+  icache/dpath/read_data_reg/d[63] (vc_EnResetReg_p_nbits128_2)
+                                                          0.00       3.13 f
+  icache/dpath/read_data_reg/U30/A1 (AND2_X1)             0.01       3.13 f
+  icache/dpath/read_data_reg/U30/ZN (AND2_X1)             0.09       3.23 f
+  icache/dpath/read_data_reg/q_reg_63_/D (DFF_X1)         0.01       3.24 f
+  data arrival time                                                  3.24
+
+  clock CLK (rise edge)                                   3.50       3.50
+  clock network delay (ideal)                             0.00       3.50
+  clock uncertainty                                      -0.13       3.37
+  icache/dpath/read_data_reg/q_reg_63_/CK (DFF_X1)        0.00       3.37 r
+  library setup time                                     -0.13       3.24
+  data required time                                                 3.24
+  --------------------------------------------------------------------------
+  data required time                                                 3.24
+  data arrival time                                                 -3.24
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: icache/dpath/cachereq_addr_reg/q_reg_4_
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: icache/dpath/read_data_reg/q_reg_60_
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  lab4_sys_SingleCoreSys
+                     5K_hvratio_1_1        NangateOpenCellLibrary_slow
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  icache/dpath/cachereq_addr_reg/q_reg_4_/CK (DFF_X2)     0.00       0.00 r
+  icache/dpath/cachereq_addr_reg/q_reg_4_/Q (DFF_X2)      0.52       0.52 r
+  icache/dpath/cachereq_addr_reg/q[4] (vc_EnResetReg_p_nbits32_5)
+                                                          0.00       0.52 r
+  icache/dpath/cachereq_addr[4] (lab3_mem_CacheAltDpath_p_num_banks1_1)
+                                                          0.00       0.52 r
+  icache/ctrl/cachereq_addr[4] (lab3_mem_CacheAltCtrl_p_num_banks1_1)
+                                                          0.00       0.52 r
+  icache/ctrl/U76/A (BUF_X4)                              0.04       0.56 r
+  icache/ctrl/U76/Z (BUF_X4)                              0.20       0.76 r
+  icache/ctrl/use_bits/read_addr[0] (vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_5)
+                                                          0.00       0.76 r
+  icache/ctrl/use_bits/U4/A (INV_X1)                      0.03       0.80 r
+  icache/ctrl/use_bits/U4/ZN (INV_X1)                     0.10       0.90 f
+  icache/ctrl/use_bits/U9/B2 (AOI22_X1)                   0.02       0.91 f
+  icache/ctrl/use_bits/U9/ZN (AOI22_X1)                   0.19       1.10 r
+  icache/ctrl/use_bits/U11/B1 (OAI21_X1)                  0.01       1.12 r
+  icache/ctrl/use_bits/U11/ZN (OAI21_X1)                  0.06       1.18 f
+  icache/ctrl/use_bits/U12/A1 (NAND2_X1)                  0.01       1.19 f
+  icache/ctrl/use_bits/U12/ZN (NAND2_X1)                  0.07       1.26 r
+  icache/ctrl/use_bits/U13/A (OAI221_X4)                  0.01       1.27 r
+  icache/ctrl/use_bits/U13/ZN (OAI221_X4)                 0.21       1.48 f
+  icache/ctrl/use_bits/read_data[0] (vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_5)
+                                                          0.00       1.48 f
+  icache/ctrl/way_sel (lab3_mem_CacheAltCtrl_p_num_banks1_1)
+                                                          0.00       1.48 f
+  icache/dpath/way_sel (lab3_mem_CacheAltDpath_p_num_banks1_1)
+                                                          0.00       1.48 f
+  icache/dpath/data_array/read_addr[3] (vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_1)
+                                                          0.00       1.48 f
+  icache/dpath/data_array/U70/A1 (NAND2_X1)               0.02       1.50 f
+  icache/dpath/data_array/U70/ZN (NAND2_X1)               0.08       1.58 r
+  icache/dpath/data_array/U83/A2 (OR2_X1)                 0.01       1.59 r
+  icache/dpath/data_array/U83/ZN (OR2_X1)                 0.47       2.06 r
+  icache/dpath/data_array/U1262/A (INV_X2)                0.05       2.11 r
+  icache/dpath/data_array/U1262/ZN (INV_X2)               0.36       2.46 f
+  icache/dpath/data_array/U878/B1 (AOI22_X1)              0.04       2.50 f
+  icache/dpath/data_array/U878/ZN (AOI22_X1)              0.23       2.73 r
+  icache/dpath/data_array/U880/A3 (NAND4_X1)              0.01       2.74 r
+  icache/dpath/data_array/U880/ZN (NAND4_X1)              0.10       2.84 f
+  icache/dpath/data_array/U886/A1 (OR2_X1)                0.01       2.85 f
+  icache/dpath/data_array/U886/ZN (OR2_X1)                0.17       3.02 f
+  icache/dpath/data_array/read_data[60] (vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_1)
+                                                          0.00       3.02 f
+  icache/dpath/read_data_zero_mux/in0[60] (vc_Mux2_p_nbits128_2)
+                                                          0.00       3.02 f
+  icache/dpath/read_data_zero_mux/U78/A1 (AND2_X1)        0.01       3.03 f
+  icache/dpath/read_data_zero_mux/U78/ZN (AND2_X1)        0.10       3.13 f
+  icache/dpath/read_data_zero_mux/out[60] (vc_Mux2_p_nbits128_2)
+                                                          0.00       3.13 f
+  icache/dpath/read_data_reg/d[60] (vc_EnResetReg_p_nbits128_2)
+                                                          0.00       3.13 f
+  icache/dpath/read_data_reg/U29/A1 (AND2_X1)             0.01       3.13 f
+  icache/dpath/read_data_reg/U29/ZN (AND2_X1)             0.09       3.23 f
+  icache/dpath/read_data_reg/q_reg_60_/D (DFF_X1)         0.01       3.24 f
+  data arrival time                                                  3.24
+
+  clock CLK (rise edge)                                   3.50       3.50
+  clock network delay (ideal)                             0.00       3.50
+  clock uncertainty                                      -0.13       3.37
+  icache/dpath/read_data_reg/q_reg_60_/CK (DFF_X1)        0.00       3.37 r
+  library setup time                                     -0.13       3.24
+  data required time                                                 3.24
+  --------------------------------------------------------------------------
+  data required time                                                 3.24
+  data arrival time                                                 -3.24
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: icache/dpath/cachereq_addr_reg/q_reg_4_
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: icache/dpath/read_data_reg/q_reg_57_
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  lab4_sys_SingleCoreSys
+                     5K_hvratio_1_1        NangateOpenCellLibrary_slow
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  icache/dpath/cachereq_addr_reg/q_reg_4_/CK (DFF_X2)     0.00       0.00 r
+  icache/dpath/cachereq_addr_reg/q_reg_4_/Q (DFF_X2)      0.52       0.52 r
+  icache/dpath/cachereq_addr_reg/q[4] (vc_EnResetReg_p_nbits32_5)
+                                                          0.00       0.52 r
+  icache/dpath/cachereq_addr[4] (lab3_mem_CacheAltDpath_p_num_banks1_1)
+                                                          0.00       0.52 r
+  icache/ctrl/cachereq_addr[4] (lab3_mem_CacheAltCtrl_p_num_banks1_1)
+                                                          0.00       0.52 r
+  icache/ctrl/U76/A (BUF_X4)                              0.04       0.56 r
+  icache/ctrl/U76/Z (BUF_X4)                              0.20       0.76 r
+  icache/ctrl/use_bits/read_addr[0] (vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_5)
+                                                          0.00       0.76 r
+  icache/ctrl/use_bits/U4/A (INV_X1)                      0.03       0.80 r
+  icache/ctrl/use_bits/U4/ZN (INV_X1)                     0.10       0.90 f
+  icache/ctrl/use_bits/U9/B2 (AOI22_X1)                   0.02       0.91 f
+  icache/ctrl/use_bits/U9/ZN (AOI22_X1)                   0.19       1.10 r
+  icache/ctrl/use_bits/U11/B1 (OAI21_X1)                  0.01       1.12 r
+  icache/ctrl/use_bits/U11/ZN (OAI21_X1)                  0.06       1.18 f
+  icache/ctrl/use_bits/U12/A1 (NAND2_X1)                  0.01       1.19 f
+  icache/ctrl/use_bits/U12/ZN (NAND2_X1)                  0.07       1.26 r
+  icache/ctrl/use_bits/U13/A (OAI221_X4)                  0.01       1.27 r
+  icache/ctrl/use_bits/U13/ZN (OAI221_X4)                 0.21       1.48 f
+  icache/ctrl/use_bits/read_data[0] (vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_5)
+                                                          0.00       1.48 f
+  icache/ctrl/way_sel (lab3_mem_CacheAltCtrl_p_num_banks1_1)
+                                                          0.00       1.48 f
+  icache/dpath/way_sel (lab3_mem_CacheAltDpath_p_num_banks1_1)
+                                                          0.00       1.48 f
+  icache/dpath/data_array/read_addr[3] (vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_1)
+                                                          0.00       1.48 f
+  icache/dpath/data_array/U70/A1 (NAND2_X1)               0.02       1.50 f
+  icache/dpath/data_array/U70/ZN (NAND2_X1)               0.08       1.58 r
+  icache/dpath/data_array/U83/A2 (OR2_X1)                 0.01       1.59 r
+  icache/dpath/data_array/U83/ZN (OR2_X1)                 0.47       2.06 r
+  icache/dpath/data_array/U1262/A (INV_X2)                0.05       2.11 r
+  icache/dpath/data_array/U1262/ZN (INV_X2)               0.36       2.46 f
+  icache/dpath/data_array/U1064/B1 (AOI22_X1)             0.04       2.50 f
+  icache/dpath/data_array/U1064/ZN (AOI22_X1)             0.23       2.73 r
+  icache/dpath/data_array/U1066/A3 (NAND4_X1)             0.01       2.74 r
+  icache/dpath/data_array/U1066/ZN (NAND4_X1)             0.10       2.84 f
+  icache/dpath/data_array/U1072/A1 (OR2_X1)               0.01       2.85 f
+  icache/dpath/data_array/U1072/ZN (OR2_X1)               0.17       3.02 f
+  icache/dpath/data_array/read_data[57] (vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_1)
+                                                          0.00       3.02 f
+  icache/dpath/read_data_zero_mux/in0[57] (vc_Mux2_p_nbits128_2)
+                                                          0.00       3.02 f
+  icache/dpath/read_data_zero_mux/U92/A1 (AND2_X1)        0.01       3.03 f
+  icache/dpath/read_data_zero_mux/U92/ZN (AND2_X1)        0.10       3.13 f
+  icache/dpath/read_data_zero_mux/out[57] (vc_Mux2_p_nbits128_2)
+                                                          0.00       3.13 f
+  icache/dpath/read_data_reg/d[57] (vc_EnResetReg_p_nbits128_2)
+                                                          0.00       3.13 f
+  icache/dpath/read_data_reg/U46/A1 (AND2_X1)             0.01       3.13 f
+  icache/dpath/read_data_reg/U46/ZN (AND2_X1)             0.09       3.23 f
+  icache/dpath/read_data_reg/q_reg_57_/D (DFF_X1)         0.01       3.24 f
+  data arrival time                                                  3.24
+
+  clock CLK (rise edge)                                   3.50       3.50
+  clock network delay (ideal)                             0.00       3.50
+  clock uncertainty                                      -0.13       3.37
+  icache/dpath/read_data_reg/q_reg_57_/CK (DFF_X1)        0.00       3.37 r
+  library setup time                                     -0.13       3.24
+  data required time                                                 3.24
+  --------------------------------------------------------------------------
+  data required time                                                 3.24
+  data arrival time                                                 -3.24
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: icache/dpath/cachereq_addr_reg/q_reg_4_
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: icache/dpath/read_data_reg/q_reg_53_
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  lab4_sys_SingleCoreSys
+                     5K_hvratio_1_1        NangateOpenCellLibrary_slow
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  icache/dpath/cachereq_addr_reg/q_reg_4_/CK (DFF_X2)     0.00       0.00 r
+  icache/dpath/cachereq_addr_reg/q_reg_4_/Q (DFF_X2)      0.52       0.52 r
+  icache/dpath/cachereq_addr_reg/q[4] (vc_EnResetReg_p_nbits32_5)
+                                                          0.00       0.52 r
+  icache/dpath/cachereq_addr[4] (lab3_mem_CacheAltDpath_p_num_banks1_1)
+                                                          0.00       0.52 r
+  icache/ctrl/cachereq_addr[4] (lab3_mem_CacheAltCtrl_p_num_banks1_1)
+                                                          0.00       0.52 r
+  icache/ctrl/U76/A (BUF_X4)                              0.04       0.56 r
+  icache/ctrl/U76/Z (BUF_X4)                              0.20       0.76 r
+  icache/ctrl/use_bits/read_addr[0] (vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_5)
+                                                          0.00       0.76 r
+  icache/ctrl/use_bits/U4/A (INV_X1)                      0.03       0.80 r
+  icache/ctrl/use_bits/U4/ZN (INV_X1)                     0.10       0.90 f
+  icache/ctrl/use_bits/U9/B2 (AOI22_X1)                   0.02       0.91 f
+  icache/ctrl/use_bits/U9/ZN (AOI22_X1)                   0.19       1.10 r
+  icache/ctrl/use_bits/U11/B1 (OAI21_X1)                  0.01       1.12 r
+  icache/ctrl/use_bits/U11/ZN (OAI21_X1)                  0.06       1.18 f
+  icache/ctrl/use_bits/U12/A1 (NAND2_X1)                  0.01       1.19 f
+  icache/ctrl/use_bits/U12/ZN (NAND2_X1)                  0.07       1.26 r
+  icache/ctrl/use_bits/U13/A (OAI221_X4)                  0.01       1.27 r
+  icache/ctrl/use_bits/U13/ZN (OAI221_X4)                 0.21       1.48 f
+  icache/ctrl/use_bits/read_data[0] (vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_5)
+                                                          0.00       1.48 f
+  icache/ctrl/way_sel (lab3_mem_CacheAltCtrl_p_num_banks1_1)
+                                                          0.00       1.48 f
+  icache/dpath/way_sel (lab3_mem_CacheAltDpath_p_num_banks1_1)
+                                                          0.00       1.48 f
+  icache/dpath/data_array/read_addr[3] (vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_1)
+                                                          0.00       1.48 f
+  icache/dpath/data_array/U70/A1 (NAND2_X1)               0.02       1.50 f
+  icache/dpath/data_array/U70/ZN (NAND2_X1)               0.08       1.58 r
+  icache/dpath/data_array/U83/A2 (OR2_X1)                 0.01       1.59 r
+  icache/dpath/data_array/U83/ZN (OR2_X1)                 0.47       2.06 r
+  icache/dpath/data_array/U1262/A (INV_X2)                0.05       2.11 r
+  icache/dpath/data_array/U1262/ZN (INV_X2)               0.36       2.46 f
+  icache/dpath/data_array/U943/B1 (AOI22_X1)              0.04       2.50 f
+  icache/dpath/data_array/U943/ZN (AOI22_X1)              0.23       2.73 r
+  icache/dpath/data_array/U945/A3 (NAND4_X1)              0.01       2.74 r
+  icache/dpath/data_array/U945/ZN (NAND4_X1)              0.10       2.84 f
+  icache/dpath/data_array/U951/A1 (OR2_X1)                0.01       2.85 f
+  icache/dpath/data_array/U951/ZN (OR2_X1)                0.17       3.02 f
+  icache/dpath/data_array/read_data[53] (vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_1)
+                                                          0.00       3.02 f
+  icache/dpath/read_data_zero_mux/in0[53] (vc_Mux2_p_nbits128_2)
+                                                          0.00       3.02 f
+  icache/dpath/read_data_zero_mux/U83/A1 (AND2_X1)        0.01       3.03 f
+  icache/dpath/read_data_zero_mux/U83/ZN (AND2_X1)        0.10       3.13 f
+  icache/dpath/read_data_zero_mux/out[53] (vc_Mux2_p_nbits128_2)
+                                                          0.00       3.13 f
+  icache/dpath/read_data_reg/d[53] (vc_EnResetReg_p_nbits128_2)
+                                                          0.00       3.13 f
+  icache/dpath/read_data_reg/U35/A1 (AND2_X1)             0.01       3.13 f
+  icache/dpath/read_data_reg/U35/ZN (AND2_X1)             0.09       3.23 f
+  icache/dpath/read_data_reg/q_reg_53_/D (DFF_X1)         0.01       3.24 f
+  data arrival time                                                  3.24
+
+  clock CLK (rise edge)                                   3.50       3.50
+  clock network delay (ideal)                             0.00       3.50
+  clock uncertainty                                      -0.13       3.37
+  icache/dpath/read_data_reg/q_reg_53_/CK (DFF_X1)        0.00       3.37 r
+  library setup time                                     -0.13       3.24
+  data required time                                                 3.24
+  --------------------------------------------------------------------------
+  data required time                                                 3.24
+  data arrival time                                                 -3.24
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: icache/dpath/cachereq_addr_reg/q_reg_4_
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: icache/dpath/read_data_reg/q_reg_50_
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  lab4_sys_SingleCoreSys
+                     5K_hvratio_1_1        NangateOpenCellLibrary_slow
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  icache/dpath/cachereq_addr_reg/q_reg_4_/CK (DFF_X2)     0.00       0.00 r
+  icache/dpath/cachereq_addr_reg/q_reg_4_/Q (DFF_X2)      0.52       0.52 r
+  icache/dpath/cachereq_addr_reg/q[4] (vc_EnResetReg_p_nbits32_5)
+                                                          0.00       0.52 r
+  icache/dpath/cachereq_addr[4] (lab3_mem_CacheAltDpath_p_num_banks1_1)
+                                                          0.00       0.52 r
+  icache/ctrl/cachereq_addr[4] (lab3_mem_CacheAltCtrl_p_num_banks1_1)
+                                                          0.00       0.52 r
+  icache/ctrl/U76/A (BUF_X4)                              0.04       0.56 r
+  icache/ctrl/U76/Z (BUF_X4)                              0.20       0.76 r
+  icache/ctrl/use_bits/read_addr[0] (vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_5)
+                                                          0.00       0.76 r
+  icache/ctrl/use_bits/U4/A (INV_X1)                      0.03       0.80 r
+  icache/ctrl/use_bits/U4/ZN (INV_X1)                     0.10       0.90 f
+  icache/ctrl/use_bits/U9/B2 (AOI22_X1)                   0.02       0.91 f
+  icache/ctrl/use_bits/U9/ZN (AOI22_X1)                   0.19       1.10 r
+  icache/ctrl/use_bits/U11/B1 (OAI21_X1)                  0.01       1.12 r
+  icache/ctrl/use_bits/U11/ZN (OAI21_X1)                  0.06       1.18 f
+  icache/ctrl/use_bits/U12/A1 (NAND2_X1)                  0.01       1.19 f
+  icache/ctrl/use_bits/U12/ZN (NAND2_X1)                  0.07       1.26 r
+  icache/ctrl/use_bits/U13/A (OAI221_X4)                  0.01       1.27 r
+  icache/ctrl/use_bits/U13/ZN (OAI221_X4)                 0.21       1.48 f
+  icache/ctrl/use_bits/read_data[0] (vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_5)
+                                                          0.00       1.48 f
+  icache/ctrl/way_sel (lab3_mem_CacheAltCtrl_p_num_banks1_1)
+                                                          0.00       1.48 f
+  icache/dpath/way_sel (lab3_mem_CacheAltDpath_p_num_banks1_1)
+                                                          0.00       1.48 f
+  icache/dpath/data_array/read_addr[3] (vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_1)
+                                                          0.00       1.48 f
+  icache/dpath/data_array/U70/A1 (NAND2_X1)               0.02       1.50 f
+  icache/dpath/data_array/U70/ZN (NAND2_X1)               0.08       1.58 r
+  icache/dpath/data_array/U83/A2 (OR2_X1)                 0.01       1.59 r
+  icache/dpath/data_array/U83/ZN (OR2_X1)                 0.47       2.06 r
+  icache/dpath/data_array/U1262/A (INV_X2)                0.05       2.11 r
+  icache/dpath/data_array/U1262/ZN (INV_X2)               0.36       2.46 f
+  icache/dpath/data_array/U1031/B1 (AOI22_X1)             0.04       2.50 f
+  icache/dpath/data_array/U1031/ZN (AOI22_X1)             0.23       2.73 r
+  icache/dpath/data_array/U1033/A3 (NAND4_X1)             0.01       2.74 r
+  icache/dpath/data_array/U1033/ZN (NAND4_X1)             0.10       2.84 f
+  icache/dpath/data_array/U1039/A1 (OR2_X1)               0.01       2.85 f
+  icache/dpath/data_array/U1039/ZN (OR2_X1)               0.17       3.02 f
+  icache/dpath/data_array/read_data[50] (vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_1)
+                                                          0.00       3.02 f
+  icache/dpath/read_data_zero_mux/in0[50] (vc_Mux2_p_nbits128_2)
+                                                          0.00       3.02 f
+  icache/dpath/read_data_zero_mux/U4/A1 (AND2_X1)         0.01       3.03 f
+  icache/dpath/read_data_zero_mux/U4/ZN (AND2_X1)         0.10       3.13 f
+  icache/dpath/read_data_zero_mux/out[50] (vc_Mux2_p_nbits128_2)
+                                                          0.00       3.13 f
+  icache/dpath/read_data_reg/d[50] (vc_EnResetReg_p_nbits128_2)
+                                                          0.00       3.13 f
+  icache/dpath/read_data_reg/U43/A1 (AND2_X1)             0.01       3.13 f
+  icache/dpath/read_data_reg/U43/ZN (AND2_X1)             0.09       3.23 f
+  icache/dpath/read_data_reg/q_reg_50_/D (DFF_X1)         0.01       3.24 f
+  data arrival time                                                  3.24
+
+  clock CLK (rise edge)                                   3.50       3.50
+  clock network delay (ideal)                             0.00       3.50
+  clock uncertainty                                      -0.13       3.37
+  icache/dpath/read_data_reg/q_reg_50_/CK (DFF_X1)        0.00       3.37 r
+  library setup time                                     -0.13       3.24
+  data required time                                                 3.24
+  --------------------------------------------------------------------------
+  data required time                                                 3.24
+  data arrival time                                                 -3.24
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: icache/dpath/cachereq_addr_reg/q_reg_4_
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: icache/dpath/read_data_reg/q_reg_48_
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  lab4_sys_SingleCoreSys
+                     5K_hvratio_1_1        NangateOpenCellLibrary_slow
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  icache/dpath/cachereq_addr_reg/q_reg_4_/CK (DFF_X2)     0.00       0.00 r
+  icache/dpath/cachereq_addr_reg/q_reg_4_/Q (DFF_X2)      0.52       0.52 r
+  icache/dpath/cachereq_addr_reg/q[4] (vc_EnResetReg_p_nbits32_5)
+                                                          0.00       0.52 r
+  icache/dpath/cachereq_addr[4] (lab3_mem_CacheAltDpath_p_num_banks1_1)
+                                                          0.00       0.52 r
+  icache/ctrl/cachereq_addr[4] (lab3_mem_CacheAltCtrl_p_num_banks1_1)
+                                                          0.00       0.52 r
+  icache/ctrl/U76/A (BUF_X4)                              0.04       0.56 r
+  icache/ctrl/U76/Z (BUF_X4)                              0.20       0.76 r
+  icache/ctrl/use_bits/read_addr[0] (vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_5)
+                                                          0.00       0.76 r
+  icache/ctrl/use_bits/U4/A (INV_X1)                      0.03       0.80 r
+  icache/ctrl/use_bits/U4/ZN (INV_X1)                     0.10       0.90 f
+  icache/ctrl/use_bits/U9/B2 (AOI22_X1)                   0.02       0.91 f
+  icache/ctrl/use_bits/U9/ZN (AOI22_X1)                   0.19       1.10 r
+  icache/ctrl/use_bits/U11/B1 (OAI21_X1)                  0.01       1.12 r
+  icache/ctrl/use_bits/U11/ZN (OAI21_X1)                  0.06       1.18 f
+  icache/ctrl/use_bits/U12/A1 (NAND2_X1)                  0.01       1.19 f
+  icache/ctrl/use_bits/U12/ZN (NAND2_X1)                  0.07       1.26 r
+  icache/ctrl/use_bits/U13/A (OAI221_X4)                  0.01       1.27 r
+  icache/ctrl/use_bits/U13/ZN (OAI221_X4)                 0.21       1.48 f
+  icache/ctrl/use_bits/read_data[0] (vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_5)
+                                                          0.00       1.48 f
+  icache/ctrl/way_sel (lab3_mem_CacheAltCtrl_p_num_banks1_1)
+                                                          0.00       1.48 f
+  icache/dpath/way_sel (lab3_mem_CacheAltDpath_p_num_banks1_1)
+                                                          0.00       1.48 f
+  icache/dpath/data_array/read_addr[3] (vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_1)
+                                                          0.00       1.48 f
+  icache/dpath/data_array/U70/A1 (NAND2_X1)               0.02       1.50 f
+  icache/dpath/data_array/U70/ZN (NAND2_X1)               0.08       1.58 r
+  icache/dpath/data_array/U83/A2 (OR2_X1)                 0.01       1.59 r
+  icache/dpath/data_array/U83/ZN (OR2_X1)                 0.47       2.06 r
+  icache/dpath/data_array/U1262/A (INV_X2)                0.05       2.11 r
+  icache/dpath/data_array/U1262/ZN (INV_X2)               0.36       2.46 f
+  icache/dpath/data_array/U856/B1 (AOI22_X1)              0.04       2.50 f
+  icache/dpath/data_array/U856/ZN (AOI22_X1)              0.23       2.73 r
+  icache/dpath/data_array/U858/A3 (NAND4_X1)              0.01       2.74 r
+  icache/dpath/data_array/U858/ZN (NAND4_X1)              0.10       2.84 f
+  icache/dpath/data_array/U864/A1 (OR2_X1)                0.01       2.85 f
+  icache/dpath/data_array/U864/ZN (OR2_X1)                0.17       3.02 f
+  icache/dpath/data_array/read_data[48] (vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_1)
+                                                          0.00       3.02 f
+  icache/dpath/read_data_zero_mux/in0[48] (vc_Mux2_p_nbits128_2)
+                                                          0.00       3.02 f
+  icache/dpath/read_data_zero_mux/U77/A1 (AND2_X1)        0.01       3.03 f
+  icache/dpath/read_data_zero_mux/U77/ZN (AND2_X1)        0.10       3.13 f
+  icache/dpath/read_data_zero_mux/out[48] (vc_Mux2_p_nbits128_2)
+                                                          0.00       3.13 f
+  icache/dpath/read_data_reg/d[48] (vc_EnResetReg_p_nbits128_2)
+                                                          0.00       3.13 f
+  icache/dpath/read_data_reg/U27/A1 (AND2_X1)             0.01       3.13 f
+  icache/dpath/read_data_reg/U27/ZN (AND2_X1)             0.09       3.23 f
+  icache/dpath/read_data_reg/q_reg_48_/D (DFF_X1)         0.01       3.24 f
+  data arrival time                                                  3.24
+
+  clock CLK (rise edge)                                   3.50       3.50
+  clock network delay (ideal)                             0.00       3.50
+  clock uncertainty                                      -0.13       3.37
+  icache/dpath/read_data_reg/q_reg_48_/CK (DFF_X1)        0.00       3.37 r
+  library setup time                                     -0.13       3.24
+  data required time                                                 3.24
+  --------------------------------------------------------------------------
+  data required time                                                 3.24
+  data arrival time                                                 -3.24
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: icache/dpath/cachereq_addr_reg/q_reg_4_
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: icache/dpath/read_data_reg/q_reg_45_
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  lab4_sys_SingleCoreSys
+                     5K_hvratio_1_1        NangateOpenCellLibrary_slow
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  icache/dpath/cachereq_addr_reg/q_reg_4_/CK (DFF_X2)     0.00       0.00 r
+  icache/dpath/cachereq_addr_reg/q_reg_4_/Q (DFF_X2)      0.52       0.52 r
+  icache/dpath/cachereq_addr_reg/q[4] (vc_EnResetReg_p_nbits32_5)
+                                                          0.00       0.52 r
+  icache/dpath/cachereq_addr[4] (lab3_mem_CacheAltDpath_p_num_banks1_1)
+                                                          0.00       0.52 r
+  icache/ctrl/cachereq_addr[4] (lab3_mem_CacheAltCtrl_p_num_banks1_1)
+                                                          0.00       0.52 r
+  icache/ctrl/U76/A (BUF_X4)                              0.04       0.56 r
+  icache/ctrl/U76/Z (BUF_X4)                              0.20       0.76 r
+  icache/ctrl/use_bits/read_addr[0] (vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_5)
+                                                          0.00       0.76 r
+  icache/ctrl/use_bits/U4/A (INV_X1)                      0.03       0.80 r
+  icache/ctrl/use_bits/U4/ZN (INV_X1)                     0.10       0.90 f
+  icache/ctrl/use_bits/U9/B2 (AOI22_X1)                   0.02       0.91 f
+  icache/ctrl/use_bits/U9/ZN (AOI22_X1)                   0.19       1.10 r
+  icache/ctrl/use_bits/U11/B1 (OAI21_X1)                  0.01       1.12 r
+  icache/ctrl/use_bits/U11/ZN (OAI21_X1)                  0.06       1.18 f
+  icache/ctrl/use_bits/U12/A1 (NAND2_X1)                  0.01       1.19 f
+  icache/ctrl/use_bits/U12/ZN (NAND2_X1)                  0.07       1.26 r
+  icache/ctrl/use_bits/U13/A (OAI221_X4)                  0.01       1.27 r
+  icache/ctrl/use_bits/U13/ZN (OAI221_X4)                 0.21       1.48 f
+  icache/ctrl/use_bits/read_data[0] (vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_5)
+                                                          0.00       1.48 f
+  icache/ctrl/way_sel (lab3_mem_CacheAltCtrl_p_num_banks1_1)
+                                                          0.00       1.48 f
+  icache/dpath/way_sel (lab3_mem_CacheAltDpath_p_num_banks1_1)
+                                                          0.00       1.48 f
+  icache/dpath/data_array/read_addr[3] (vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_1)
+                                                          0.00       1.48 f
+  icache/dpath/data_array/U70/A1 (NAND2_X1)               0.02       1.50 f
+  icache/dpath/data_array/U70/ZN (NAND2_X1)               0.08       1.58 r
+  icache/dpath/data_array/U83/A2 (OR2_X1)                 0.01       1.59 r
+  icache/dpath/data_array/U83/ZN (OR2_X1)                 0.47       2.06 r
+  icache/dpath/data_array/U1262/A (INV_X2)                0.05       2.11 r
+  icache/dpath/data_array/U1262/ZN (INV_X2)               0.36       2.46 f
+  icache/dpath/data_array/U900/B1 (AOI22_X1)              0.04       2.50 f
+  icache/dpath/data_array/U900/ZN (AOI22_X1)              0.23       2.73 r
+  icache/dpath/data_array/U902/A3 (NAND4_X1)              0.01       2.74 r
+  icache/dpath/data_array/U902/ZN (NAND4_X1)              0.10       2.84 f
+  icache/dpath/data_array/U908/A1 (OR2_X1)                0.01       2.85 f
+  icache/dpath/data_array/U908/ZN (OR2_X1)                0.17       3.02 f
+  icache/dpath/data_array/read_data[45] (vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_1)
+                                                          0.00       3.02 f
+  icache/dpath/read_data_zero_mux/in0[45] (vc_Mux2_p_nbits128_2)
+                                                          0.00       3.02 f
+  icache/dpath/read_data_zero_mux/U80/A1 (AND2_X1)        0.01       3.03 f
+  icache/dpath/read_data_zero_mux/U80/ZN (AND2_X1)        0.10       3.13 f
+  icache/dpath/read_data_zero_mux/out[45] (vc_Mux2_p_nbits128_2)
+                                                          0.00       3.13 f
+  icache/dpath/read_data_reg/d[45] (vc_EnResetReg_p_nbits128_2)
+                                                          0.00       3.13 f
+  icache/dpath/read_data_reg/U31/A1 (AND2_X1)             0.01       3.13 f
+  icache/dpath/read_data_reg/U31/ZN (AND2_X1)             0.09       3.23 f
+  icache/dpath/read_data_reg/q_reg_45_/D (DFF_X1)         0.01       3.24 f
+  data arrival time                                                  3.24
+
+  clock CLK (rise edge)                                   3.50       3.50
+  clock network delay (ideal)                             0.00       3.50
+  clock uncertainty                                      -0.13       3.37
+  icache/dpath/read_data_reg/q_reg_45_/CK (DFF_X1)        0.00       3.37 r
+  library setup time                                     -0.13       3.24
+  data required time                                                 3.24
+  --------------------------------------------------------------------------
+  data required time                                                 3.24
+  data arrival time                                                 -3.24
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: icache/dpath/cachereq_addr_reg/q_reg_4_
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: icache/dpath/read_data_reg/q_reg_19_
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  lab4_sys_SingleCoreSys
+                     5K_hvratio_1_1        NangateOpenCellLibrary_slow
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  icache/dpath/cachereq_addr_reg/q_reg_4_/CK (DFF_X2)     0.00       0.00 r
+  icache/dpath/cachereq_addr_reg/q_reg_4_/Q (DFF_X2)      0.52       0.52 r
+  icache/dpath/cachereq_addr_reg/q[4] (vc_EnResetReg_p_nbits32_5)
+                                                          0.00       0.52 r
+  icache/dpath/cachereq_addr[4] (lab3_mem_CacheAltDpath_p_num_banks1_1)
+                                                          0.00       0.52 r
+  icache/ctrl/cachereq_addr[4] (lab3_mem_CacheAltCtrl_p_num_banks1_1)
+                                                          0.00       0.52 r
+  icache/ctrl/U76/A (BUF_X4)                              0.04       0.56 r
+  icache/ctrl/U76/Z (BUF_X4)                              0.20       0.76 r
+  icache/ctrl/use_bits/read_addr[0] (vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_5)
+                                                          0.00       0.76 r
+  icache/ctrl/use_bits/U4/A (INV_X1)                      0.03       0.80 r
+  icache/ctrl/use_bits/U4/ZN (INV_X1)                     0.10       0.90 f
+  icache/ctrl/use_bits/U9/B2 (AOI22_X1)                   0.02       0.91 f
+  icache/ctrl/use_bits/U9/ZN (AOI22_X1)                   0.19       1.10 r
+  icache/ctrl/use_bits/U11/B1 (OAI21_X1)                  0.01       1.12 r
+  icache/ctrl/use_bits/U11/ZN (OAI21_X1)                  0.06       1.18 f
+  icache/ctrl/use_bits/U12/A1 (NAND2_X1)                  0.01       1.19 f
+  icache/ctrl/use_bits/U12/ZN (NAND2_X1)                  0.07       1.26 r
+  icache/ctrl/use_bits/U13/A (OAI221_X4)                  0.01       1.27 r
+  icache/ctrl/use_bits/U13/ZN (OAI221_X4)                 0.21       1.48 f
+  icache/ctrl/use_bits/read_data[0] (vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_5)
+                                                          0.00       1.48 f
+  icache/ctrl/way_sel (lab3_mem_CacheAltCtrl_p_num_banks1_1)
+                                                          0.00       1.48 f
+  icache/dpath/way_sel (lab3_mem_CacheAltDpath_p_num_banks1_1)
+                                                          0.00       1.48 f
+  icache/dpath/data_array/read_addr[3] (vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_1)
+                                                          0.00       1.48 f
+  icache/dpath/data_array/U70/A1 (NAND2_X1)               0.02       1.50 f
+  icache/dpath/data_array/U70/ZN (NAND2_X1)               0.08       1.58 r
+  icache/dpath/data_array/U83/A2 (OR2_X1)                 0.01       1.59 r
+  icache/dpath/data_array/U83/ZN (OR2_X1)                 0.47       2.06 r
+  icache/dpath/data_array/U1262/A (INV_X2)                0.05       2.11 r
+  icache/dpath/data_array/U1262/ZN (INV_X2)               0.36       2.46 f
+  icache/dpath/data_array/U1130/B1 (AOI22_X1)             0.04       2.50 f
+  icache/dpath/data_array/U1130/ZN (AOI22_X1)             0.23       2.73 r
+  icache/dpath/data_array/U1132/A3 (NAND4_X1)             0.01       2.74 r
+  icache/dpath/data_array/U1132/ZN (NAND4_X1)             0.10       2.84 f
+  icache/dpath/data_array/U1138/A1 (OR2_X1)               0.01       2.85 f
+  icache/dpath/data_array/U1138/ZN (OR2_X1)               0.17       3.02 f
+  icache/dpath/data_array/read_data[19] (vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_1)
+                                                          0.00       3.02 f
+  icache/dpath/read_data_zero_mux/in0[19] (vc_Mux2_p_nbits128_2)
+                                                          0.00       3.02 f
+  icache/dpath/read_data_zero_mux/U96/A1 (AND2_X1)        0.01       3.03 f
+  icache/dpath/read_data_zero_mux/U96/ZN (AND2_X1)        0.10       3.13 f
+  icache/dpath/read_data_zero_mux/out[19] (vc_Mux2_p_nbits128_2)
+                                                          0.00       3.13 f
+  icache/dpath/read_data_reg/d[19] (vc_EnResetReg_p_nbits128_2)
+                                                          0.00       3.13 f
+  icache/dpath/read_data_reg/U52/A1 (AND2_X1)             0.01       3.13 f
+  icache/dpath/read_data_reg/U52/ZN (AND2_X1)             0.09       3.23 f
+  icache/dpath/read_data_reg/q_reg_19_/D (DFF_X1)         0.01       3.24 f
+  data arrival time                                                  3.24
+
+  clock CLK (rise edge)                                   3.50       3.50
+  clock network delay (ideal)                             0.00       3.50
+  clock uncertainty                                      -0.13       3.37
+  icache/dpath/read_data_reg/q_reg_19_/CK (DFF_X1)        0.00       3.37 r
+  library setup time                                     -0.13       3.24
+  data required time                                                 3.24
+  --------------------------------------------------------------------------
+  data required time                                                 3.24
+  data arrival time                                                 -3.24
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: icache/dpath/cachereq_addr_reg/q_reg_4_
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: icache/dpath/read_data_reg/q_reg_9_
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  lab4_sys_SingleCoreSys
+                     5K_hvratio_1_1        NangateOpenCellLibrary_slow
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  icache/dpath/cachereq_addr_reg/q_reg_4_/CK (DFF_X2)     0.00       0.00 r
+  icache/dpath/cachereq_addr_reg/q_reg_4_/Q (DFF_X2)      0.52       0.52 r
+  icache/dpath/cachereq_addr_reg/q[4] (vc_EnResetReg_p_nbits32_5)
+                                                          0.00       0.52 r
+  icache/dpath/cachereq_addr[4] (lab3_mem_CacheAltDpath_p_num_banks1_1)
+                                                          0.00       0.52 r
+  icache/ctrl/cachereq_addr[4] (lab3_mem_CacheAltCtrl_p_num_banks1_1)
+                                                          0.00       0.52 r
+  icache/ctrl/U76/A (BUF_X4)                              0.04       0.56 r
+  icache/ctrl/U76/Z (BUF_X4)                              0.20       0.76 r
+  icache/ctrl/use_bits/read_addr[0] (vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_5)
+                                                          0.00       0.76 r
+  icache/ctrl/use_bits/U4/A (INV_X1)                      0.03       0.80 r
+  icache/ctrl/use_bits/U4/ZN (INV_X1)                     0.10       0.90 f
+  icache/ctrl/use_bits/U9/B2 (AOI22_X1)                   0.02       0.91 f
+  icache/ctrl/use_bits/U9/ZN (AOI22_X1)                   0.19       1.10 r
+  icache/ctrl/use_bits/U11/B1 (OAI21_X1)                  0.01       1.12 r
+  icache/ctrl/use_bits/U11/ZN (OAI21_X1)                  0.06       1.18 f
+  icache/ctrl/use_bits/U12/A1 (NAND2_X1)                  0.01       1.19 f
+  icache/ctrl/use_bits/U12/ZN (NAND2_X1)                  0.07       1.26 r
+  icache/ctrl/use_bits/U13/A (OAI221_X4)                  0.01       1.27 r
+  icache/ctrl/use_bits/U13/ZN (OAI221_X4)                 0.21       1.48 f
+  icache/ctrl/use_bits/read_data[0] (vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_5)
+                                                          0.00       1.48 f
+  icache/ctrl/way_sel (lab3_mem_CacheAltCtrl_p_num_banks1_1)
+                                                          0.00       1.48 f
+  icache/dpath/way_sel (lab3_mem_CacheAltDpath_p_num_banks1_1)
+                                                          0.00       1.48 f
+  icache/dpath/data_array/read_addr[3] (vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_1)
+                                                          0.00       1.48 f
+  icache/dpath/data_array/U70/A1 (NAND2_X1)               0.02       1.50 f
+  icache/dpath/data_array/U70/ZN (NAND2_X1)               0.08       1.58 r
+  icache/dpath/data_array/U83/A2 (OR2_X1)                 0.01       1.59 r
+  icache/dpath/data_array/U83/ZN (OR2_X1)                 0.47       2.06 r
+  icache/dpath/data_array/U1262/A (INV_X2)                0.05       2.11 r
+  icache/dpath/data_array/U1262/ZN (INV_X2)               0.36       2.46 f
+  icache/dpath/data_array/U1119/B1 (AOI22_X1)             0.04       2.50 f
+  icache/dpath/data_array/U1119/ZN (AOI22_X1)             0.23       2.73 r
+  icache/dpath/data_array/U1121/A3 (NAND4_X1)             0.01       2.74 r
+  icache/dpath/data_array/U1121/ZN (NAND4_X1)             0.10       2.84 f
+  icache/dpath/data_array/U1127/A1 (OR2_X1)               0.01       2.85 f
+  icache/dpath/data_array/U1127/ZN (OR2_X1)               0.17       3.02 f
+  icache/dpath/data_array/read_data[9] (vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_1)
+                                                          0.00       3.02 f
+  icache/dpath/read_data_zero_mux/in0[9] (vc_Mux2_p_nbits128_2)
+                                                          0.00       3.02 f
+  icache/dpath/read_data_zero_mux/U95/A1 (AND2_X1)        0.01       3.03 f
+  icache/dpath/read_data_zero_mux/U95/ZN (AND2_X1)        0.10       3.13 f
+  icache/dpath/read_data_zero_mux/out[9] (vc_Mux2_p_nbits128_2)
+                                                          0.00       3.13 f
+  icache/dpath/read_data_reg/d[9] (vc_EnResetReg_p_nbits128_2)
+                                                          0.00       3.13 f
+  icache/dpath/read_data_reg/U51/A1 (AND2_X1)             0.01       3.13 f
+  icache/dpath/read_data_reg/U51/ZN (AND2_X1)             0.09       3.23 f
+  icache/dpath/read_data_reg/q_reg_9_/D (DFF_X1)          0.01       3.24 f
+  data arrival time                                                  3.24
+
+  clock CLK (rise edge)                                   3.50       3.50
+  clock network delay (ideal)                             0.00       3.50
+  clock uncertainty                                      -0.13       3.37
+  icache/dpath/read_data_reg/q_reg_9_/CK (DFF_X1)         0.00       3.37 r
+  library setup time                                     -0.13       3.24
+  data required time                                                 3.24
+  --------------------------------------------------------------------------
+  data required time                                                 3.24
+  data arrival time                                                 -3.24
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: icache/dpath/cachereq_addr_reg/q_reg_4_
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: icache/dpath/read_data_reg/q_reg_54_
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  lab4_sys_SingleCoreSys
+                     5K_hvratio_1_1        NangateOpenCellLibrary_slow
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  icache/dpath/cachereq_addr_reg/q_reg_4_/CK (DFF_X2)     0.00       0.00 r
+  icache/dpath/cachereq_addr_reg/q_reg_4_/Q (DFF_X2)      0.52       0.52 r
+  icache/dpath/cachereq_addr_reg/q[4] (vc_EnResetReg_p_nbits32_5)
+                                                          0.00       0.52 r
+  icache/dpath/cachereq_addr[4] (lab3_mem_CacheAltDpath_p_num_banks1_1)
+                                                          0.00       0.52 r
+  icache/ctrl/cachereq_addr[4] (lab3_mem_CacheAltCtrl_p_num_banks1_1)
+                                                          0.00       0.52 r
+  icache/ctrl/U76/A (BUF_X4)                              0.04       0.56 r
+  icache/ctrl/U76/Z (BUF_X4)                              0.20       0.76 r
+  icache/ctrl/use_bits/read_addr[0] (vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_5)
+                                                          0.00       0.76 r
+  icache/ctrl/use_bits/U4/A (INV_X1)                      0.03       0.80 r
+  icache/ctrl/use_bits/U4/ZN (INV_X1)                     0.10       0.90 f
+  icache/ctrl/use_bits/U9/B2 (AOI22_X1)                   0.02       0.91 f
+  icache/ctrl/use_bits/U9/ZN (AOI22_X1)                   0.19       1.10 r
+  icache/ctrl/use_bits/U11/B1 (OAI21_X1)                  0.01       1.12 r
+  icache/ctrl/use_bits/U11/ZN (OAI21_X1)                  0.06       1.18 f
+  icache/ctrl/use_bits/U12/A1 (NAND2_X1)                  0.01       1.19 f
+  icache/ctrl/use_bits/U12/ZN (NAND2_X1)                  0.07       1.26 r
+  icache/ctrl/use_bits/U13/A (OAI221_X4)                  0.01       1.27 r
+  icache/ctrl/use_bits/U13/ZN (OAI221_X4)                 0.21       1.48 f
+  icache/ctrl/use_bits/read_data[0] (vc_ResetRegfile_1r1w_p_data_nbits1_p_num_entries8_5)
+                                                          0.00       1.48 f
+  icache/ctrl/way_sel (lab3_mem_CacheAltCtrl_p_num_banks1_1)
+                                                          0.00       1.48 f
+  icache/dpath/way_sel (lab3_mem_CacheAltDpath_p_num_banks1_1)
+                                                          0.00       1.48 f
+  icache/dpath/data_array/read_addr[3] (vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_1)
+                                                          0.00       1.48 f
+  icache/dpath/data_array/U75/A (INV_X1)                  0.02       1.50 f
+  icache/dpath/data_array/U75/ZN (INV_X1)                 0.05       1.55 r
+  icache/dpath/data_array/U76/A1 (OR2_X1)                 0.01       1.56 r
+  icache/dpath/data_array/U76/ZN (OR2_X1)                 0.11       1.68 r
+  icache/dpath/data_array/U85/A2 (NOR2_X1)                0.02       1.69 r
+  icache/dpath/data_array/U85/ZN (NOR2_X1)                0.05       1.75 f
+  icache/dpath/data_array/U86/A (INV_X1)                  0.01       1.76 f
+  icache/dpath/data_array/U86/ZN (INV_X1)                 0.05       1.81 r
+  icache/dpath/data_array/U1244/A (CLKBUF_X1)             0.01       1.82 r
+  icache/dpath/data_array/U1244/Z (CLKBUF_X1)             0.40       2.22 r
+  icache/dpath/data_array/U1245/A (INV_X2)                0.04       2.26 r
+  icache/dpath/data_array/U1245/ZN (INV_X2)               0.26       2.53 f
+  icache/dpath/data_array/U461/A1 (AOI22_X1)              0.03       2.56 f
+  icache/dpath/data_array/U461/ZN (AOI22_X1)              0.18       2.74 r
+  icache/dpath/data_array/U462/A4 (NAND4_X1)              0.01       2.75 r
+  icache/dpath/data_array/U462/ZN (NAND4_X1)              0.10       2.85 f
+  icache/dpath/data_array/U468/A1 (OR2_X1)                0.01       2.85 f
+  icache/dpath/data_array/U468/ZN (OR2_X1)                0.17       3.03 f
+  icache/dpath/data_array/read_data[54] (vc_CombinationalSRAM_1rw_p_data_nbits128_p_num_entries16_1)
+                                                          0.00       3.03 f
+  icache/dpath/read_data_zero_mux/in0[54] (vc_Mux2_p_nbits128_2)
+                                                          0.00       3.03 f
+  icache/dpath/read_data_zero_mux/U117/A1 (AND2_X1)       0.01       3.03 f
+  icache/dpath/read_data_zero_mux/U117/ZN (AND2_X1)       0.10       3.13 f
+  icache/dpath/read_data_zero_mux/out[54] (vc_Mux2_p_nbits128_2)
+                                                          0.00       3.13 f
+  icache/dpath/read_data_reg/d[54] (vc_EnResetReg_p_nbits128_2)
+                                                          0.00       3.13 f
+  icache/dpath/read_data_reg/U95/A1 (AND2_X1)             0.01       3.14 f
+  icache/dpath/read_data_reg/U95/ZN (AND2_X1)             0.09       3.23 f
+  icache/dpath/read_data_reg/q_reg_54_/D (DFF_X1)         0.01       3.23 f
+  data arrival time                                                  3.23
+
+  clock CLK (rise edge)                                   3.50       3.50
+  clock network delay (ideal)                             0.00       3.50
+  clock uncertainty                                      -0.13       3.37
+  icache/dpath/read_data_reg/q_reg_54_/CK (DFF_X1)        0.00       3.37 r
+  library setup time                                     -0.13       3.24
+  data required time                                                 3.24
+  --------------------------------------------------------------------------
+  data required time                                                 3.24
+  data arrival time                                                 -3.23
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+1

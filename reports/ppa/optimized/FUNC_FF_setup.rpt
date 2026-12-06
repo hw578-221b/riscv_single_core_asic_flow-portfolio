@@ -1,0 +1,542 @@
+****************************************
+Report : timing
+        -path_type full
+        -delay_type max
+        -max_paths 10
+        -report_by design
+        -transition_time
+Design : lab4_sys_SingleCoreSys
+Version: X-2025.06
+Date   : Fri Dec  4 23:50:24 2026
+****************************************
+
+  Startpoint: reset (input port clocked by CLK)
+  Endpoint: icache_access (output port clocked by CLK)
+  Mode: FUNC
+  Corner: FF
+  Scenario: FUNC_FF
+  Path Group: **in2out_default**
+  Path Type: max
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.08632      0.09075
+  input external delay                                          0.82000      0.91075 f
+  reset (in)                                       0.00487      0.00443      0.91075 f
+  HFSINV_52423_684/ZN (INV_X2)                     0.04807      0.03479      0.94554 r
+  HFSINV_28120_654/ZN (INV_X2)                     0.04946      0.07153      1.01706 f
+  proc/HFSINV_26743_650/ZN (INV_X1)                0.03716      0.07956      1.09662 r
+  proc/ctrl/U125/ZN (AND2_X1)                      0.00599      0.02489      1.12151 r
+  proc/ctrl/U122/ZN (NAND2_X1)                     0.00830      0.00921      1.13072 f
+  proc/ctrl/U29/ZN (NAND2_X1)                      0.01202      0.01633      1.14705 r
+  proc/imem_queue/genblk1_ctrl/U4/ZN (OR2_X1)      0.00639      0.02056      1.16761 r
+  U90/ZN (AND2_X2)                                 0.02249      0.03479      1.20240 r
+  icache_access (out)                              0.02432      0.00856      1.21096 r
+  data arrival time                                                          1.21096
+
+  clock CLK (rise edge)                                         4.11000      4.11000
+  clock network delay (propagated)                              0.08632      4.19632
+  clock uncertainty                                            -0.08000      4.11632
+  output external delay                                        -0.82000      3.29632
+  data required time                                                         3.29632
+  -------------------------------------------------------------------------------------------
+  data required time                                                         3.29632
+  data arrival time                                                         -1.21096
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                2.08536
+
+
+
+  Startpoint: mngr2proc_val (input port clocked by CLK)
+  Endpoint: icache_miss (output port clocked by CLK)
+  Mode: FUNC
+  Corner: FF
+  Scenario: FUNC_FF
+  Path Group: **in2out_default**
+  Path Type: max
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.08632      0.09632
+  input external delay                                          0.82000      0.91632 r
+  mngr2proc_val (in)                               0.01127      0.01000      0.91632 r
+  proc/ctrl/U218/ZN (NOR2_X1)                      0.00910      0.00982      0.92614 f
+  proc/ctrl/U219/ZN (NAND2_X1)                     0.00723      0.01207      0.93822 r
+  proc/ctrl/U5/ZN (AND3_X1)                        0.00830      0.03048      0.96870 r
+  proc/ctrl/U41/ZN (AOI21_X1)                      0.00860      0.01347      0.98216 f
+  proc/ctrl/U81/ZN (INV_X1)                        0.00483      0.00832      0.99048 r
+  proc/ctrl/U57/ZN (NAND2_X1)                      0.01549      0.02100      1.01148 f
+  proc/ctrl/ctmTdsLR_1_1048/ZN (NAND3_X1)          0.00811      0.01398      1.02546 r
+  proc/imem_respstream_drop_unit/U36/ZN (OR2_X1)   0.01379      0.02605      1.05151 r
+  U85/ZN (AND3_X1)                                 0.02962      0.05537      1.10688 r
+  eco_cell/Z (BUF_X1)                              0.01514      0.03695      1.14383 r
+  icache_miss (out)                                0.01514      0.00038      1.14421 r
+  data arrival time                                                          1.14421
+
+  clock CLK (rise edge)                                         4.11000      4.11000
+  clock network delay (propagated)                              0.08632      4.19632
+  clock uncertainty                                            -0.08000      4.11632
+  output external delay                                        -0.82000      3.29632
+  data required time                                                         3.29632
+  -------------------------------------------------------------------------------------------
+  data required time                                                         3.29632
+  data arrival time                                                         -1.14421
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                2.15211
+
+
+
+  Startpoint: mngr2proc_val (input port clocked by CLK)
+  Endpoint: mngr2proc_rdy (output port clocked by CLK)
+  Mode: FUNC
+  Corner: FF
+  Scenario: FUNC_FF
+  Path Group: **in2out_default**
+  Path Type: max
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.08632      0.09447
+  input external delay                                          0.82000      0.91447 f
+  mngr2proc_val (in)                               0.00824      0.00815      0.91447 f
+  proc/ctrl/U218/ZN (NOR2_X1)                      0.01114      0.01812      0.93259 r
+  proc/ctrl/U219/ZN (NAND2_X1)                     0.00725      0.01137      0.94395 f
+  proc/ctrl/U5/ZN (AND3_X1)                        0.00555      0.02161      0.96556 f
+  proc/ctrl/U41/ZN (AOI21_X1)                      0.01764      0.02035      0.98592 r
+  proc/ctrl/U81/ZN (INV_X1)                        0.00578      0.00572      0.99164 f
+  proc/ctrl/U57/ZN (NAND2_X1)                      0.01537      0.02022      1.01186 r
+  proc/ctrl/ctmTdsLR_1_2619/ZN (INV_X1)            0.00580      0.00692      1.01878 f
+  proc/ctrl/ctmTdsLR_3_2621/ZN (AND3_X1)           0.00412      0.01692      1.03570 f
+  copt_h_inst_5162/Z (CLKBUF_X1)                   0.04288      0.05863      1.09433 f
+  mngr2proc_rdy (out)                              0.04314      0.00423      1.09856 f
+  data arrival time                                                          1.09856
+
+  clock CLK (rise edge)                                         4.11000      4.11000
+  clock network delay (propagated)                              0.08632      4.19632
+  clock uncertainty                                            -0.08000      4.11632
+  output external delay                                        -0.82000      3.29632
+  data required time                                                         3.29632
+  -------------------------------------------------------------------------------------------
+  data required time                                                         3.29632
+  data arrival time                                                         -1.09856
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                2.19776
+
+
+
+  Startpoint: icache/dpath/cachereq_addr_reg/q_reg_6_ (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: imem_reqstream_msg[80] (output port clocked by CLK)
+  Mode: FUNC
+  Corner: FF
+  Scenario: FUNC_FF
+  Path Group: **reg2out_default**
+  Path Type: max
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.10271      0.10271
+
+  icache/dpath/cachereq_addr_reg/q_reg_6_/CK (DFF_X1)
+                                                   0.00546      0.00000      0.10271 r
+  icache/dpath/cachereq_addr_reg/q_reg_6_/Q (DFF_X1)
+                                                   0.00862      0.05833      0.16104 f
+  icache/dpath/HFSBUF_878_185/Z (CLKBUF_X3)        0.01972      0.03536      0.19640 f
+  icache/dpath/tag_array_way1/U34/ZN (NAND2_X1)    0.01081      0.01911      0.21551 r
+  icache/dpath/tag_array_way1/U36/ZN (NOR2_X1)     0.00999      0.00847      0.22398 f
+  icache/dpath/tag_array_way1/U9/Z (CLKBUF_X1)     0.04290      0.06407      0.28805 f
+  icache/dpath/tag_array_way1/U99/ZN (AOI22_X1)    0.01987      0.03605      0.32410 r
+  icache/dpath/tag_array_way1/U100/ZN (NAND4_X1)   0.03063      0.04330      0.36739 f
+  icache/dpath/U145/ZN (AOI22_X1)                  0.01537      0.03069      0.39808 r
+  icache/dpath/U146/ZN (OAI221_X1)                 0.01591      0.02613      0.42421 f
+  icache/dpath/U30/ZN (INV_X1)                     0.00559      0.00935      0.43356 r
+  icache/dpath/U29/ZN (AND4_X1)                    0.00774      0.03233      0.46589 r
+  icache/dpath/ctmTdsLR_2_4055/ZN (NAND4_X1)       0.01163      0.01621      0.48210 f
+  icache/dpath/ctmTdsLR_1_4054/ZN (INV_X1)         0.01560      0.02253      0.50463 r
+  icache/ctrl/U16/ZN (NAND2_X1)                    0.00885      0.01236      0.51699 f
+  icache/ctrl/U15/ZN (NAND2_X1)                    0.00805      0.01225      0.52923 r
+  icache/ctrl/U11/ZN (AND3_X2)                     0.00952      0.02972      0.55895 r
+  icache/dpath/parallel_rd_mux/ctmTdsLR_1_738/ZN (INV_X1)
+                                                   0.00507      0.00792      0.56686 f
+  icache/dpath/parallel_rd_mux/ctmTdsLR_3_740/ZN (NAND2_X2)
+                                                   0.01373      0.01701      0.58388 r
+  icache/dpath/parallel_rd_mux/HFSINV_944_255/ZN (INV_X1)
+                                                   0.00854      0.01343      0.59731 f
+  icache/dpath/parallel_rd_mux/HFSBUF_884_254/Z (BUF_X4)
+                                                   0.01299      0.02226      0.61956 f
+  icache/dpath/parallel_rd_mux/U222/ZN (AOI222_X1)
+                                                   0.02613      0.05949      0.67905 r
+  icache/dpath/parallel_rd_mux/U140/ZN (INV_X1)    0.04858      0.05909      0.73814 f
+  imem_reqstream_msg[80] (out)                     0.04997      0.01101      0.74915 f
+  data arrival time                                                          0.74915
+
+  clock CLK (rise edge)                                         4.11000      4.11000
+  clock network delay (propagated)                              0.08632      4.19632
+  clock uncertainty                                            -0.08000      4.11632
+  output external delay                                        -0.82000      3.29632
+  data required time                                                         3.29632
+  -------------------------------------------------------------------------------------------
+  data required time                                                         3.29632
+  data arrival time                                                         -0.74915
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                2.54717
+
+
+
+  Startpoint: icache/dpath/cachereq_addr_reg/q_reg_6_ (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: imem_reqstream_msg[66] (output port clocked by CLK)
+  Mode: FUNC
+  Corner: FF
+  Scenario: FUNC_FF
+  Path Group: **reg2out_default**
+  Path Type: max
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.10271      0.10271
+
+  icache/dpath/cachereq_addr_reg/q_reg_6_/CK (DFF_X1)
+                                                   0.00546      0.00000      0.10271 r
+  icache/dpath/cachereq_addr_reg/q_reg_6_/Q (DFF_X1)
+                                                   0.00862      0.05833      0.16104 f
+  icache/dpath/HFSBUF_878_185/Z (CLKBUF_X3)        0.01972      0.03536      0.19640 f
+  icache/dpath/tag_array_way1/U34/ZN (NAND2_X1)    0.01081      0.01911      0.21551 r
+  icache/dpath/tag_array_way1/U36/ZN (NOR2_X1)     0.00999      0.00847      0.22398 f
+  icache/dpath/tag_array_way1/U9/Z (CLKBUF_X1)     0.04290      0.06407      0.28805 f
+  icache/dpath/tag_array_way1/U99/ZN (AOI22_X1)    0.01987      0.03605      0.32410 r
+  icache/dpath/tag_array_way1/U100/ZN (NAND4_X1)   0.03063      0.04330      0.36739 f
+  icache/dpath/U145/ZN (AOI22_X1)                  0.01537      0.03069      0.39808 r
+  icache/dpath/U146/ZN (OAI221_X1)                 0.01591      0.02613      0.42421 f
+  icache/dpath/U30/ZN (INV_X1)                     0.00559      0.00935      0.43356 r
+  icache/dpath/U29/ZN (AND4_X1)                    0.00774      0.03233      0.46589 r
+  icache/dpath/ctmTdsLR_2_4055/ZN (NAND4_X1)       0.01163      0.01621      0.48210 f
+  icache/dpath/ctmTdsLR_1_4054/ZN (INV_X1)         0.01560      0.02253      0.50463 r
+  icache/ctrl/U16/ZN (NAND2_X1)                    0.00885      0.01236      0.51699 f
+  icache/ctrl/U15/ZN (NAND2_X1)                    0.00805      0.01225      0.52923 r
+  icache/ctrl/U11/ZN (AND3_X2)                     0.00952      0.02972      0.55895 r
+  icache/dpath/parallel_rd_mux/ctmTdsLR_1_738/ZN (INV_X1)
+                                                   0.00507      0.00792      0.56686 f
+  icache/dpath/parallel_rd_mux/ctmTdsLR_3_740/ZN (NAND2_X2)
+                                                   0.01373      0.01701      0.58388 r
+  icache/dpath/parallel_rd_mux/HFSINV_944_255/ZN (INV_X1)
+                                                   0.00854      0.01343      0.59731 f
+  icache/dpath/parallel_rd_mux/HFSBUF_760_253/Z (BUF_X4)
+                                                   0.01764      0.02655      0.62386 f
+  icache/dpath/parallel_rd_mux/U326/ZN (AOI222_X1)
+                                                   0.02785      0.05920      0.68306 r
+  icache/dpath/parallel_rd_mux/U161/ZN (INV_X1)    0.04362      0.05199      0.73505 f
+  imem_reqstream_msg[66] (out)                     0.04555      0.01328      0.74833 f
+  data arrival time                                                          0.74833
+
+  clock CLK (rise edge)                                         4.11000      4.11000
+  clock network delay (propagated)                              0.08632      4.19632
+  clock uncertainty                                            -0.08000      4.11632
+  output external delay                                        -0.82000      3.29632
+  data required time                                                         3.29632
+  -------------------------------------------------------------------------------------------
+  data required time                                                         3.29632
+  data arrival time                                                         -0.74833
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                2.54799
+
+
+
+  Startpoint: icache/dpath/cachereq_addr_reg/q_reg_6_ (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: imem_reqstream_msg[117] (output port clocked by CLK)
+  Mode: FUNC
+  Corner: FF
+  Scenario: FUNC_FF
+  Path Group: **reg2out_default**
+  Path Type: max
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.10271      0.10271
+
+  icache/dpath/cachereq_addr_reg/q_reg_6_/CK (DFF_X1)
+                                                   0.00546      0.00000      0.10271 r
+  icache/dpath/cachereq_addr_reg/q_reg_6_/Q (DFF_X1)
+                                                   0.00862      0.05833      0.16104 f
+  icache/dpath/HFSBUF_878_185/Z (CLKBUF_X3)        0.01972      0.03536      0.19640 f
+  icache/dpath/tag_array_way1/U34/ZN (NAND2_X1)    0.01081      0.01911      0.21551 r
+  icache/dpath/tag_array_way1/U36/ZN (NOR2_X1)     0.00999      0.00847      0.22398 f
+  icache/dpath/tag_array_way1/U9/Z (CLKBUF_X1)     0.04290      0.06407      0.28805 f
+  icache/dpath/tag_array_way1/U99/ZN (AOI22_X1)    0.01987      0.03605      0.32410 r
+  icache/dpath/tag_array_way1/U100/ZN (NAND4_X1)   0.03063      0.04330      0.36739 f
+  icache/dpath/U145/ZN (AOI22_X1)                  0.01537      0.03069      0.39808 r
+  icache/dpath/U146/ZN (OAI221_X1)                 0.01591      0.02613      0.42421 f
+  icache/dpath/U30/ZN (INV_X1)                     0.00559      0.00935      0.43356 r
+  icache/dpath/U29/ZN (AND4_X1)                    0.00774      0.03233      0.46589 r
+  icache/dpath/ctmTdsLR_2_4055/ZN (NAND4_X1)       0.01163      0.01621      0.48210 f
+  icache/dpath/ctmTdsLR_1_4054/ZN (INV_X1)         0.01560      0.02253      0.50463 r
+  icache/ctrl/U16/ZN (NAND2_X1)                    0.00885      0.01236      0.51699 f
+  icache/ctrl/U15/ZN (NAND2_X1)                    0.00805      0.01225      0.52923 r
+  icache/ctrl/U11/ZN (AND3_X2)                     0.00952      0.02972      0.55895 r
+  icache/dpath/parallel_rd_mux/ctmTdsLR_1_738/ZN (INV_X1)
+                                                   0.00507      0.00792      0.56686 f
+  icache/dpath/parallel_rd_mux/ctmTdsLR_3_740/ZN (NAND2_X2)
+                                                   0.01373      0.01701      0.58388 r
+  icache/dpath/parallel_rd_mux/HFSINV_944_255/ZN (INV_X1)
+                                                   0.00854      0.01343      0.59731 f
+  icache/dpath/parallel_rd_mux/HFSBUF_760_253/Z (BUF_X4)
+                                                   0.01764      0.02655      0.62386 f
+  icache/dpath/parallel_rd_mux/U281/ZN (AOI222_X1)
+                                                   0.02998      0.06752      0.69138 r
+  icache/dpath/parallel_rd_mux/U197/ZN (INV_X1)    0.03647      0.04543      0.73681 f
+  imem_reqstream_msg[117] (out)                    0.03838      0.01116      0.74797 f
+  data arrival time                                                          0.74797
+
+  clock CLK (rise edge)                                         4.11000      4.11000
+  clock network delay (propagated)                              0.08632      4.19632
+  clock uncertainty                                            -0.08000      4.11632
+  output external delay                                        -0.82000      3.29632
+  data required time                                                         3.29632
+  -------------------------------------------------------------------------------------------
+  data required time                                                         3.29632
+  data arrival time                                                         -0.74797
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                2.54835
+
+
+
+  Startpoint: icache/dpath/cachereq_addr_reg/q_reg_6_ (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: imem_reqstream_msg[125] (output port clocked by CLK)
+  Mode: FUNC
+  Corner: FF
+  Scenario: FUNC_FF
+  Path Group: **reg2out_default**
+  Path Type: max
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.10271      0.10271
+
+  icache/dpath/cachereq_addr_reg/q_reg_6_/CK (DFF_X1)
+                                                   0.00546      0.00000      0.10271 r
+  icache/dpath/cachereq_addr_reg/q_reg_6_/Q (DFF_X1)
+                                                   0.00862      0.05833      0.16104 f
+  icache/dpath/HFSBUF_878_185/Z (CLKBUF_X3)        0.01972      0.03536      0.19640 f
+  icache/dpath/tag_array_way1/U34/ZN (NAND2_X1)    0.01081      0.01911      0.21551 r
+  icache/dpath/tag_array_way1/U36/ZN (NOR2_X1)     0.00999      0.00847      0.22398 f
+  icache/dpath/tag_array_way1/U9/Z (CLKBUF_X1)     0.04290      0.06407      0.28805 f
+  icache/dpath/tag_array_way1/U99/ZN (AOI22_X1)    0.01987      0.03605      0.32410 r
+  icache/dpath/tag_array_way1/U100/ZN (NAND4_X1)   0.03063      0.04330      0.36739 f
+  icache/dpath/U145/ZN (AOI22_X1)                  0.01537      0.03069      0.39808 r
+  icache/dpath/U146/ZN (OAI221_X1)                 0.01591      0.02613      0.42421 f
+  icache/dpath/U30/ZN (INV_X1)                     0.00559      0.00935      0.43356 r
+  icache/dpath/U29/ZN (AND4_X1)                    0.00774      0.03233      0.46589 r
+  icache/dpath/ctmTdsLR_2_4055/ZN (NAND4_X1)       0.01163      0.01621      0.48210 f
+  icache/dpath/ctmTdsLR_1_4054/ZN (INV_X1)         0.01560      0.02253      0.50463 r
+  icache/ctrl/U16/ZN (NAND2_X1)                    0.00885      0.01236      0.51699 f
+  icache/ctrl/U15/ZN (NAND2_X1)                    0.00805      0.01225      0.52923 r
+  icache/ctrl/U11/ZN (AND3_X2)                     0.00952      0.02972      0.55895 r
+  icache/dpath/parallel_rd_mux/ctmTdsLR_1_738/ZN (INV_X1)
+                                                   0.00507      0.00792      0.56686 f
+  icache/dpath/parallel_rd_mux/ctmTdsLR_3_740/ZN (NAND2_X2)
+                                                   0.01373      0.01701      0.58388 r
+  icache/dpath/parallel_rd_mux/HFSINV_944_255/ZN (INV_X1)
+                                                   0.00854      0.01343      0.59731 f
+  icache/dpath/parallel_rd_mux/HFSBUF_760_253/Z (BUF_X4)
+                                                   0.01764      0.02655      0.62386 f
+  icache/dpath/parallel_rd_mux/U294/ZN (AOI222_X1)
+                                                   0.02968      0.06779      0.69164 r
+  icache/dpath/parallel_rd_mux/U295/ZN (INV_X1)    0.03471      0.04126      0.73290 f
+  imem_reqstream_msg[125] (out)                    0.03859      0.01484      0.74774 f
+  data arrival time                                                          0.74774
+
+  clock CLK (rise edge)                                         4.11000      4.11000
+  clock network delay (propagated)                              0.08632      4.19632
+  clock uncertainty                                            -0.08000      4.11632
+  output external delay                                        -0.82000      3.29632
+  data required time                                                         3.29632
+  -------------------------------------------------------------------------------------------
+  data required time                                                         3.29632
+  data arrival time                                                         -0.74774
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                2.54858
+
+
+
+  Startpoint: icache/dpath/cachereq_addr_reg/q_reg_6_ (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: imem_reqstream_msg[118] (output port clocked by CLK)
+  Mode: FUNC
+  Corner: FF
+  Scenario: FUNC_FF
+  Path Group: **reg2out_default**
+  Path Type: max
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.10271      0.10271
+
+  icache/dpath/cachereq_addr_reg/q_reg_6_/CK (DFF_X1)
+                                                   0.00546      0.00000      0.10271 r
+  icache/dpath/cachereq_addr_reg/q_reg_6_/Q (DFF_X1)
+                                                   0.00862      0.05833      0.16104 f
+  icache/dpath/HFSBUF_878_185/Z (CLKBUF_X3)        0.01972      0.03536      0.19640 f
+  icache/dpath/tag_array_way1/U34/ZN (NAND2_X1)    0.01081      0.01911      0.21551 r
+  icache/dpath/tag_array_way1/U36/ZN (NOR2_X1)     0.00999      0.00847      0.22398 f
+  icache/dpath/tag_array_way1/U9/Z (CLKBUF_X1)     0.04290      0.06407      0.28805 f
+  icache/dpath/tag_array_way1/U99/ZN (AOI22_X1)    0.01987      0.03605      0.32410 r
+  icache/dpath/tag_array_way1/U100/ZN (NAND4_X1)   0.03063      0.04330      0.36739 f
+  icache/dpath/U145/ZN (AOI22_X1)                  0.01537      0.03069      0.39808 r
+  icache/dpath/U146/ZN (OAI221_X1)                 0.01591      0.02613      0.42421 f
+  icache/dpath/U30/ZN (INV_X1)                     0.00559      0.00935      0.43356 r
+  icache/dpath/U29/ZN (AND4_X1)                    0.00774      0.03233      0.46589 r
+  icache/dpath/ctmTdsLR_2_4055/ZN (NAND4_X1)       0.01163      0.01621      0.48210 f
+  icache/dpath/ctmTdsLR_1_4054/ZN (INV_X1)         0.01560      0.02253      0.50463 r
+  icache/ctrl/U16/ZN (NAND2_X1)                    0.00885      0.01236      0.51699 f
+  icache/ctrl/U15/ZN (NAND2_X1)                    0.00805      0.01225      0.52923 r
+  icache/ctrl/U11/ZN (AND3_X2)                     0.00952      0.02972      0.55895 r
+  icache/dpath/parallel_rd_mux/ctmTdsLR_1_738/ZN (INV_X1)
+                                                   0.00507      0.00792      0.56686 f
+  icache/dpath/parallel_rd_mux/ctmTdsLR_3_740/ZN (NAND2_X2)
+                                                   0.01373      0.01701      0.58388 r
+  icache/dpath/parallel_rd_mux/HFSINV_944_255/ZN (INV_X1)
+                                                   0.00854      0.01343      0.59731 f
+  icache/dpath/parallel_rd_mux/HFSBUF_760_253/Z (BUF_X4)
+                                                   0.01764      0.02655      0.62386 f
+  icache/dpath/parallel_rd_mux/U282/ZN (AOI222_X1)
+                                                   0.02846      0.06592      0.68977 r
+  icache/dpath/parallel_rd_mux/U132/ZN (INV_X1)    0.03775      0.04629      0.73606 f
+  imem_reqstream_msg[118] (out)                    0.03916      0.01097      0.74703 f
+  data arrival time                                                          0.74703
+
+  clock CLK (rise edge)                                         4.11000      4.11000
+  clock network delay (propagated)                              0.08632      4.19632
+  clock uncertainty                                            -0.08000      4.11632
+  output external delay                                        -0.82000      3.29632
+  data required time                                                         3.29632
+  -------------------------------------------------------------------------------------------
+  data required time                                                         3.29632
+  data arrival time                                                         -0.74703
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                2.54929
+
+
+
+  Startpoint: icache/dpath/cachereq_addr_reg/q_reg_6_ (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: imem_reqstream_msg[124] (output port clocked by CLK)
+  Mode: FUNC
+  Corner: FF
+  Scenario: FUNC_FF
+  Path Group: **reg2out_default**
+  Path Type: max
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.10271      0.10271
+
+  icache/dpath/cachereq_addr_reg/q_reg_6_/CK (DFF_X1)
+                                                   0.00546      0.00000      0.10271 r
+  icache/dpath/cachereq_addr_reg/q_reg_6_/Q (DFF_X1)
+                                                   0.00862      0.05833      0.16104 f
+  icache/dpath/HFSBUF_878_185/Z (CLKBUF_X3)        0.01972      0.03536      0.19640 f
+  icache/dpath/tag_array_way1/U34/ZN (NAND2_X1)    0.01081      0.01911      0.21551 r
+  icache/dpath/tag_array_way1/U36/ZN (NOR2_X1)     0.00999      0.00847      0.22398 f
+  icache/dpath/tag_array_way1/U9/Z (CLKBUF_X1)     0.04290      0.06407      0.28805 f
+  icache/dpath/tag_array_way1/U99/ZN (AOI22_X1)    0.01987      0.03605      0.32410 r
+  icache/dpath/tag_array_way1/U100/ZN (NAND4_X1)   0.03063      0.04330      0.36739 f
+  icache/dpath/U145/ZN (AOI22_X1)                  0.01537      0.03069      0.39808 r
+  icache/dpath/U146/ZN (OAI221_X1)                 0.01591      0.02613      0.42421 f
+  icache/dpath/U30/ZN (INV_X1)                     0.00559      0.00935      0.43356 r
+  icache/dpath/U29/ZN (AND4_X1)                    0.00774      0.03233      0.46589 r
+  icache/dpath/ctmTdsLR_2_4055/ZN (NAND4_X1)       0.01163      0.01621      0.48210 f
+  icache/dpath/ctmTdsLR_1_4054/ZN (INV_X1)         0.01560      0.02253      0.50463 r
+  icache/ctrl/U16/ZN (NAND2_X1)                    0.00885      0.01236      0.51699 f
+  icache/ctrl/U15/ZN (NAND2_X1)                    0.00805      0.01225      0.52923 r
+  icache/ctrl/U11/ZN (AND3_X2)                     0.00952      0.02972      0.55895 r
+  icache/dpath/parallel_rd_mux/ctmTdsLR_1_738/ZN (INV_X1)
+                                                   0.00507      0.00792      0.56686 f
+  icache/dpath/parallel_rd_mux/ctmTdsLR_3_740/ZN (NAND2_X2)
+                                                   0.01373      0.01701      0.58388 r
+  icache/dpath/parallel_rd_mux/HFSINV_944_255/ZN (INV_X1)
+                                                   0.00854      0.01343      0.59731 f
+  icache/dpath/parallel_rd_mux/HFSBUF_760_253/Z (BUF_X4)
+                                                   0.01764      0.02655      0.62386 f
+  icache/dpath/parallel_rd_mux/U285/ZN (AOI222_X1)
+                                                   0.03075      0.06893      0.69279 r
+  icache/dpath/parallel_rd_mux/U286/ZN (INV_X1)    0.03477      0.04307      0.73586 f
+  imem_reqstream_msg[124] (out)                    0.03685      0.01116      0.74701 f
+  data arrival time                                                          0.74701
+
+  clock CLK (rise edge)                                         4.11000      4.11000
+  clock network delay (propagated)                              0.08632      4.19632
+  clock uncertainty                                            -0.08000      4.11632
+  output external delay                                        -0.82000      3.29632
+  data required time                                                         3.29632
+  -------------------------------------------------------------------------------------------
+  data required time                                                         3.29632
+  data arrival time                                                         -0.74701
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                2.54931
+
+
+
+  Startpoint: icache/dpath/cachereq_addr_reg/q_reg_6_ (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: imem_reqstream_msg[69] (output port clocked by CLK)
+  Mode: FUNC
+  Corner: FF
+  Scenario: FUNC_FF
+  Path Group: **reg2out_default**
+  Path Type: max
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.10271      0.10271
+
+  icache/dpath/cachereq_addr_reg/q_reg_6_/CK (DFF_X1)
+                                                   0.00546      0.00000      0.10271 r
+  icache/dpath/cachereq_addr_reg/q_reg_6_/Q (DFF_X1)
+                                                   0.00862      0.05833      0.16104 f
+  icache/dpath/HFSBUF_878_185/Z (CLKBUF_X3)        0.01972      0.03536      0.19640 f
+  icache/dpath/tag_array_way1/U34/ZN (NAND2_X1)    0.01081      0.01911      0.21551 r
+  icache/dpath/tag_array_way1/U36/ZN (NOR2_X1)     0.00999      0.00847      0.22398 f
+  icache/dpath/tag_array_way1/U9/Z (CLKBUF_X1)     0.04290      0.06407      0.28805 f
+  icache/dpath/tag_array_way1/U99/ZN (AOI22_X1)    0.01987      0.03605      0.32410 r
+  icache/dpath/tag_array_way1/U100/ZN (NAND4_X1)   0.03063      0.04330      0.36739 f
+  icache/dpath/U145/ZN (AOI22_X1)                  0.01537      0.03069      0.39808 r
+  icache/dpath/U146/ZN (OAI221_X1)                 0.01591      0.02613      0.42421 f
+  icache/dpath/U30/ZN (INV_X1)                     0.00559      0.00935      0.43356 r
+  icache/dpath/U29/ZN (AND4_X1)                    0.00774      0.03233      0.46589 r
+  icache/dpath/ctmTdsLR_2_4055/ZN (NAND4_X1)       0.01163      0.01621      0.48210 f
+  icache/dpath/ctmTdsLR_1_4054/ZN (INV_X1)         0.01560      0.02253      0.50463 r
+  icache/ctrl/U16/ZN (NAND2_X1)                    0.00885      0.01236      0.51699 f
+  icache/ctrl/U15/ZN (NAND2_X1)                    0.00805      0.01225      0.52923 r
+  icache/ctrl/U11/ZN (AND3_X2)                     0.00952      0.02972      0.55895 r
+  icache/dpath/parallel_rd_mux/ctmTdsLR_1_738/ZN (INV_X1)
+                                                   0.00507      0.00792      0.56686 f
+  icache/dpath/parallel_rd_mux/ctmTdsLR_3_740/ZN (NAND2_X2)
+                                                   0.01373      0.01701      0.58388 r
+  icache/dpath/parallel_rd_mux/HFSINV_944_255/ZN (INV_X1)
+                                                   0.00854      0.01343      0.59731 f
+  icache/dpath/parallel_rd_mux/HFSBUF_760_253/Z (BUF_X4)
+                                                   0.01764      0.02655      0.62386 f
+  icache/dpath/parallel_rd_mux/U329/ZN (AOI222_X1)
+                                                   0.02747      0.05936      0.68321 r
+  icache/dpath/parallel_rd_mux/U164/ZN (INV_X1)    0.04040      0.04839      0.73160 f
+  imem_reqstream_msg[69] (out)                     0.04358      0.01476      0.74636 f
+  data arrival time                                                          0.74636
+
+  clock CLK (rise edge)                                         4.11000      4.11000
+  clock network delay (propagated)                              0.08632      4.19632
+  clock uncertainty                                            -0.08000      4.11632
+  output external delay                                        -0.82000      3.29632
+  data required time                                                         3.29632
+  -------------------------------------------------------------------------------------------
+  data required time                                                         3.29632
+  data arrival time                                                         -0.74636
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                2.54995
+
+
+1

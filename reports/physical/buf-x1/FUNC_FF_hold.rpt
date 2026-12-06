@@ -1,0 +1,369 @@
+****************************************
+Report : timing
+        -path_type full
+        -delay_type min
+        -max_paths 10
+        -report_by design
+        -transition_time
+Design : lab4_sys_SingleCoreSys
+Version: X-2025.06
+Date   : Wed Nov 25 22:35:28 2026
+****************************************
+
+  Startpoint: dcache/dpath/evict_addr_reg/q_reg_21_ (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: dmem_reqstream_msg[153] (output port clocked by CLK)
+  Mode: FUNC
+  Corner: FF
+  Scenario: FUNC_FF
+  Path Group: **reg2out_default**
+  Path Type: min
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.09527      0.09527
+
+  dcache/dpath/evict_addr_reg/q_reg_21_/CK (DFF_X1)
+                                                   0.02504      0.00000      0.09527 r
+  dcache/dpath/evict_addr_reg/q_reg_21_/Q (DFF_X1)
+                                                   0.00475      0.05415      0.14942 r
+  dcache/dpath/memreq_addr_mux/copt_h_inst_4258/Z (CLKBUF_X1)
+                                                   0.00467      0.01785      0.16727 r
+  dcache/dpath/memreq_addr_mux/U18/Z (MUX2_X1)     0.01720      0.03813      0.20540 r
+  dmem_reqstream_msg[153] (out)                    0.01720      0.00050      0.20590 r
+  data arrival time                                                          0.20590
+
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.07582      0.07582
+  clock uncertainty                                             0.03000      0.10582
+  output external delay                                         0.10000      0.20582
+  data required time                                                         0.20583
+  -------------------------------------------------------------------------------------------
+  data required time                                                         0.20583
+  data arrival time                                                         -0.20590
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                0.00007
+
+
+
+  Startpoint: dcache/dpath/evict_addr_reg/q_reg_29_ (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: dmem_reqstream_msg[161] (output port clocked by CLK)
+  Mode: FUNC
+  Corner: FF
+  Scenario: FUNC_FF
+  Path Group: **reg2out_default**
+  Path Type: min
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.09539      0.09539
+
+  dcache/dpath/evict_addr_reg/q_reg_29_/CK (DFF_X1)
+                                                   0.02523      0.00000      0.09539 r
+  dcache/dpath/evict_addr_reg/q_reg_29_/Q (DFF_X1)
+                                                   0.00446      0.05383      0.14921 r
+  dcache/dpath/memreq_addr_mux/copt_h_inst_4219/Z (CLKBUF_X1)
+                                                   0.00517      0.01860      0.16781 r
+  dcache/dpath/memreq_addr_mux/U26/Z (MUX2_X1)     0.01669      0.03761      0.20542 r
+  dmem_reqstream_msg[161] (out)                    0.01669      0.00048      0.20590 r
+  data arrival time                                                          0.20590
+
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.07582      0.07582
+  clock uncertainty                                             0.03000      0.10582
+  output external delay                                         0.10000      0.20582
+  data required time                                                         0.20583
+  -------------------------------------------------------------------------------------------
+  data required time                                                         0.20583
+  data arrival time                                                         -0.20590
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                0.00007
+
+
+
+  Startpoint: dcache/dpath/evict_addr_reg/q_reg_23_ (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: dmem_reqstream_msg[155] (output port clocked by CLK)
+  Mode: FUNC
+  Corner: FF
+  Scenario: FUNC_FF
+  Path Group: **reg2out_default**
+  Path Type: min
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.09539      0.09539
+
+  dcache/dpath/evict_addr_reg/q_reg_23_/CK (DFF_X1)
+                                                   0.02523      0.00000      0.09539 r
+  dcache/dpath/evict_addr_reg/q_reg_23_/Q (DFF_X1)
+                                                   0.00517      0.05470      0.15009 r
+  dcache/dpath/memreq_addr_mux/copt_h_inst_4278/Z (CLKBUF_X1)
+                                                   0.00450      0.01770      0.16779 r
+  dcache/dpath/memreq_addr_mux/U20/Z (MUX2_X1)     0.01675      0.03756      0.20535 r
+  dmem_reqstream_msg[155] (out)                    0.01675      0.00074      0.20609 r
+  data arrival time                                                          0.20609
+
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.07582      0.07582
+  clock uncertainty                                             0.03000      0.10582
+  output external delay                                         0.10000      0.20582
+  data required time                                                         0.20583
+  -------------------------------------------------------------------------------------------
+  data required time                                                         0.20583
+  data arrival time                                                         -0.20609
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                0.00026
+
+
+
+  Startpoint: dcache/dpath/evict_addr_reg/q_reg_24_ (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: dmem_reqstream_msg[156] (output port clocked by CLK)
+  Mode: FUNC
+  Corner: FF
+  Scenario: FUNC_FF
+  Path Group: **reg2out_default**
+  Path Type: min
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.09539      0.09539
+
+  dcache/dpath/evict_addr_reg/q_reg_24_/CK (DFF_X1)
+                                                   0.02508      0.00000      0.09539 r
+  dcache/dpath/evict_addr_reg/q_reg_24_/Q (DFF_X1)
+                                                   0.00509      0.05459      0.14997 r
+  dcache/dpath/memreq_addr_mux/copt_h_inst_4250/Z (CLKBUF_X1)
+                                                   0.00477      0.01816      0.16813 r
+  dcache/dpath/memreq_addr_mux/U21/Z (MUX2_X1)     0.01667      0.03752      0.20565 r
+  dmem_reqstream_msg[156] (out)                    0.01667      0.00051      0.20617 r
+  data arrival time                                                          0.20617
+
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.07582      0.07582
+  clock uncertainty                                             0.03000      0.10582
+  output external delay                                         0.10000      0.20582
+  data required time                                                         0.20583
+  -------------------------------------------------------------------------------------------
+  data required time                                                         0.20583
+  data arrival time                                                         -0.20617
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                0.00034
+
+
+
+  Startpoint: dcache/dpath/evict_addr_reg/q_reg_9_ (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: dmem_reqstream_msg[141] (output port clocked by CLK)
+  Mode: FUNC
+  Corner: FF
+  Scenario: FUNC_FF
+  Path Group: **reg2out_default**
+  Path Type: min
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.09558      0.09558
+
+  dcache/dpath/evict_addr_reg/q_reg_9_/CK (DFF_X1)
+                                                   0.02518      0.00000      0.09558 r
+  dcache/dpath/evict_addr_reg/q_reg_9_/Q (DFF_X1)
+                                                   0.00494      0.05442      0.14999 r
+  dcache/dpath/memreq_addr_mux/copt_h_inst_4290/Z (CLKBUF_X1)
+                                                   0.00463      0.01789      0.16788 r
+  dcache/dpath/memreq_addr_mux/U6/Z (MUX2_X1)      0.01705      0.03794      0.20582 r
+  dmem_reqstream_msg[141] (out)                    0.01705      0.00063      0.20645 r
+  data arrival time                                                          0.20645
+
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.07582      0.07582
+  clock uncertainty                                             0.03000      0.10582
+  output external delay                                         0.10000      0.20582
+  data required time                                                         0.20583
+  -------------------------------------------------------------------------------------------
+  data required time                                                         0.20583
+  data arrival time                                                         -0.20645
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                0.00063
+
+
+
+  Startpoint: dcache/dpath/evict_addr_reg/q_reg_27_ (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: dmem_reqstream_msg[159] (output port clocked by CLK)
+  Mode: FUNC
+  Corner: FF
+  Scenario: FUNC_FF
+  Path Group: **reg2out_default**
+  Path Type: min
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.09539      0.09539
+
+  dcache/dpath/evict_addr_reg/q_reg_27_/CK (DFF_X1)
+                                                   0.02523      0.00000      0.09539 r
+  dcache/dpath/evict_addr_reg/q_reg_27_/Q (DFF_X1)
+                                                   0.00519      0.05474      0.15013 r
+  dcache/dpath/memreq_addr_mux/copt_h_inst_4294/Z (CLKBUF_X1)
+                                                   0.00448      0.01770      0.16783 r
+  dcache/dpath/memreq_addr_mux/U24/Z (MUX2_X1)     0.01732      0.03820      0.20603 r
+  dmem_reqstream_msg[159] (out)                    0.01732      0.00065      0.20668 r
+  data arrival time                                                          0.20668
+
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.07582      0.07582
+  clock uncertainty                                             0.03000      0.10582
+  output external delay                                         0.10000      0.20582
+  data required time                                                         0.20583
+  -------------------------------------------------------------------------------------------
+  data required time                                                         0.20583
+  data arrival time                                                         -0.20668
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                0.00085
+
+
+
+  Startpoint: dcache/dpath/evict_addr_reg/q_reg_6_ (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: dmem_reqstream_msg[138] (output port clocked by CLK)
+  Mode: FUNC
+  Corner: FF
+  Scenario: FUNC_FF
+  Path Group: **reg2out_default**
+  Path Type: min
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.09533      0.09533
+
+  dcache/dpath/evict_addr_reg/q_reg_6_/CK (DFF_X1)
+                                                   0.02508      0.00000      0.09533 r
+  dcache/dpath/evict_addr_reg/q_reg_6_/Q (DFF_X1)
+                                                   0.00477      0.05419      0.14952 r
+  dcache/dpath/memreq_addr_mux/U3/Z (MUX2_X1)      0.00555      0.02325      0.17277 r
+  copt_h_inst_4971/Z (CLKBUF_X1)                   0.01621      0.03304      0.20580 r
+  dmem_reqstream_msg[138] (out)                    0.01621      0.00092      0.20672 r
+  data arrival time                                                          0.20672
+
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.07582      0.07582
+  clock uncertainty                                             0.03000      0.10582
+  output external delay                                         0.10000      0.20582
+  data required time                                                         0.20583
+  -------------------------------------------------------------------------------------------
+  data required time                                                         0.20583
+  data arrival time                                                         -0.20672
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                0.00089
+
+
+
+  Startpoint: dcache/dpath/evict_addr_reg/q_reg_14_ (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: dmem_reqstream_msg[146] (output port clocked by CLK)
+  Mode: FUNC
+  Corner: FF
+  Scenario: FUNC_FF
+  Path Group: **reg2out_default**
+  Path Type: min
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.09558      0.09558
+
+  dcache/dpath/evict_addr_reg/q_reg_14_/CK (DFF_X1)
+                                                   0.02502      0.00000      0.09558 r
+  dcache/dpath/evict_addr_reg/q_reg_14_/Q (DFF_X1)
+                                                   0.00521      0.05474      0.15032 r
+  dcache/dpath/memreq_addr_mux/copt_h_inst_4234/Z (CLKBUF_X1)
+                                                   0.00465      0.01802      0.16834 r
+  dcache/dpath/memreq_addr_mux/U11/Z (MUX2_X1)     0.01698      0.03784      0.20618 r
+  dmem_reqstream_msg[146] (out)                    0.01698      0.00055      0.20674 r
+  data arrival time                                                          0.20674
+
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.07582      0.07582
+  clock uncertainty                                             0.03000      0.10582
+  output external delay                                         0.10000      0.20582
+  data required time                                                         0.20583
+  -------------------------------------------------------------------------------------------
+  data required time                                                         0.20583
+  data arrival time                                                         -0.20674
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                0.00091
+
+
+
+  Startpoint: dcache/ctrl/state_reg_0_ (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: dmem_reqstream_msg[172] (output port clocked by CLK)
+  Mode: FUNC
+  Corner: FF
+  Scenario: FUNC_FF
+  Path Group: **reg2out_default**
+  Path Type: min
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.06662      0.06662
+
+  dcache/ctrl/state_reg_0_/CK (DFFS_X1)            0.02939      0.00000      0.06662 r
+  dcache/ctrl/state_reg_0_/QN (DFFS_X1)            0.01394      0.05842      0.12505 r
+  dcache/ctrl/U48/ZN (NOR2_X1)                     0.01600      0.02306      0.14811 f
+  copt_h_inst_4198/Z (CLKBUF_X1)                   0.00423      0.02066      0.16876 f
+  copt_h_inst_4199/Z (CLKBUF_X1)                   0.02186      0.03740      0.20617 f
+  dmem_reqstream_msg[172] (out)                    0.02186      0.00063      0.20679 f
+  data arrival time                                                          0.20679
+
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.07582      0.07582
+  clock uncertainty                                             0.03000      0.10582
+  output external delay                                         0.10000      0.20582
+  data required time                                                         0.20583
+  -------------------------------------------------------------------------------------------
+  data required time                                                         0.20583
+  data arrival time                                                         -0.20679
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                0.00097
+
+
+
+  Startpoint: dcache/dpath/evict_addr_reg/q_reg_12_ (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: dmem_reqstream_msg[144] (output port clocked by CLK)
+  Mode: FUNC
+  Corner: FF
+  Scenario: FUNC_FF
+  Path Group: **reg2out_default**
+  Path Type: min
+
+  Point                                             Trans        Incr         Path  
+  -------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.09558      0.09558
+
+  dcache/dpath/evict_addr_reg/q_reg_12_/CK (DFF_X1)
+                                                   0.02518      0.00000      0.09558 r
+  dcache/dpath/evict_addr_reg/q_reg_12_/Q (DFF_X1)
+                                                   0.00498      0.05445      0.15003 r
+  dcache/dpath/memreq_addr_mux/copt_h_inst_4274/Z (CLKBUF_X1)
+                                                   0.00534      0.01911      0.16914 r
+  dcache/dpath/memreq_addr_mux/U9/Z (MUX2_X1)      0.01644      0.03735      0.20649 r
+  dmem_reqstream_msg[144] (out)                    0.01644      0.00040      0.20689 r
+  data arrival time                                                          0.20689
+
+  clock CLK (rise edge)                                         0.00000      0.00000
+  clock network delay (propagated)                              0.07582      0.07582
+  clock uncertainty                                             0.03000      0.10582
+  output external delay                                         0.10000      0.20582
+  data required time                                                         0.20583
+  -------------------------------------------------------------------------------------------
+  data required time                                                         0.20583
+  data arrival time                                                         -0.20689
+  -------------------------------------------------------------------------------------------
+  slack (MET)                                                                0.00106
+
+
+1
