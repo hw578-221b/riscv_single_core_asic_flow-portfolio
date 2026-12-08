@@ -211,7 +211,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="overview">Project Overview</h2>
 <div class="overview-highlight">
 <blockquote class="blockquote">
-<p><em>A comprehensive comparison of architectural trade-offs in simulation and power, performance, and area (PPA) trade-offs in synthesis and physical design across different RISC-V single-core system designs.</em></p>
+<p><em>A comprehensive comparative analysis include both architectural trade-off analysis in simulation, plus power, performance, area (PPA) analysis in synthesis and physical design, across different RISC-V single-core system designs.</em></p>
 </blockquote>
 </div>
 <table class="caption-top table">
@@ -330,7 +330,7 @@ Micobenchmark name explaination
 <section id="line-traces" class="level3">
 <h3 class="anchored" data-anchor-id="line-traces">Line-trace Evidence</h3>
 <p>The supplied excerpts show one vvadd iteration loop with initial D-cache miss and a separate BTB branch/jump test.</p>
-<details class="trace-evidence" id="cache-trace-evidence">
+<details class="trace-evidence" id="cache-trace-evidence" open="">
 <summary>vvadd: baseline vs. single-cycle read-hit cache<small>One example iteration loop with initial D-cache miss: 48 vs. 23 cycles to execute one loop between 2 designs</small></summary>
 
 <div class="trace-key"><span class="trace-memory">Write-back / refill</span><span class="trace-flow">Instruction progress</span><span class="trace-recovery">Branch recovery</span></div>
@@ -756,10 +756,9 @@ Stage 3: BUF_X2 resizing — setup and hold pass
   <a href="assets/physical/metal2-power-vias.png"><img src="assets/physical/metal2-power-vias.png" alt="Metal2 congestion detail at 50% utilization, showing reduced routing capacity around the VDD and VSS power-via regions." loading="lazy" class="figure-img"></a>
 </figure>
 <p>Increasing stripe pitch may reduce power-grid density and could worsen IR drop. So first trial instead <strong>increases VDD–VSS spacing from 1 to 3 µm</strong>, keeping the 17 µm pitch and 1 µm stripe width. This turns ouut relieved placement-stage routing congestion as shown in the table below</p>
-<details class="physical-detail">
-<summary>
+<figcaption>
 Placement congestion under different Vdd-Vss spacing
-</summary>
+</figcaption>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -787,7 +786,6 @@ Placement congestion under different Vdd-Vss spacing
 </tbody>
 </table>
 <p><a href="reports/physical/placement-spacing-1um.rpt">1 µm placement congestion report</a> / <a href="reports/physical/placement-spacing-3um.rpt">3 µm placement congestion report</a> / <a href="https://github.com/hw578-221b/riscv_single_core_asic_flow/blob/main/op_runs/power_plan_areaop.tcl">Power-plan optimization script</a></p>
-</details>
 </section>
 </section>
 <section id="ppa-analysis" class="level2">
@@ -1266,7 +1264,7 @@ Original Synthesis and Physical Design Report
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/hw578-221b\.github\.io\/riscv_single_core_asic_flow-portfolio\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
