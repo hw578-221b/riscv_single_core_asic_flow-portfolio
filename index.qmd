@@ -30,7 +30,7 @@ description: "Architecture trade-offs and ASIC implementation, supported by benc
 ## Project Overview {#overview}
 
 ::: {.overview-highlight}
-> *A comprehensive comparison of architectural trade-offs in simulation and power, performance, and area (PPA) trade-offs in synthesis and physical design across different RISC-V single-core system designs.*
+> *A comprehensive comparative analysis include both architectural trade-off analysis in simulation, plus power, performance, area (PPA) analysis in synthesis and physical design, across different RISC-V single-core system designs.*
 :::
 
 | Design scope | Implementation |

@@ -130,8 +130,7 @@ The [figure](#fig-power-via-capacity) below shows reduced GRC capacity near the 
 
 Increasing stripe pitch may reduce power-grid density and could worsen IR drop. So first trial instead **increases VDD–VSS spacing from 1 to 3 µm**, keeping the 17 µm pitch and 1 µm stripe width. This turns ouut relieved placement-stage routing congestion as shown in the table below
 
-<details class="physical-detail">
-<summary>Placement congestion under different Vdd-Vss spacing</summary>
+<figcaption>Placement congestion under different Vdd-Vss spacing</figcaption>
 
 | Placement congestion | 1 µm spacing | 3 µm spacing |
 |---|---:|---:|
@@ -140,5 +139,3 @@ Increasing stripe pitch may reduce power-grid density and could worsen IR drop. 
 | Maximum overflow | 5 | **4** |
 
 [1 µm placement congestion report](reports/physical/placement-spacing-1um.rpt) / [3 µm placement congestion report](reports/physical/placement-spacing-3um.rpt) / [Power-plan optimization script](https://github.com/hw578-221b/riscv_single_core_asic_flow/blob/main/op_runs/power_plan_areaop.tcl)
-
-</details>

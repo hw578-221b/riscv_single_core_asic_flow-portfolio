@@ -1,5 +1,5 @@
 ```{=html}
-<details class="trace-evidence" id="cache-trace-evidence">
+<details class="trace-evidence" id="cache-trace-evidence" open>
 <summary>vvadd: baseline vs. single-cycle read-hit cache<small>One example iteration loop with initial D-cache miss: 48 vs. 23 cycles to execute one loop between 2 designs</small></summary>
 
 <div class="trace-key"><span class="trace-memory">Write-back / refill</span><span class="trace-flow">Instruction progress</span><span class="trace-recovery">Branch recovery</span></div>
